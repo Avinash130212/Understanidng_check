@@ -1,0 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@10..48,75..100,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root { color: #18202b; background: #f2f4f6; font-family: "Bricolage Grotesque", sans-serif; font-synthesis: none; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; background: #f2f4f6; }
+button, input, textarea { font: inherit; }
+.app-shell { width: min(100% - 2.5rem, 1180px); margin: 0 auto; padding: 1.4rem 0 6rem; }
+.site-header { display: flex; align-items: baseline; justify-content: space-between; padding: 0 0 1.5rem; border-bottom: 1px solid #d5dae0; }
+.wordmark { color: #18202b; font-size: 1.08rem; font-weight: 700; letter-spacing: -0.035em; text-decoration: none; }
+.site-header p, .section-heading p, .form-footer p { margin: 0; color: #5a6472; font-size: 0.88rem; line-height: 1.45; }
+.hero-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(430px, 1.1fr); gap: clamp(3rem, 8vw, 8rem); align-items: center; padding: clamp(4rem, 9vw, 8rem) 0; }
+.intro-copy { max-width: 570px; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 1.5rem; font-size: clamp(3rem, 5.5vw, 5.4rem); font-weight: 650; letter-spacing: -0.072em; line-height: 0.94; }
+.intro-copy > p { max-width: 61ch; margin-bottom: 0; color: #414c5a; font-size: 1.12rem; line-height: 1.58; }
+.review-demo { position: relative; min-height: 340px; border: 1px solid #d5dae0; background: #fff; }
+.review-demo-header { display: flex; justify-content: space-between; padding: 0.7rem 0.85rem; border-bottom: 1px solid #d5dae0; color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; }
+.demo-code { padding: 1.25rem 1rem; color: #293441; font-family: "JetBrains Mono", monospace; font-size: clamp(0.67rem, 1.1vw, 0.82rem); line-height: 1.9; }
+.demo-code code { display: grid; grid-template-columns: 2rem 1fr; white-space: pre; }
+.line-number { color: #9aa4b1; user-select: none; }
+.annotated-line > span:last-child { position: relative; z-index: 0; }
+.annotated-line > span:last-child::after { position: absolute; z-index: -1; right: -0.15rem; bottom: 0.24em; left: -0.15rem; height: 0.58em; content: ""; background: #ffd84d; transform: scaleX(0); transform-origin: left; animation: marker-sweep 700ms 200ms ease-out forwards; }
+.review-note { position: absolute; right: -1.35rem; max-width: 11.5rem; margin: 0; padding: 0.55rem 0.65rem; border: 1px solid #d5dae0; color: #18202b; background: #ffd84d; font-size: 0.75rem; font-weight: 600; line-height: 1.35; }
+.review-note::before { position: absolute; top: 50%; right: 100%; width: 1.3rem; border-top: 1px solid #18202b; content: ""; }
+.note-one { top: 7.8rem; }.note-two { top: 11.4rem; }
+.setup-section { border-top: 1px solid #d5dae0; padding-top: 2rem; }.section-heading { margin-bottom: 1.75rem; }
+.section-heading p { margin-bottom: 0.3rem; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }
+h2 { margin-bottom: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 650; letter-spacing: -0.05em; line-height: 1; }
+.setup-form { display: grid; gap: 1.5rem; }
+label { display: grid; gap: 0.6rem; color: #18202b; font-size: 0.95rem; font-weight: 650; }
+textarea { width: 100%; resize: vertical; border: 1px solid #aeb7c2; border-radius: 4px; padding: 0.85rem 0.95rem; color: #18202b; background: #fff; font-size: 0.94rem; line-height: 1.55; }
+select { width: 100%; border: 1px solid #aeb7c2; border-radius: 4px; padding: 0.75rem 0.85rem; color: #18202b; background: #fff; cursor: pointer; font-family: "Bricolage Grotesque", sans-serif; }
+#problem { font-family: "Bricolage Grotesque", sans-serif; } textarea::placeholder { color: #7c8794; opacity: 1; }
+textarea:focus { border-color: #18202b; outline: 3px solid #ffd84d; outline-offset: 1px; }
+select:focus { border-color: #18202b; outline: 3px solid #ffd84d; outline-offset: 1px; }
+.editor-shell { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); overflow: hidden; border: 1px solid #aeb7c2; border-radius: 4px; background: #fff; }
+.editor-shell:focus-within { border-color: #18202b; outline: 3px solid #ffd84d; outline-offset: 1px; }
+.line-gutter { display: flex; flex-direction: column; gap: 0; padding: 0.85rem 0.7rem; border-right: 1px solid #d5dae0; color: #8b95a1; background: #f8f9fa; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; line-height: 1.55; text-align: right; user-select: none; }
+.editor-shell textarea { min-width: 0; border: 0; border-radius: 0; outline: 0; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; }
+.form-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+button { border: 1px solid #18202b; border-radius: 6px; padding: 0.72rem 1rem; color: #fff; background: #18202b; cursor: pointer; font-weight: 650; } button:hover { background: #35404d; }
+button:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
+.form-notice { margin: -0.65rem 0 0; color: #18202b; font-size: 0.9rem; font-weight: 600; }
+.field-help { max-width: 75ch; margin: -1rem 0 0; color: #5a6472; font-size: 0.85rem; line-height: 1.45; }
+.interview-section { max-width: 860px; padding-top: clamp(3rem, 7vw, 6rem); }
+.interview-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.interview-heading p, .complete-state > p:first-child { margin-bottom: 0.3rem; color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }
+.interview-heading > span { color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; white-space: nowrap; }
+.submitted-problem { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; margin-bottom: 2rem; padding: 1rem 0; border-top: 1px solid #d5dae0; border-bottom: 1px solid #d5dae0; }
+.submitted-problem span { color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }.submitted-problem p { margin: 0; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; line-height: 1.55; white-space: pre-wrap; }
+.submitted-problem small { display: block; margin-top: 0.5rem; color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.7rem; }
+.review-thread { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid #d5dae0; border-bottom: 1px solid #d5dae0; }
+.thread-marker { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid #18202b; border-radius: 50%; color: #18202b; background: #ffd84d; font-family: "JetBrains Mono", monospace; font-weight: 600; }
+.thread-label { margin-bottom: 0.55rem; color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }
+.interviewer-question { max-width: 53ch; margin-bottom: 0; font-size: clamp(1.2rem, 2.5vw, 1.65rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2; }
+.answer-form { display: grid; gap: 1.4rem; margin-top: 1.5rem; }
+.complete-state { border-top: 1px solid #d5dae0; border-bottom: 1px solid #d5dae0; padding: 3rem 0; }
+.complete-state h1 { max-width: 18ch; margin-bottom: 1rem; font-size: clamp(2.1rem, 4.5vw, 4rem); }.complete-state > p:last-of-type { max-width: 55ch; margin-bottom: 1.5rem; color: #5a6472; line-height: 1.55; }
+@keyframes marker-sweep { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.annotated-line > span:last-child::after { animation: none; transform: scaleX(1); } }
+@media (max-width: 800px) { .hero-layout { grid-template-columns: 1fr; gap: 3rem; }.review-demo { max-width: 620px; min-height: 330px; }.review-note { right: 0.85rem; }.review-note::before { display: none; } }
+@media (max-width: 520px) { .app-shell { width: min(100% - 1.5rem, 1180px); padding-top: 1rem; }.site-header { align-items: flex-start; gap: 0.75rem; flex-direction: column; }.hero-layout { padding: 3rem 0 4rem; }h1 { font-size: clamp(2.8rem, 15vw, 4rem); }.review-demo { min-height: 350px; }.demo-code { padding: 1rem 0.65rem; font-size: 0.61rem; }.review-note { right: 0.5rem; max-width: 9rem; font-size: 0.65rem; }.note-one { top: 7rem; }.note-two { top: 13rem; }.form-footer { align-items: flex-start; flex-direction: column; } }
