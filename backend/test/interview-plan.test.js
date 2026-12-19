@@ -1,37 +1,94 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateInterviewPlan } from "../src/interview-plan.js";
+import { toPublicQuestion, validateInterviewPlan } from "../src/interview-plan.js";
 
-const dimensions = Object.fromEntries([
-  "constraint_twist", "edge_cases", "why_this_approach", "code_explanation",
-  "pattern_recognition", "time_space_complexity", "dry_run",
-].map((name) => [name, { expectedKeyPoints: ["A relevant point"] }]));
+function question(id, type, overrides = {}) {
+  const isTwist = type === "twist";
+
+  return {
+    id,
+    type,
+    text: `A specific ${type} question?`,
+    codeLines: [1, 3],
+    answerKey: {
+      mustInclude: ["A code-specific explanation"],
+      memorizedSoundsLike: "A generic answer without a reason.",
+      ...(isTwist ? {
+        solutionSurvives: true,
+        why: "The existing invariant still holds.",
+        ifFalseWhatChanges: "",
+      } : {}),
+    },
+    ...overrides,
+  };
+}
 
 const validPlan = {
   problemSummary: "Find two values meeting a target.",
   assumptions: ["The input is an array."],
-  dimensions,
   interviewQuestions: [
-    { id: "q1", dimension: "code_explanation", text: "What does the map store?" },
-    { id: "q2", dimension: "edge_cases", text: "What happens with duplicates?" },
-    { id: "q3", dimension: "constraint_twist", text: "What changes without extra space?" },
-    { id: "q4", dimension: "why_this_approach", text: "Why choose this approach?" },
-    { id: "q5", dimension: "time_space_complexity", text: "What is the complexity?" },
+    question("q1", "code"),
+    question("q2", "approach"),
+    question("q3", "edge"),
+    question("q4", "edge", { codeLines: null }),
+    question("q5", "twist"),
+    question("q6", "twist", { answerKey: {
+      mustInclude: ["The original code needs a sorted input."],
+      memorizedSoundsLike: "It breaks.",
+      solutionSurvives: false,
+      why: "The input is no longer guaranteed to be sorted.",
+      ifFalseWhatChanges: "Sort first or use a hash map.",
+    } }),
   ],
 };
 
-test("accepts a complete five-question interview plan", () => {
+test("accepts exactly one code and approach question, two edge questions, and two twist questions", () => {
   assert.equal(validateInterviewPlan(validPlan), true);
 });
 
-test("rejects a plan that skips a rubric dimension", () => {
-  const incompletePlan = structuredClone(validPlan);
-  delete incompletePlan.dimensions.edge_cases;
-  assert.equal(validateInterviewPlan(incompletePlan), false);
+test("rejects a plan with an incorrect question-type count", () => {
+  const invalidPlan = structuredClone(validPlan);
+  invalidPlan.interviewQuestions[5] = question("q6", "edge");
+
+  assert.equal(validateInterviewPlan(invalidPlan), false);
 });
 
-test("rejects a plan with the wrong number of questions", () => {
-  const shortPlan = structuredClone(validPlan);
-  shortPlan.interviewQuestions.pop();
-  assert.equal(validateInterviewPlan(shortPlan), false);
+test("rejects a question without a complete answer key", () => {
+  const invalidPlan = structuredClone(validPlan);
+  delete invalidPlan.interviewQuestions[0].answerKey.memorizedSoundsLike;
+
+  assert.equal(validateInterviewPlan(invalidPlan), false);
+});
+
+test("rejects a question with no required answer-key points", () => {
+  const invalidPlan = structuredClone(validPlan);
+  invalidPlan.interviewQuestions[0].answerKey.mustInclude = [];
+
+  assert.equal(validateInterviewPlan(invalidPlan), false);
+});
+
+test("rejects a question with invalid code line numbers", () => {
+  const invalidPlan = structuredClone(validPlan);
+  invalidPlan.interviewQuestions[0].codeLines = [4, 2];
+
+  assert.equal(validateInterviewPlan(invalidPlan), false);
+});
+
+test("rejects a twist without its survival decision and explanation", () => {
+  const invalidPlan = structuredClone(validPlan);
+  delete invalidPlan.interviewQuestions[4].answerKey.solutionSurvives;
+
+  assert.equal(validateInterviewPlan(invalidPlan), false);
+});
+
+test("removes private answer keys from a browser-facing question", () => {
+  const publicQuestion = toPublicQuestion(validPlan.interviewQuestions[4]);
+
+  assert.deepEqual(publicQuestion, {
+    id: "q5",
+    type: "twist",
+    text: "A specific twist question?",
+    codeLines: [1, 3],
+  });
+  assert.equal("answerKey" in publicQuestion, false);
 });

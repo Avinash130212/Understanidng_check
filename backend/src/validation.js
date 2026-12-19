@@ -1,4 +1,5 @@
 import { appConfig } from "../../config/app-config.js";
+import { normalizePastedCode } from "../../shared/normalize-code.js";
 
 function nonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
@@ -25,9 +26,22 @@ export function validateInterviewStart(payload) {
     return { ok: false, error: "The problem statement is too long for this prototype." };
   }
 
-  if (payload.code.length > appConfig.limits.maxCodeCharacters) {
+  const code = normalizePastedCode(payload.code);
+  if (code.length > appConfig.limits.maxCodeCharacters) {
     return { ok: false, error: "The code is too long for this prototype." };
   }
 
-  return { ok: true, value: { problem: payload.problem.trim(), language: payload.language, code: payload.code.trim() } };
+  return { ok: true, value: { problem: payload.problem.trim(), language: payload.language, code: code.trim() } };
+}
+
+export function validateInterviewAnswer(payload) {
+  if (!payload || typeof payload !== "object" || !nonEmptyString(payload.answer)) {
+    return { ok: false, error: "Provide an answer before continuing." };
+  }
+
+  if (payload.answer.length > 4000) {
+    return { ok: false, error: "Keep each answer to 4000 characters or fewer." };
+  }
+
+  return { ok: true, value: payload.answer.trim() };
 }

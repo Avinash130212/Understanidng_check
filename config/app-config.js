@@ -1,10 +1,10 @@
 export const appConfig = {
   llm: {
     provider: "gemini",
-    model: "gemini-2.5-flash-lite",
+    model: "gemini-3.5-flash-lite",
   },
   session: {
-    questionsPerSession: 5,
+    questionsPerSession: 6,
   },
   thresholds: {
     understoodPercent: 75,

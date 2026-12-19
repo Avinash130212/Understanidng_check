@@ -23,11 +23,12 @@ npm run dev
 
 Open the local URL shown by Vite (usually `http://localhost:5173`).
 
-## Backend foundation (Version 1, Step 1)
+## Backend question generation (Version 1, Step 2)
 
-The Gemini-backed interview backend is in `backend/`. It currently validates
-submissions and exposes a health check; it does not call Gemini until the next
-step.
+The Gemini-backed backend is in `backend/`. It validates a submission and
+generates a private six-question plan: one code question, one approach
+question, two edge-case questions, and two constraint twists. Answer keys stay
+on the server and are never returned in the browser question response.
 
 ```powershell
 cd backend
@@ -37,8 +38,29 @@ npm run dev
 ```
 
 Check `http://localhost:3001/api/v1/health`. Copy `.env.example` to `.env`
-only when the Gemini request step asks for an API key. Never put that key in the
+and set `GEMINI_API_KEY` before generating questions. Never put that key in the
 frontend.
+
+The backend uses the official `@google/genai` SDK (the same client as the
+standalone `gemini-test.js` check) with structured JSON output. The default
+model is `gemini-3.5-flash-lite`; plan, follow-up, and grading models can be
+overridden in `backend/.env`. To verify the key and model quickly, run:
+
+```powershell
+npm run test:gemini
+```
+
+### Read six real Two Sum questions
+
+After setting `backend/.env`, run this from the `backend` directory:
+
+```powershell
+npm run demo:two-sum-bruteforce
+```
+
+It sends the included accepted C++ brute-force Two Sum solution to Gemini and
+prints only the problem summary, assumptions, and six browser-safe questions.
+It intentionally does not print the private answer keys.
 
 ## Build for production
 

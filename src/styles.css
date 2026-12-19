@@ -51,10 +51,17 @@ button:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
 .submitted-problem span { color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }.submitted-problem p { margin: 0; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; line-height: 1.55; white-space: pre-wrap; }
 .submitted-problem small { display: block; margin-top: 0.5rem; color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.7rem; }
 .review-thread { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid #d5dae0; border-bottom: 1px solid #d5dae0; }
+.submitted-code { overflow-x: auto; margin: -1rem 0 2rem; padding: 1rem 0; border-bottom: 1px solid #d5dae0; color: #293441; background: #fff; font-family: "JetBrains Mono", monospace; font-size: 0.8rem; line-height: 1.65; }
+.submitted-code code { display: grid; grid-template-columns: 3.25rem max-content; min-width: 100%; padding: 0 1rem; white-space: pre; }
+.submitted-code .line-number { padding-right: 1rem; text-align: right; }
+.submitted-code .highlighted-code-line { background: #ffd84d; }
 .thread-marker { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid #18202b; border-radius: 50%; color: #18202b; background: #ffd84d; font-family: "JetBrains Mono", monospace; font-weight: 600; }
 .thread-label { margin-bottom: 0.55rem; color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }
 .interviewer-question { max-width: 53ch; margin-bottom: 0; font-size: clamp(1.2rem, 2.5vw, 1.65rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.2; }
 .answer-form { display: grid; gap: 1.4rem; margin-top: 1.5rem; }
+.secondary-button { color: #18202b; background: transparent; }
+.secondary-button:hover { background: #e4e8ec; }
+.report-form { display: grid; gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #d5dae0; }
 .complete-state { border-top: 1px solid #d5dae0; border-bottom: 1px solid #d5dae0; padding: 3rem 0; }
 .complete-state h1 { max-width: 18ch; margin-bottom: 1rem; font-size: clamp(2.1rem, 4.5vw, 4rem); }.complete-state > p:last-of-type { max-width: 55ch; margin-bottom: 1.5rem; color: #5a6472; line-height: 1.55; }
 @keyframes marker-sweep { to { transform: scaleX(1); } }
