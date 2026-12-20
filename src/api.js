@@ -1,4 +1,4 @@
-const defaultTimeoutMs = 70_000;
+const defaultTimeoutMs = 120_000;
 
 async function request(path, options, timeoutMs = defaultTimeoutMs) {
   const controller = new AbortController();

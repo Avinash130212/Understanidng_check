@@ -42,13 +42,28 @@ const validPlan = {
   ],
 };
 
-test("accepts exactly one code and approach question, two edge questions, and two twist questions", () => {
+test("accepts a six-question plan that includes every required question type", () => {
   assert.equal(validateInterviewPlan(validPlan), true);
 });
 
-test("rejects a plan with an incorrect question-type count", () => {
+test("accepts an approach-specific mix that shifts the remaining slots", () => {
+  const adaptivePlan = structuredClone(validPlan);
+  adaptivePlan.interviewQuestions[5] = question("q6", "code");
+
+  assert.equal(validateInterviewPlan(adaptivePlan), true);
+});
+
+test("rejects a plan missing a required question type", () => {
   const invalidPlan = structuredClone(validPlan);
-  invalidPlan.interviewQuestions[5] = question("q6", "edge");
+  invalidPlan.interviewQuestions[4] = question("q5", "code");
+  invalidPlan.interviewQuestions[5] = question("q6", "code");
+
+  assert.equal(validateInterviewPlan(invalidPlan), false);
+});
+
+test("rejects a plan with no code question tied to submitted lines", () => {
+  const invalidPlan = structuredClone(validPlan);
+  invalidPlan.interviewQuestions[0].codeLines = null;
 
   assert.equal(validateInterviewPlan(invalidPlan), false);
 });

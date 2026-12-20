@@ -25,10 +25,15 @@ Open the local URL shown by Vite (usually `http://localhost:5173`).
 
 ## Backend question generation (Version 1, Step 2)
 
-The Gemini-backed backend is in `backend/`. It validates a submission and
-generates a private six-question plan: one code question, one approach
-question, two edge-case questions, and two constraint twists. Answer keys stay
-on the server and are never returned in the browser question response.
+The Gemini-backed backend is in `backend/`. Before generating questions, a
+preflight check rejects submissions whose code is not syntactically valid for
+the chosen language or does not appear to solve the given problem. For valid
+submissions it analyzes the submitted approach and generates a private,
+approach-specific six-question plan. Every plan includes at least one code
+question, one approach question, one edge-case question, and one constraint
+twist; the remaining slots are chosen based on what is most revealing for that
+code. Answer keys stay on the server and are never returned in the browser
+question response.
 
 ```powershell
 cd backend
@@ -43,8 +48,8 @@ frontend.
 
 The backend uses the official `@google/genai` SDK (the same client as the
 standalone `gemini-test.js` check) with structured JSON output. The default
-model is `gemini-3.5-flash-lite`; plan, follow-up, and grading models can be
-overridden in `backend/.env`. To verify the key and model quickly, run:
+model is `gemini-3.5-flash-lite`; check, plan, follow-up, and grading models
+can be overridden in `backend/.env`. To verify the key and model quickly, run:
 
 ```powershell
 npm run test:gemini

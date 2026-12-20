@@ -9,6 +9,7 @@ import { checkNeedsFollowUp } from "./follow-up.js";
 import { generateInterviewPlan, toPublicQuestion } from "./interview-plan.js";
 import { appendReport } from "./report-store.js";
 import { getSession, saveSession } from "./session-store.js";
+import { analyzeSubmission } from "./submission-check.js";
 import { validateInterviewAnswer, validateInterviewStart } from "./validation.js";
 
 dotenv.config();
@@ -31,11 +32,26 @@ app.post("/api/v1/interviews", async (request, response) => {
     return response.status(400).json({ error: validation.error });
   }
 
+  let check;
   try {
-    const plan = await generateInterviewPlan(validation.value);
+    check = await analyzeSubmission(validation.value);
+  } catch (error) {
+    console.error("Submission check failed:", error.message);
+    return response.status(503).json({
+      error: "Unable to check the submitted code right now. Please retry.",
+    });
+  }
+
+  if (!check.ok) {
+    return response.status(422).json({ error: check.message, code: check.code });
+  }
+
+  try {
+    const plan = await generateInterviewPlan(validation.value, check.analysis);
     const session = {
       id: randomUUID(),
       submission: validation.value,
+      analysis: check.analysis,
       plan,
       answers: [],
       currentQuestionIndex: 0,
