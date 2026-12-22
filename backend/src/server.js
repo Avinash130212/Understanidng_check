@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import { appConfig } from "../../config/app-config.js";
 import { submitAnswer } from "./answer-service.js";
 import { checkNeedsFollowUp } from "./follow-up.js";
+import { appendGrade } from "./grade-store.js";
+import { gradeInterview } from "./grading.js";
 import { generateInterviewPlan, toPublicQuestion } from "./interview-plan.js";
 import { appendReport } from "./report-store.js";
 import { getSession, saveSession } from "./session-store.js";
@@ -17,6 +19,7 @@ dotenv.config();
 const app = express();
 const port = Number(process.env.PORT || 3001);
 const reportsFilePath = fileURLToPath(new URL("../data/reports.jsonl", import.meta.url));
+const gradesFilePath = fileURLToPath(new URL("../data/grades.jsonl", import.meta.url));
 
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json({ limit: "100kb" }));
@@ -89,6 +92,46 @@ app.post("/api/v1/interviews/:id/answers", async (request, response) => {
     return response.status(503).json({
       error: "Unable to review that answer right now. Please retry.",
     });
+  }
+});
+
+app.post("/api/v1/interviews/:id/grade", async (request, response) => {
+  const session = getSession(request.params.id);
+  if (!session) {
+    return response.status(404).json({ error: "session expired, start again" });
+  }
+
+  if (session.currentQuestionIndex < session.plan.interviewQuestions.length) {
+    return response.status(409).json({ error: "Finish the interview before grading." });
+  }
+
+  if (session.grade) {
+    return response.json(session.grade);
+  }
+
+  try {
+    const grade = await gradeInterview({
+      problem: session.submission.problem,
+      code: session.submission.code,
+      questions: session.plan.interviewQuestions,
+      transcript: session.answers,
+    });
+    session.grade = grade;
+
+    try {
+      await appendGrade(gradesFilePath, {
+        sessionId: session.id,
+        gradedAt: new Date().toISOString(),
+        ...grade,
+      });
+    } catch (error) {
+      console.error("Grade persistence failed:", error.message);
+    }
+
+    return response.json(grade);
+  } catch (error) {
+    console.error("Interview grading failed:", error.message);
+    return response.status(503).json({ error: "Unable to grade this interview right now. Please retry." });
   }
 });
 

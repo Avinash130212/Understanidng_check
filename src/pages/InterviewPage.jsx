@@ -1,11 +1,21 @@
 import { useEffect, useState } from "react";
-import { reportQuestion, submitInterviewAnswer } from "../api.js";
+import { gradeInterview, reportQuestion, submitInterviewAnswer } from "../api.js";
+import { VerdictPage } from "./VerdictPage.jsx";
 
 function readSession() {
   try {
     return JSON.parse(sessionStorage.getItem("understanding-check-session"));
   } catch {
     return null;
+  }
+}
+
+function saveGrade(grade) {
+  try {
+    const stored = readSession();
+    if (stored) sessionStorage.setItem("understanding-check-session", JSON.stringify({ ...stored, grade }));
+  } catch {
+    // Storage may be unavailable; the in-memory grade still renders.
   }
 }
 
@@ -29,11 +39,33 @@ export function InterviewPage({ navigate }) {
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [grade, setGrade] = useState(() => readSession()?.grade || null);
+  const [grading, setGrading] = useState(false);
+  const [gradeError, setGradeError] = useState("");
   const [reportOpen, setReportOpen] = useState(false);
   const [reportNote, setReportNote] = useState("");
   const [reportNotice, setReportNotice] = useState("");
 
-  useEffect(() => { if (!session || !question) navigate("/"); }, [navigate, question, session]);
+  useEffect(() => { if (!session || (!question && !grade)) navigate("/"); }, [grade, navigate, question, session]);
+
+  async function requestGrade() {
+    setGrading(true);
+    setGradeError("");
+    try {
+      const result = await gradeInterview(session.sessionId);
+      setGrade(result);
+      saveGrade(result);
+    } catch (error) {
+      setGradeError(error.message);
+    } finally {
+      setGrading(false);
+    }
+  }
+
+  if (grade) {
+    return <VerdictPage grade={grade} session={session} onRestart={() => navigate("/")} />;
+  }
+
   if (!session || !question) return null;
 
   async function sendAnswer(event) {
@@ -54,6 +86,7 @@ export function InterviewPage({ navigate }) {
         setReportOpen(false);
       } else if (result.done) {
         setDone(true);
+        await requestGrade();
       }
     } catch (error) {
       setNotice(error.message);
@@ -76,7 +109,16 @@ export function InterviewPage({ navigate }) {
   }
 
   if (done) {
-    return <section className="complete-state"><p>Interview complete</p><h1>All six answers are saved.</h1><p>Grading and the verdict page are the next phase.</p><button type="button" onClick={() => navigate("/")}>Start another interview</button></section>;
+    return <section className="complete-state">
+      <p>Interview complete</p>
+      <h1>{grading ? "Grading your answers…" : gradeError ? "Grading did not finish." : "Preparing your verdict…"}</h1>
+      <p>{grading ? "Scoring each answer against the rubric and pulling evidence quotes from your responses." : gradeError || "This usually takes a few seconds."}</p>
+      {gradeError && <div className="form-notice complete-retry" role="status">
+        <p>{gradeError}</p>
+        <button type="button" onClick={requestGrade} disabled={grading}>{grading ? "Retrying…" : "Retry grading"}</button>
+      </div>}
+      {!grading && <button className="secondary-button" type="button" onClick={() => navigate("/")}>Start another interview</button>}
+    </section>;
   }
 
   return <section className="interview-section" aria-labelledby="interview-title">

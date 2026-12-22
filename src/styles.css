@@ -64,6 +64,35 @@ button:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
 .report-form { display: grid; gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #d5dae0; }
 .complete-state { border-top: 1px solid #d5dae0; border-bottom: 1px solid #d5dae0; padding: 3rem 0; }
 .complete-state h1 { max-width: 18ch; margin-bottom: 1rem; font-size: clamp(2.1rem, 4.5vw, 4rem); }.complete-state > p:last-of-type { max-width: 55ch; margin-bottom: 1.5rem; color: #5a6472; line-height: 1.55; }
+.complete-retry { display: grid; justify-items: start; gap: 0.85rem; margin: 0 0 1.5rem; }
+.verdict-section { max-width: 860px; padding-top: clamp(3rem, 7vw, 5.5rem); }
+.verdict-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #d5dae0; }
+.verdict-heading > div:first-child > p:first-child { margin-bottom: 0.45rem; color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.verdict-heading h1 { max-width: 16ch; margin-bottom: 0.9rem; font-size: clamp(2.1rem, 5vw, 3.8rem); letter-spacing: -0.055em; line-height: 0.98; }
+.verdict-summary { max-width: 55ch; margin-bottom: 0; color: #414c5a; font-size: 1.02rem; line-height: 1.55; }
+.verdict-score { display: grid; min-width: 8.5rem; padding: 1.1rem 1rem; border: 1px solid #18202b; border-radius: 8px; background: #ffd84d; text-align: center; }
+.verdict-score span { font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.verdict-score small { margin-top: 0.35rem; font-family: "JetBrains Mono", monospace; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.verdict-score.verdict-memorized { background: #f3d9d4; }.verdict-score.verdict-not_enough_evidence { background: #e4e8ec; }
+.verdict-context { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #d5dae0; }
+.verdict-context span { color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; }
+.verdict-context p { margin: 0; font-family: "JetBrains Mono", monospace; font-size: 0.8rem; line-height: 1.5; white-space: pre-wrap; }
+.dimension-list { display: grid; gap: 1rem; margin: 2rem 0; }
+.dimension-card { padding: 1.15rem 1.25rem; border: 1px solid #d5dae0; border-radius: 6px; background: #fff; }
+.dimension-card header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.dimension-card h2 { margin: 0; font-size: 1.06rem; letter-spacing: -0.02em; }
+.dimension-meta { display: flex; align-items: baseline; gap: 0.85rem; color: #5a6472; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; white-space: nowrap; }
+.dimension-meta strong { color: #18202b; font-size: 0.78rem; }
+.score-track { height: 0.5rem; overflow: hidden; border-radius: 999px; background: #e4e8ec; }
+.score-fill { display: block; height: 100%; border-radius: inherit; background: #2f7d4f; }
+.score-fill.score-1 { background: #b07a10; }.score-fill.score-0 { background: #b3402f; }
+.dimension-card blockquote { margin: 0.9rem 0 0; padding: 0.65rem 0.85rem; border-left: 3px solid #ffd84d; color: #293441; background: #f8f9fa; font-size: 0.9rem; line-height: 1.5; }
+.dimension-reason { margin: 0.75rem 0 0; color: #5a6472; font-size: 0.86rem; line-height: 1.5; }
+.dimension-unassessed { border-style: dashed; background: #f8f9fa; }
+.dimension-unassessed h2, .dimension-unassessed .dimension-reason { color: #5a6472; }
+.verdict-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding-top: 1.5rem; border-top: 1px solid #d5dae0; }
+.verdict-actions p { margin: 0; color: #5a6472; font-size: 0.85rem; }
+@media (max-width: 620px) { .verdict-heading { flex-direction: column; }.verdict-context { grid-template-columns: 1fr; gap: 0.35rem; }.dimension-card header { flex-direction: column; gap: 0.35rem; } }
 @keyframes marker-sweep { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.annotated-line > span:last-child::after { animation: none; transform: scaleX(1); } }
 @media (max-width: 800px) { .hero-layout { grid-template-columns: 1fr; gap: 3rem; }.review-demo { max-width: 620px; min-height: 330px; }.review-note { right: 0.85rem; }.review-note::before { display: none; } }

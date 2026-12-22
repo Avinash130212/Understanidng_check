@@ -40,6 +40,12 @@ export function submitInterviewAnswer(sessionId, answer) {
   });
 }
 
+export function gradeInterview(sessionId) {
+  return request(`/api/v1/interviews/${encodeURIComponent(sessionId)}/grade`, {
+    method: "POST",
+  });
+}
+
 export function reportQuestion(sessionId, questionId, note) {
   return request(`/api/v1/interviews/${encodeURIComponent(sessionId)}/report`, {
     method: "POST",

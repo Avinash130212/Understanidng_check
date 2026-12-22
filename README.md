@@ -5,10 +5,12 @@ learner understands their accepted solution.
 
 ## Current scope
 
-This is Version 0, Step 3: a code-review-inspired React prototype with a
-separate interview page at `/interview` and generic mock questions. It does
-not analyze pasted code yet; real code-specific questions arrive in Version 1
-with the AI backend.
+The app accepts a problem statement or title, a chosen language, and an
+accepted solution. Before starting the interview, the backend checks that the
+code is syntactically valid and plausibly solves the problem. It then analyzes
+the submitted approach, generates six approach-specific questions, asks one
+contextual follow-up when an answer lacks reasoning, and grades the interview
+into a verdict page with weighted scores and evidence quotes.
 
 The prototype accepts C++, Python, Java, and JavaScript solutions. Provide a
 complete problem statement when possible; a familiar problem title is accepted
@@ -23,7 +25,7 @@ npm run dev
 
 Open the local URL shown by Vite (usually `http://localhost:5173`).
 
-## Backend question generation (Version 1, Step 2)
+## Backend interview engine
 
 The Gemini-backed backend is in `backend/`. Before generating questions, a
 preflight check rejects submissions whose code is not syntactically valid for
@@ -54,6 +56,17 @@ can be overridden in `backend/.env`. To verify the key and model quickly, run:
 ```powershell
 npm run test:gemini
 ```
+
+### Grading and verdict
+
+After the sixth answer is submitted, the frontend calls
+`POST /api/v1/interviews/:id/grade`. The grader scores the seven rubric
+dimensions (0, 1, or 2) with an exact evidence quote for every score, then the
+backend computes a weighted percentage over the assessed dimensions only.
+The verdict is `Understood` at 75% or above, `Partially understood` at 50% or
+above, otherwise `Likely memorized`; if no dimension can be assessed the
+verdict is `Not enough evidence`. Each graded interview is appended to
+`backend/data/grades.jsonl`.
 
 ### Read six real Two Sum questions
 
