@@ -66,7 +66,10 @@ backend computes a weighted percentage over the assessed dimensions only.
 The verdict is `Understood` at 75% or above, `Partially understood` at 50% or
 above, otherwise `Likely memorized`; if no dimension can be assessed the
 verdict is `Not enough evidence`. Each graded interview is appended to
-`backend/data/grades.jsonl`.
+`backend/data/grades.jsonl`. Transient Gemini failures (such as `503` high
+demand or `429` rate limits) are retried automatically with exponential
+backoff; if a call still fails, the UI keeps the answer and offers **Retry
+answer** / **Retry grading**.
 
 ### Read six real Two Sum questions
 
@@ -79,6 +82,34 @@ npm run demo:two-sum-bruteforce
 It sends the included accepted C++ brute-force Two Sum solution to Gemini and
 prints only the problem summary, assumptions, and six browser-safe questions.
 It intentionally does not print the private answer keys.
+
+## Voice interaction (free, browser-native)
+
+The interview page uses the browser Web Speech API — no API key or paid
+service:
+
+- Questions and follow-ups are read aloud automatically (with a **Read
+  questions aloud** toggle and a **Replay question** button).
+- **Speak answer** uses speech recognition to transcribe the learner's spoken
+  answer into the answer box (interim text is shown while listening, final text
+  is appended to the answer).
+- **Hands-free** (opt-in per session, remembered in `sessionStorage`) starts
+  the microphone automatically after each question finishes reading and
+  auto-submits the spoken answer after about 3 seconds of silence. The answer
+  box stays editable; typing or pressing **Stop listening** stops the
+  microphone and hands control back to the learner.
+- Starting the microphone stops any question audio, and submitting an answer
+  stops both microphone and speech. If speech recognition ends on silence in
+  normal (non-hands-free) mode, press **Speak answer** again to continue.
+- Speech recognition is best supported in Chrome and Edge; when it is
+  unavailable or microphone permission is denied, the learner can keep typing.
+- Code symbols in generated questions are normalized into spoken words (for
+  example `nums[i]` becomes "nums at index i" and `<=` becomes "less than or
+  equal to") before synthesis.
+
+Automated tests cover the speech normalization, microphone error messages,
+transcript joining, stale speech callbacks, hands-free timings, and the browser
+speech wrapper with mocked browser APIs (`npm test` from the project root).
 
 ## Build for production
 

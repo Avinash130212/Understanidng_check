@@ -137,12 +137,22 @@ export function createGrader(client) {
         ? `\n\nCORRECTION REQUIRED: ${validationError}. Return every rubric dimension. When a dimension was not assessed, use assessed: false, score: null, evidence: "", and a short reason. When assessed, score must be 0, 1, or 2 and evidence must quote the learner's answer exactly.`
         : "";
 
-      const result = await client.generateJson({
-        systemInstruction: "You are a strict but fair DSA understanding grader. Grade only the learner's answers. Return only JSON matching the supplied schema.",
-        prompt: prompt + correction,
-        schema: gradingSchema,
-        temperature: 0,
-      });
+      let result;
+      try {
+        result = await client.generateJson({
+          systemInstruction: "You are a strict but fair DSA understanding grader. Grade only the learner's answers. Return only JSON matching the supplied schema.",
+          prompt: prompt + correction,
+          schema: gradingSchema,
+          temperature: 0,
+        });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        if (/invalid .*JSON response|returned no .* text/i.test(message) && attempt === 0) {
+          validationError = "Previous response was not valid JSON matching the required schema.";
+          continue;
+        }
+        throw error;
+      }
 
       try {
         return evaluateGradingResult(result);
@@ -159,6 +169,11 @@ export async function gradeInterview(input) {
   const client = createGeminiClient(
     process.env.GEMINI_API_KEY,
     process.env.GEMINI_MODEL_GRADE || appConfig.llm.model,
+    {
+      timeoutMs: 45_000,
+      maxRetries: 5,
+      retryBaseDelayMs: 500,
+    },
   );
   return createGrader(client)(input);
 }
