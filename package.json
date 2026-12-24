@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "start": "node backend/src/server.js",
+    "postinstall": "npm --prefix backend install --omit=dev",
     "test": "node --test test/api.test.js test/voice.test.js"
   },
   "dependencies": {

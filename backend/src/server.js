@@ -1,6 +1,8 @@
 import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { appConfig } from "../../config/app-config.js";
@@ -14,15 +16,17 @@ import { getSession, saveSession } from "./session-store.js";
 import { analyzeSubmission } from "./submission-check.js";
 import { validateInterviewAnswer, validateInterviewStart } from "./validation.js";
 
-dotenv.config();
+dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
 
 const app = express();
 const port = Number(process.env.PORT || 3001);
 const reportsFilePath = fileURLToPath(new URL("../data/reports.jsonl", import.meta.url));
 const gradesFilePath = fileURLToPath(new URL("../data/grades.jsonl", import.meta.url));
+const distDir = fileURLToPath(new URL("../../dist", import.meta.url));
 
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json({ limit: "100kb" }));
+app.use(express.static(distDir));
 
 app.get("/api/v1/health", (_request, response) => {
   response.json({ status: "ok", provider: appConfig.llm.provider });
@@ -157,6 +161,19 @@ app.post("/api/v1/interviews/:id/report", async (request, response) => {
     console.error("Question report failed:", error.message);
     return response.status(503).json({ error: "Unable to save the report right now." });
   }
+});
+
+app.use((request, response, next) => {
+  if (request.method !== "GET" || request.path.startsWith("/api/")) {
+    return next();
+  }
+
+  const indexFile = path.join(distDir, "index.html");
+  if (!existsSync(indexFile)) {
+    return next();
+  }
+
+  return response.sendFile(indexFile);
 });
 
 export const server = app.listen(port, () => {

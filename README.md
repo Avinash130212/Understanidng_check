@@ -116,3 +116,16 @@ speech wrapper with mocked browser APIs (`npm test` from the project root).
 ```powershell
 npm run build
 ```
+
+## Deploy on Render
+
+The repository deploys as a single Render **Web Service** with the Node runtime:
+
+- **Build command:** `npm install && npm run build`
+- **Start command:** `npm start`
+- **Health check path:** `/api/v1/health`
+- **Environment variable:** `GEMINI_API_KEY` (plus optional `GEMINI_MODEL_*` overrides)
+
+The root `postinstall` installs the backend dependencies, and `npm start` runs
+the Express backend, which serves both the API and the built Vite app from
+`dist/`, including the client-side `/interview` route.
