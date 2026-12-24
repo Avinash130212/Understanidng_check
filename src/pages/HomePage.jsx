@@ -85,8 +85,8 @@ export function HomePage({ navigate }) {
   }
 
   return <>
-    <div className="hero-layout" id="top"><section className="intro-copy" aria-labelledby="app-title"><h1 id="app-title">Solved it. But do you understand it?</h1><p>Paste a problem you solved and your accepted code. You&apos;ll be interviewed on it, then told whether you understood the solution or memorized it.</p></section><HeroCodeReview /></div>
-    <section className="setup-section" aria-labelledby="start-title"><div className="section-heading"><p>Start with work you have already solved</p><h2 id="start-title">Paste your problem and solution</h2></div>
+    <div className="hero-layout" id="top"><section className="intro-copy" aria-labelledby="app-title"><h1 id="app-title">Solved it. But do you understand it?</h1><p>Paste a problem you solved and your accepted code. You&apos;ll be interviewed on it, then told whether you understood the solution or memorized it.</p><a className="hero-cta" href="#setup">Start the interview</a></section><HeroCodeReview /></div>
+    <section className="setup-section" id="setup" aria-labelledby="start-title"><div className="section-heading"><p>Start with work you have already solved</p><h2 id="start-title">Paste your problem and solution</h2></div>
       <form className="setup-form" onSubmit={handleStart}>
         <label htmlFor="problem">Problem statement or title<textarea id="problem" value={problem} onChange={(event) => setProblem(event.target.value)} aria-describedby="problem-help" placeholder="Prefer the complete problem statement. A standard problem title also works." rows="5" /></label><p className="field-help" id="problem-help">Include constraints, input/output details, and examples whenever possible.</p>
         <label htmlFor="language">Solution language<select id="language" value={language} onChange={(event) => setLanguage(event.target.value)}><option value="">Choose a language</option><option value="C++">C++</option><option value="Python">Python</option><option value="Java">Java</option><option value="JavaScript">JavaScript</option></select></label>
