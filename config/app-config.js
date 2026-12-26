@@ -9,6 +9,7 @@ export const appConfig = {
   thresholds: {
     understoodPercent: 75,
     partiallyUnderstoodPercent: 50,
+    aiAnswerRetryConfidence: 0.8,
   },
   weights: {
     constraint_twist: 4,
