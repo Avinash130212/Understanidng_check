@@ -1,0 +1,194 @@
+{
+  "marked": "simulated",
+  "target": "local-http",
+  "model": "gemini-3.5-flash-lite",
+  "measuredAt": "2026-12-29T15:27:31.925Z",
+  "speedCaseId": "longest-substring__strong",
+  "records": [
+    {
+      "endpoint": "GET /api/v1/health",
+      "runIndex": 1,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:39.369Z",
+      "latencyMs": 217.09,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "runIndex": 2,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:39.662Z",
+      "latencyMs": 23.21,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "runIndex": 3,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:39.754Z",
+      "latencyMs": 11.51,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "runIndex": 4,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:39.833Z",
+      "latencyMs": 10.67,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "runIndex": 5,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:39.911Z",
+      "latencyMs": 22.09,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "runIndex": 6,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:39.989Z",
+      "latencyMs": 21.31,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "runIndex": 7,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:40.069Z",
+      "latencyMs": 21.57,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "runIndex": 8,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:40.147Z",
+      "latencyMs": 22.26,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "runIndex": 9,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:40.224Z",
+      "latencyMs": 6.47,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "runIndex": 10,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:40.287Z",
+      "latencyMs": 21.33,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "POST /api/v1/interviews/:id/grade",
+      "runIndex": 1,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:46.868Z",
+      "latencyMs": 2989.18,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"verdict\":\"understood\",\"verdictLabel\":\"Understood\",\"scorePercent\":97,\"weightedScore\":35,\"maxWeightedScore\":36,\"assessedWeight\":18,\"dimensions\":[{\"key\":\"constraint_twist\",\"label\":\"Constraint twists\",\"weight\":4,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.\",\"reason\":\"The learner correctly answers that the hash map violates strict O(1) space for arbitrary alphabets, explains why, and mentions an alternative.\"},{\"key\":\"edge_cases\",\"label\":\"Edge cases\",\"weight\":4,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0.\",\"reason\":\"The learner completely and accurately addresses the empty string edge case, explaining why the loop is skipped and what value is returned.\"},{\"key\":\"why_this_approach\",\"label\":\"Why this approach\",\"weight\":3,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards, re-including invalid characters. Checking last_seen[ch] >= left ensures I only shrink the window when the duplicate actually lies inside it.\",\"reason\":\"The learner provides thorough reasoning explaining why the index comparison check against 'left' is necessary to prevent invalid backward movement.\"},{\"key\":\"code_explanation\",\"label\":\"Code explanation\",\"weight\":3,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer.\",\"reason\":\"The learner clearly details how line 9 interacts with the pointers and calculates window sizes.\"},{\"key\":\"pattern_recognition\",\"label\":\"Pattern recognition\",\"weight\":2,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1. That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right.\",\"reason\":\"The learner successfully recognizes the sliding window pattern and describes its exact window-shrinking logic.\"},{\"key\":\"time_space_complexity\",\"label\":\"Time and space complexity\",\"weight\":1,\"assessed\":true,\"score\":1,\"maxScore\":2,\"evidence\":\"O(min(n, alphabet)) extra space\",\"reason\":\"Complexity is mentioned briefly but not fully asked for or explained in depth; treated as correct but shallow.\"},{\"key\":\"dry_run\",\"label\":\"Dry run\",\"weight\":1,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2... The function returns 3.\",\"reason\":\"The learner provides a complete and accurate step-by-step trace of the algorithm using 'pwwkew'.\"}]}",
+      "error": null,
+      "grade": {
+        "verdict": "understood",
+        "scorePercent": 97
+      }
+    },
+    {
+      "endpoint": "POST /api/v1/interviews/:id/grade",
+      "runIndex": 2,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:26:56.374Z",
+      "latencyMs": 2774.72,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"verdict\":\"understood\",\"verdictLabel\":\"Understood\",\"scorePercent\":100,\"weightedScore\":36,\"maxWeightedScore\":36,\"assessedWeight\":18,\"dimensions\":[{\"key\":\"constraint_twist\",\"label\":\"Constraint twists\",\"weight\":4,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.\",\"reason\":\"The learner correctly recognizes that the current code violates strict O(1) space for arbitrary alphabets, explains why, and discusses alternatives.\"},{\"key\":\"edge_cases\",\"label\":\"Edge cases\",\"weight\":4,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0.\",\"reason\":\"The learner accurately addresses the empty string edge case and clearly explains the control flow.\"},{\"key\":\"why_this_approach\",\"label\":\"Why this approach\",\"weight\":3,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"Because last_seen is never cleared, it can contain a character whose most recent occurrence is before left, outside the current valid window. If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards\",\"reason\":\"The learner gives a thorough explanation of why the threshold condition is necessary to prevent stale window indices from pulling the left pointer backward.\"},{\"key\":\"code_explanation\",\"label\":\"Code explanation\",\"weight\":3,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer.\",\"reason\":\"The learner explains the line-by-line mechanics of the window calculation and tracking with high clarity.\"},{\"key\":\"pattern_recognition\",\"label\":\"Pattern recognition\",\"weight\":2,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1. That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right.\",\"reason\":\"Demonstrates clear recognition of the optimized sliding window pattern using a hash map to skip positions.\"},{\"key\":\"time_space_complexity\",\"label\":\"Time and space complexity\",\"weight\":1,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space.\",\"reason\":\"Explicitly discusses the space complexity bounds in terms of input size and alphabet.\"},{\"key\":\"dry_run\",\"label\":\"Dry run\",\"weight\":1,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2... The function returns 3.\",\"reason\":\"Provides a comprehensive, accurate step-by-step trace of the string 'pwwkew'.\"}]}",
+      "error": null,
+      "grade": {
+        "verdict": "understood",
+        "scorePercent": 100
+      }
+    },
+    {
+      "endpoint": "POST /api/v1/interviews/:id/grade",
+      "runIndex": 3,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:27:05.664Z",
+      "latencyMs": 2904.09,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"verdict\":\"understood\",\"verdictLabel\":\"Understood\",\"scorePercent\":100,\"weightedScore\":36,\"maxWeightedScore\":36,\"assessedWeight\":18,\"dimensions\":[{\"key\":\"constraint_twist\",\"label\":\"Constraint twists\",\"weight\":4,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.\",\"reason\":\"The learner correctly recognizes that the hash map violates strict O(1) space for arbitrary alphabets, explains why, and discusses alternatives.\"},{\"key\":\"edge_cases\",\"label\":\"Edge cases\",\"weight\":4,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0.\",\"reason\":\"The learner thoroughly explains the behavior on an empty string with precise reasoning about the loop and initial state.\"},{\"key\":\"why_this_approach\",\"label\":\"Why this approach\",\"weight\":3,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"Because last_seen is never cleared, it can contain a character whose most recent occurrence is before left, outside the current valid window. If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards\",\"reason\":\"The learner gives a thorough explanation of why the threshold check against the left pointer is needed to prevent stale indices from breaking the window.\"},{\"key\":\"code_explanation\",\"label\":\"Code explanation\",\"weight\":3,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer.\",\"reason\":\"The learner provides a comprehensive explanation of how the window size is calculated and how the max variable tracks the longest valid string.\"},{\"key\":\"pattern_recognition\",\"label\":\"Pattern recognition\",\"weight\":2,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1. That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right.\",\"reason\":\"The learner clearly identifies the sliding window mechanism and how the pointers maintain a duplicate-free span.\"},{\"key\":\"time_space_complexity\",\"label\":\"Time and space complexity\",\"weight\":1,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.\",\"reason\":\"The learner accurately evaluates complexity trade-offs regarding space and time constraints.\"},{\"key\":\"dry_run\",\"label\":\"Dry run\",\"weight\":1,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2... The function returns 3.\",\"reason\":\"The learner walks through the trace step by step with accurate tracking of variables and state updates.\"}]}",
+      "error": null,
+      "grade": {
+        "verdict": "understood",
+        "scorePercent": 100
+      }
+    },
+    {
+      "endpoint": "POST /api/v1/interviews/:id/grade",
+      "runIndex": 4,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:27:15.072Z",
+      "latencyMs": 3017.57,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"verdict\":\"understood\",\"verdictLabel\":\"Understood\",\"scorePercent\":100,\"weightedScore\":36,\"maxWeightedScore\":36,\"assessedWeight\":18,\"dimensions\":[{\"key\":\"constraint_twist\",\"label\":\"Constraint twists\",\"weight\":4,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.\",\"reason\":\"The learner correctly identified that the hash map violates strict O(1) space for arbitrary alphabets, explained why, and aligned properly with the solution survivability rule.\"},{\"key\":\"edge_cases\",\"label\":\"Edge cases\",\"weight\":4,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0.\",\"reason\":\"The learner handles the empty string edge case thoroughly by explaining the loop skipping behavior and the returned value.\"},{\"key\":\"why_this_approach\",\"label\":\"Why this approach\",\"weight\":3,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"Because last_seen is never cleared, it can contain a character whose most recent occurrence is before left, outside the current valid window. If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards\",\"reason\":\"The learner explains clearly why the condition last_seen[ch] >= left is necessary to prevent moving the left pointer backwards due to stale entries.\"},{\"key\":\"code_explanation\",\"label\":\"Code explanation\",\"weight\":3,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer.\",\"reason\":\"The learner clearly details how the pointers interact with the window size computation and best tracking.\"},{\"key\":\"pattern_recognition\",\"label\":\"Pattern recognition\",\"weight\":2,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1. That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right.\",\"reason\":\"Demonstrates clear understanding of the sliding window pattern and its pointer jump optimization.\"},{\"key\":\"time_space_complexity\",\"label\":\"Time and space complexity\",\"weight\":1,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space.\",\"reason\":\"Accurately discusses space bounds in relation to the alphabet size.\"},{\"key\":\"dry_run\",\"label\":\"Dry run\",\"weight\":1,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2... The function returns 3.\",\"reason\":\"Provides a comprehensive and accurate trace of the code using the string 'pwwkew'.\"}]}",
+      "error": null,
+      "grade": {
+        "verdict": "understood",
+        "scorePercent": 100
+      }
+    },
+    {
+      "endpoint": "POST /api/v1/interviews/:id/grade",
+      "runIndex": 5,
+      "phase": "warm",
+      "startedAt": "2026-12-29T15:27:24.600Z",
+      "latencyMs": 7321.56,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"verdict\":\"understood\",\"verdictLabel\":\"Understood\",\"scorePercent\":100,\"weightedScore\":36,\"maxWeightedScore\":36,\"assessedWeight\":18,\"dimensions\":[{\"key\":\"constraint_twist\",\"label\":\"Constraint twists\",\"weight\":4,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.\",\"reason\":\"The learner correctly recognizes that the current approach does not inherently run in O(1) space for arbitrary alphabets, explains why, and discusses the trade-off under strict O(1) constraints.\"},{\"key\":\"edge_cases\",\"label\":\"Edge cases\",\"weight\":4,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0.\",\"reason\":\"The learner thoroughly explains how the empty string case is handled by tracing the loop skipping and the return value.\"},{\"key\":\"why_this_approach\",\"label\":\"Why this approach\",\"weight\":3,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"Because last_seen is never cleared, it can contain a character whose most recent occurrence is before left, outside the current valid window. If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards\",\"reason\":\"The learner clearly justifies why checking the index condition is necessary to prevent stale indices from pulling the left pointer backward.\"},{\"key\":\"code_explanation\",\"label\":\"Code explanation\",\"weight\":3,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer.\",\"reason\":\"The learner explains the line-by-line mechanics and the logic behind tracking window lengths and updating the maximum.\"},{\"key\":\"pattern_recognition\",\"label\":\"Pattern recognition\",\"weight\":2,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1. That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right.\",\"reason\":\"The learner demonstrates a solid understanding of the sliding window pattern and how pointers are adjusted.\"},{\"key\":\"time_space_complexity\",\"label\":\"Time and space complexity\",\"weight\":1,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space\",\"reason\":\"The learner explicitly identifies space complexity details.\"},{\"key\":\"dry_run\",\"label\":\"Dry run\",\"weight\":1,\"assessed\":true,\"score\":2,\"maxScore\":2,\"evidence\":\"Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2... The function returns 3.\",\"reason\":\"The learner provides a complete and accurate trace of the code using the string 'pwwkew'.\"}]}",
+      "error": null,
+      "grade": {
+        "verdict": "understood",
+        "scorePercent": 100
+      }
+    }
+  ]
+}

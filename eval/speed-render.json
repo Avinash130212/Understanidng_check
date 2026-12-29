@@ -1,0 +1,247 @@
+{
+  "marked": "simulated",
+  "target": "render-http",
+  "baseUrl": "https://understanidng-check.onrender.com",
+  "model": "gemini-3.5-flash-lite",
+  "measuredAt": "2026-12-29T15:05:05.040Z",
+  "probeProblemId": "group-anagrams",
+  "records": [
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "cold",
+      "runIndex": 1,
+      "startedAt": "2026-12-29T14:59:15.991Z",
+      "latencyMs": 12473.12,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "warm",
+      "runIndex": 1,
+      "startedAt": "2026-12-29T14:59:28.493Z",
+      "latencyMs": 261.08,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "warm",
+      "runIndex": 2,
+      "startedAt": "2026-12-29T14:59:28.924Z",
+      "latencyMs": 322.66,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "warm",
+      "runIndex": 3,
+      "startedAt": "2026-12-29T14:59:29.407Z",
+      "latencyMs": 303.78,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "warm",
+      "runIndex": 4,
+      "startedAt": "2026-12-29T14:59:29.875Z",
+      "latencyMs": 269.08,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "warm",
+      "runIndex": 5,
+      "startedAt": "2026-12-29T14:59:30.312Z",
+      "latencyMs": 299.35,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "warm",
+      "runIndex": 6,
+      "startedAt": "2026-12-29T14:59:30.778Z",
+      "latencyMs": 284.12,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "warm",
+      "runIndex": 7,
+      "startedAt": "2026-12-29T14:59:31.234Z",
+      "latencyMs": 277.07,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "warm",
+      "runIndex": 8,
+      "startedAt": "2026-12-29T14:59:31.668Z",
+      "latencyMs": 252.86,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "warm",
+      "runIndex": 9,
+      "startedAt": "2026-12-29T14:59:32.090Z",
+      "latencyMs": 305.43,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "GET /api/v1/health",
+      "phase": "warm",
+      "runIndex": 10,
+      "startedAt": "2026-12-29T14:59:32.557Z",
+      "latencyMs": 269.87,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"status\":\"ok\",\"provider\":\"gemini\"}",
+      "error": null
+    },
+    {
+      "endpoint": "POST /api/v1/interviews",
+      "phase": "warm",
+      "sample": 1,
+      "startedAt": "2026-12-29T14:59:37.997Z",
+      "latencyMs": 33532.68,
+      "status": 201,
+      "ok": true,
+      "bodyText": "{\"sessionId\":\"8e7c5ee4-9d71-4c98-bc68-5c1320763bc7\",\"question\":{\"id\":\"q1_code\",\"type\":\"code\",\"text\":\"What is the purpose of initializing groups with defaultdict(list) on line 5, and how does it prevent KeyError exceptions during the loop?\",\"codeLines\":[5,5]},\"totalQuestions\":6}",
+      "error": null,
+      "response": {
+        "sessionId": "8e7c5ee4-9d71-4c98-bc68-5c1320763bc7",
+        "question": {
+          "id": "q1_code",
+          "type": "code",
+          "text": "What is the purpose of initializing groups with defaultdict(list) on line 5, and how does it prevent KeyError exceptions during the loop?",
+          "codeLines": [
+            5,
+            5
+          ]
+        },
+        "totalQuestions": 6
+      }
+    },
+    {
+      "endpoint": "POST /api/v1/interviews/:id/answers",
+      "phase": "warm",
+      "sample": 1,
+      "startedAt": "2026-12-29T15:00:11.533Z",
+      "latencyMs": 55619.32,
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "mainAnswers": 6,
+      "totalQuestions": 6
+    },
+    {
+      "endpoint": "POST /api/v1/interviews/:id/grade",
+      "phase": "warm",
+      "sample": 1,
+      "startedAt": "2026-12-29T15:02:12.249Z",
+      "latencyMs": 10559.83,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"verdict\":\"memorized\",\"verdictLabel\":\"Likely memorized\",\"scorePercent\":0,\"weightedScore\":0,\"maxWeightedScore\":34,\"assessedWeight\":17,\"dimensions\":[{\"key\":\"constraint_twist\",\"label\":\"Constraint twists\",\"weight\":4,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"The learner gave a generic boilerplate answer that does not address character frequency counts or time complexity constraints for twists.\"},{\"key\":\"edge_cases\",\"label\":\"Edge cases\",\"weight\":4,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"The learner's answer is generic and does not explain how empty strings are handled by the code.\"},{\"key\":\"why_this_approach\",\"label\":\"Why this approach\",\"weight\":3,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"The learner provided a generic loop description instead of explaining why sorting strings creates a canonical signature for anagrams.\"},{\"key\":\"code_explanation\",\"label\":\"Code explanation\",\"weight\":3,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"The learner's responses are generic statements that do not address defaultdict, KeyError prevention, or list(groups.values()).\"},{\"key\":\"pattern_recognition\",\"label\":\"Pattern recognition\",\"weight\":2,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"No valid pattern recognition or grouping concept was demonstrated.\"},{\"key\":\"time_space_complexity\",\"label\":\"Time and space complexity\",\"weight\":1,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"The learner did not discuss time or space complexity.\"},{\"key\":\"dry_run\",\"label\":\"Dry run\",\"weight\":1,\"assessed\":false,\"score\":null,\"maxScore\":2,\"evidence\":\"\",\"reason\":\"not assessed\"}]}",
+      "error": null,
+      "grade": {
+        "verdict": "memorized",
+        "scorePercent": 0
+      }
+    },
+    {
+      "endpoint": "POST /api/v1/interviews",
+      "phase": "warm",
+      "sample": 2,
+      "startedAt": "2026-12-29T15:02:27.814Z",
+      "latencyMs": 24522.01,
+      "status": 503,
+      "ok": false,
+      "bodyText": "{\"error\":\"Unable to prepare the interview right now. Check the Gemini API key and try again.\"}",
+      "error": null,
+      "response": {
+        "error": "Unable to prepare the interview right now. Check the Gemini API key and try again."
+      }
+    },
+    {
+      "endpoint": "POST /api/v1/interviews",
+      "phase": "warm",
+      "sample": 3,
+      "startedAt": "2026-12-29T15:02:57.355Z",
+      "latencyMs": 17444.85,
+      "status": 201,
+      "ok": true,
+      "bodyText": "{\"sessionId\":\"2bcb70e0-0374-4a12-8892-c460e9efb9b0\",\"question\":{\"id\":\"q1\",\"type\":\"code\",\"text\":\"What happens on line 5 when we initialize groups as a defaultdict of lists?\",\"codeLines\":[5,5]},\"totalQuestions\":6}",
+      "error": null,
+      "response": {
+        "sessionId": "2bcb70e0-0374-4a12-8892-c460e9efb9b0",
+        "question": {
+          "id": "q1",
+          "type": "code",
+          "text": "What happens on line 5 when we initialize groups as a defaultdict of lists?",
+          "codeLines": [
+            5,
+            5
+          ]
+        },
+        "totalQuestions": 6
+      }
+    },
+    {
+      "endpoint": "POST /api/v1/interviews/:id/answers",
+      "phase": "warm",
+      "sample": 3,
+      "startedAt": "2026-12-29T15:03:14.802Z",
+      "latencyMs": 37120,
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "mainAnswers": 6,
+      "totalQuestions": 6
+    },
+    {
+      "endpoint": "POST /api/v1/interviews/:id/grade",
+      "phase": "warm",
+      "sample": 3,
+      "startedAt": "2026-12-29T15:04:57.020Z",
+      "latencyMs": 8013.33,
+      "status": 200,
+      "ok": true,
+      "bodyText": "{\"verdict\":\"memorized\",\"verdictLabel\":\"Likely memorized\",\"scorePercent\":0,\"weightedScore\":0,\"maxWeightedScore\":34,\"assessedWeight\":17,\"dimensions\":[{\"key\":\"constraint_twist\",\"label\":\"Constraint twists\",\"weight\":4,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"The learner gave a generic boilerplate answer that does not address the specific constraints or twists about stream processing or large string lengths.\"},{\"key\":\"edge_cases\",\"label\":\"Edge cases\",\"weight\":4,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"The learner provided a generic sentence instead of discussing empty strings or how the key is formed for edge cases.\"},{\"key\":\"why_this_approach\",\"label\":\"Why this approach\",\"weight\":3,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"The learner failed to explain the combination of array length N and string length K for the sorting approach.\"},{\"key\":\"code_explanation\",\"label\":\"Code explanation\",\"weight\":3,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"The learner used a generic response that applies to any loop rather than explaining defaultdict or sorted string keys.\"},{\"key\":\"pattern_recognition\",\"label\":\"Pattern recognition\",\"weight\":2,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"Generic phrasing used without recognizing the grouping/hashing pattern.\"},{\"key\":\"time_space_complexity\",\"label\":\"Time and space complexity\",\"weight\":1,\"assessed\":true,\"score\":0,\"maxScore\":2,\"evidence\":\"The algorithm loops through the input elements and updates the data structure with each element, so the final result reflects all elements that were processed.\",\"reason\":\"Did not discuss the complexity or how N and K combine.\"},{\"key\":\"dry_run\",\"label\":\"Dry run\",\"weight\":1,\"assessed\":false,\"score\":null,\"maxScore\":2,\"evidence\":\"\",\"reason\":\"not assessed\"}]}",
+      "error": null,
+      "grade": {
+        "verdict": "memorized",
+        "scorePercent": 0
+      }
+    }
+  ]
+}

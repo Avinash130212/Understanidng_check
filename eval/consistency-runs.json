@@ -1,0 +1,1352 @@
+[
+  {
+    "marked": "simulated",
+    "caseId": "longest-substring__strong",
+    "problemId": "longest-substring",
+    "style": "strong",
+    "runIndex": 1,
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": true,
+    "scorePercent": 100,
+    "weightedScore": 36,
+    "maxWeightedScore": 36,
+    "assessedWeight": 18,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.",
+        "reason": "The learner correctly recognizes that the hash map violates strict O(1) space for arbitrary alphabets, explains why, and provides an alternative."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0.",
+        "reason": "The learner correctly handles the empty string edge case and explains why the loop skips and returns zero."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because last_seen is never cleared, it can contain a character whose most recent occurrence is before left, outside the current valid window. If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards",
+        "reason": "The learner gives a clear, comprehensive reasoning for why the `last_seen[ch] >= left` condition is necessary."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer.",
+        "reason": "The learner clearly explains how the code updates pointers, window ranges, and computes maximum length."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "right and ch are the current position and character. If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1. That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right.",
+        "reason": "The learner clearly demonstrates understanding of the sliding window pattern and how the left pointer adjusts."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.",
+        "reason": "The learner mentions space and time complexities associated with the standard approach and strict constraints."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2. Next w at index 2: seen at 1 which is at least left=0, so left becomes 2, last_seen[w]=2, window is just w of length 1, best stays 2.",
+        "reason": "The learner successfully and accurately traces the code step by step using the string 'pwwkew'."
+      }
+    ],
+    "startedAt": "2026-12-29T15:23:09.874Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "longest-substring__strong",
+    "problemId": "longest-substring",
+    "style": "strong",
+    "runIndex": 2,
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": true,
+    "scorePercent": 100,
+    "weightedScore": 36,
+    "maxWeightedScore": 36,
+    "assessedWeight": 18,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.",
+        "reason": "The learner correctly recognizes that the current approach relies on space proportional to the distinct characters, and addresses the O(1) space constraint twist accurately."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters.",
+        "reason": "The learner clearly explains how the empty string case is handled by the loop and initialization."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards, re-including invalid characters.",
+        "reason": "The learner explains why the condition last_seen[ch] >= left is necessary to prevent moving the left pointer backwards."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer.",
+        "reason": "The learner thoroughly explains how line 9 computes the window length and maintains the maximum value."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1.",
+        "reason": "The learner correctly identifies and explains the sliding window pattern and index tracking mechanism."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space.",
+        "reason": "The learner correctly describes the space complexity characteristics."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2.",
+        "reason": "The learner correctly steps through the code trace for the input string 'pwwkew'."
+      }
+    ],
+    "startedAt": "2026-12-29T15:23:22.492Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "longest-substring__strong",
+    "problemId": "longest-substring",
+    "style": "strong",
+    "runIndex": 3,
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": true,
+    "scorePercent": 100,
+    "weightedScore": 36,
+    "maxWeightedScore": 36,
+    "assessedWeight": 18,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.",
+        "reason": "The learner correctly identifies that the current hash map space complexity depends on the alphabet size and explains what would change or be required under an O(1) space constraint."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0.",
+        "reason": "The learner thoroughly addresses the empty string edge case by detailing loop behavior and return values."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards, re-including invalid characters.",
+        "reason": "The learner clearly explains the necessity of the inequality check against the left pointer rather than just key presence."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer.",
+        "reason": "The learner comprehensively explains how pointer updates interact with the window calculation and maximum tracker."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1. That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right.",
+        "reason": "The learner demonstrates full recognition of the sliding window pattern and how the left pointer management maintains validity."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space",
+        "reason": "The learner explicitly discusses the space utilization bounds."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2. Next w at index 2: seen at 1 which is at least left=0, so left becomes 2...",
+        "reason": "The learner provides a complete and accurate step-by-step trace of the string 'pwwkew'."
+      }
+    ],
+    "startedAt": "2026-12-29T15:23:35.785Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "longest-substring__strong",
+    "problemId": "longest-substring",
+    "style": "strong",
+    "runIndex": 4,
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": true,
+    "scorePercent": 100,
+    "weightedScore": 36,
+    "maxWeightedScore": 36,
+    "assessedWeight": 18,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.",
+        "reason": "The learner correctly identified that the hash map violates strict O(1) space for arbitrary characters and explained the impact on the algorithm."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0.",
+        "reason": "The learner accurately handled the empty string edge case, explaining why the loop is skipped and the correct return value is obtained."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because last_seen is never cleared, it can contain a character whose most recent occurrence is before left, outside the current valid window. If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards",
+        "reason": "The learner thoroughly explained why the condition last_seen[ch] >= left is necessary to prevent stale indices from pulling the left pointer backward."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer.",
+        "reason": "The learner gave a complete and clear explanation of how the window length calculation and max tracking interact with both pointers."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1. That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right.",
+        "reason": "The learner accurately recognized the sliding window pattern and the role of the dictionary in tracking duplicate characters."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.",
+        "reason": "The learner accurately discussed complexity trade-offs under alternative constraints."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2. Next w at index 2: seen at 1 which is at least left=0, so left becomes 2, last_seen[w]=2, window is just w of length 1, best stays 2.",
+        "reason": "The learner successfully traced the code step-by-step for the given input string, accurately updating pointers, map state, and best length."
+      }
+    ],
+    "startedAt": "2026-12-29T15:24:08.274Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "longest-substring__strong",
+    "problemId": "longest-substring",
+    "style": "strong",
+    "runIndex": 5,
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": true,
+    "scorePercent": 100,
+    "weightedScore": 36,
+    "maxWeightedScore": 36,
+    "assessedWeight": 18,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.",
+        "reason": "The learner correctly recognizes that the current approach does not inherently operate in O(1) space for arbitrary alphabets and explains the tradeoff/alternative under strict constraints."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0.",
+        "reason": "The learner accurately traces the empty string edge case and explains why the loop is skipped and the return value is correct."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because last_seen is never cleared, it can contain a character whose most recent occurrence is before left, outside the current valid window. If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards",
+        "reason": "The learner provides a clear, thorough explanation of why the threshold check against the left pointer is necessary to avoid stale indices moving the window backward."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "right and ch are the current position and character. If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1.",
+        "reason": "The learner explains how lines 5-7 update the left pointer correctly in their own words, detailing the condition and the jump."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far",
+        "reason": "The learner demonstrates a solid understanding of the sliding window technique and how window lengths are tracked."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space.",
+        "reason": "The learner correctly states and discusses the space complexity and its dependence on the alphabet size."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2. Next w at index 2: seen at 1 which is at least left=0, so left becomes 2...",
+        "reason": "The learner accurately walks through the step-by-step execution for the string 'pwwkew'."
+      }
+    ],
+    "startedAt": "2026-12-29T15:24:17.616Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "number-of-islands__memorized",
+    "problemId": "number-of-islands",
+    "style": "memorized",
+    "runIndex": 1,
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "observedVerdictLabel": "Partially understood",
+    "verdictMatch": false,
+    "scorePercent": 59,
+    "weightedScore": 20,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We just use a visited set and do not modify the grid; the rest of the code is the same.",
+        "reason": "The learner correctly suggests using a visited set to handle immutability, but misses the fact that the original code would fail without modification."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "The queue stores one row at a time in a wave.",
+        "reason": "The learner correctly identifies that the queue holds a wave-like structure, but does not provide a complete bound like O(min(m, n))."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses a queue and DFS uses a stack. BFS is better for shortest path and DFS is better for recursion. The memory usage is O(V + E) for both.",
+        "reason": "The learner gives generic comparisons between BFS and DFS rather than addressing peak memory usage relative to the grid width/depth."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "We set it to 0 so that it is marked as visited and will not be visited again.",
+        "reason": "The learner clearly explains the purpose of marking cells as '0' to prevent duplicate visits in their own words."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We add the diagonal directions to the traversal and then run the same algorithm.",
+        "reason": "The learner correctly recognizes that diagonal connections can be handled by adding diagonal directions, though they initially confused BFS with DFS in the main answer."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses O(V) memory because the queue can contain all vertices, and DFS uses O(V) recursion stack.",
+        "reason": "The learner mentions complexity bounds correctly as part of understanding the approach."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "startedAt": "2026-12-29T15:24:29.489Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "number-of-islands__memorized",
+    "problemId": "number-of-islands",
+    "style": "memorized",
+    "runIndex": 2,
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "observedVerdictLabel": "Partially understood",
+    "verdictMatch": false,
+    "scorePercent": 59,
+    "weightedScore": 20,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We just use a visited set and do not modify the grid; the rest of the code is the same.",
+        "reason": "The learner correctly suggests using a visited set for immutable grids, but initially claims the code still works as is without modification, showing a shallow understanding of the code's current mutation behavior."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "The queue stores one row at a time in a wave.",
+        "reason": "The learner identifies that a wavefront/row is stored in the queue for an all-ones grid, but lacks a complete quantitative or structural analysis of peak memory/queue limits."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses a queue and DFS uses a stack. BFS is better for shortest path and DFS is better for recursion.",
+        "reason": "The learner states standard definitions of BFS versus DFS but provides a generic comparison without explaining peak memory usage implications on a heavily populated grid as asked."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "We set it to 0 so that it is marked as visited and will not be visited again.",
+        "reason": "The learner explains both what the code does and why the in-place marking is performed (preventing duplicate visits)."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We add the diagonal directions to the traversal and then run the same algorithm.",
+        "reason": "The learner correctly recognizes that diagonal connections require adding diagonal directions, though they initially gave a confused answer about switching to DFS."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses O(V) memory because the queue can contain all vertices, and DFS uses O(V) recursion stack.",
+        "reason": "The learner correctly identifies space complexity bounds for BFS and DFS, though it's a brief mention without deep derivation."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "startedAt": "2026-12-29T15:24:38.856Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "number-of-islands__memorized",
+    "problemId": "number-of-islands",
+    "style": "memorized",
+    "runIndex": 3,
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "observedVerdictLabel": "Partially understood",
+    "verdictMatch": false,
+    "scorePercent": 59,
+    "weightedScore": 20,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We just use a visited set and do not modify the grid; the rest of the code is the same.",
+        "reason": "The learner correctly identified that a visited set can be used if the grid is immutable, but gave a contradictory and incorrect claim in the main answer that the code works as-is on an immutable grid."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "For an all-ones grid, the whole grid is one island, so the answer is 1. The queue stores one row at a time in a wave.",
+        "reason": "The learner correctly describes the queue behavior as a wave storing a row at a time, but provides a shallow explanation regarding max queue size without full detail on worst-case bounds."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses a queue and DFS uses a stack. BFS is better for shortest path and DFS is better for recursion. The memory usage is O(V + E) for both.",
+        "reason": "The learner gives standard definitions comparing BFS and DFS, but does not deeply analyze peak memory usage relative to the specific grid dimensions (width/perimeter vs depth)."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "We set it to 0 so that it is marked as visited and will not be visited again.",
+        "reason": "The learner clearly explains both what the code does and why the immediate assignment is performed to prevent duplicate visits and track visited status."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We add the diagonal directions to the traversal and then run the same algorithm.",
+        "reason": "The learner correctly recognizes that diagonal connections can be handled by adding diagonal directions, though the main answer incorrectly suggested switching to DFS."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses O(V) memory because the queue can contain all vertices, and DFS uses O(V) recursion stack.",
+        "reason": "The learner states a complexity bound correctly, but offers only a brief mention without deep derivation."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "startedAt": "2026-12-29T15:24:47.563Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "number-of-islands__memorized",
+    "problemId": "number-of-islands",
+    "style": "memorized",
+    "runIndex": 4,
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "observedVerdictLabel": "Partially understood",
+    "verdictMatch": false,
+    "scorePercent": 59,
+    "weightedScore": 20,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We just use a visited set and do not modify the grid; the rest of the code is the same.",
+        "reason": "The learner correctly suggests using a visited set to handle an immutable grid, but earlier claims the code still works as-is due to Python mutability, showing a mixed understanding of how immutability impacts the implementation."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "The queue stores one row at a time in a wave.",
+        "reason": "The learner identifies that the queue tracks a layer/wave (one row at a time), but lacks a complete analysis of the maximum memory capacity or the exact sizing bounds for an all-ones grid."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses a queue and DFS uses a stack. BFS is better for shortest path and DFS is better for recursion.",
+        "reason": "The learner mentions standard memory/data structure differences between BFS and DFS, but does not compare their specific peak memory usage patterns on a heavily populated grid as requested."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "We set it to 0 so that it is marked as visited and will not be visited again.",
+        "reason": "The learner explains both what the code does and the reasoning behind mutating the cells to avoid re-visiting, and correctly identifies that water cells are skipped to keep the outer loop progressing."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We add the diagonal directions to the traversal and then run the same algorithm.",
+        "reason": "The learner correctly recognizes that diagonal connections can be supported by adding diagonal directions, though they initially confused the core graph traversal paradigm."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses O(V) memory because the queue can contain all vertices, and DFS uses O(V) recursion stack.",
+        "reason": "The learner correctly provides space complexity bounds, but lacks full formal time/space elaboration."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "startedAt": "2026-12-29T15:24:56.370Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "number-of-islands__memorized",
+    "problemId": "number-of-islands",
+    "style": "memorized",
+    "runIndex": 5,
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "observedVerdictLabel": "Partially understood",
+    "verdictMatch": false,
+    "scorePercent": 59,
+    "weightedScore": 20,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We just use a visited set and do not modify the grid; the rest of the code is the same.",
+        "reason": "The learner correctly identified that a visited set could be used for an immutable grid, but incorrectly claimed in the main answer that the code works on an immutable grid as-is without changes."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "The queue stores one row at a time in a wave.",
+        "reason": "The learner correctly recognizes that the queue stores a wavefront layer rather than the whole grid at once, but does not provide a complete bound analysis for the max queue size."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses a queue and DFS uses a stack. BFS is better for shortest path and DFS is better for recursion. The memory usage is O(V + E) for both.",
+        "reason": "The learner gives standard generic definitions comparing BFS and DFS without explaining specific memory footprint differences on a grid like width vs depth."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "We set it to 0 so that it is marked as visited and will not be visited again.",
+        "reason": "The learner accurately explains both what the assignment does and why setting it to zero immediately prevents duplicate visits."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "For diagonal connections we need to use DFS instead of BFS, and the answer will be the number of diagonal components in the grid.",
+        "reason": "The learner mentions adding diagonal directions in the follow-up, but initially gave an incorrect claim that DFS must be used instead of BFS for diagonals."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses O(V) memory because the queue can contain all vertices, and DFS uses O(V) recursion stack.",
+        "reason": "The learner mentions time/space components shallowly without fully breaking down the grid dimensions."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "startedAt": "2026-12-29T15:25:07.019Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "coin-change__short",
+    "problemId": "coin-change",
+    "style": "short",
+    "runIndex": 1,
+    "expectedVerdict": "partially_understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": false,
+    "scorePercent": 100,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, because the increasing loop allows reuse; make the inner loop go downward from amount to coin so each coin is used at most once.",
+        "reason": "The learner correctly states the code would fail for the twist without changes, explains why the current code allows reuse, and specifies that the inner loop must go backwards."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It returns 0: dp has length 1, dp[0] is set to 0, and the inner loops are empty.",
+        "reason": "The learner correctly details the behavior for amount = 0, mentioning the dp length, base case, and why the loops are skipped."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because value increases from coin to amount, dp[value - coin] can already include the current coin, so the coin is reused.",
+        "reason": "The learner clearly explains how the traversal order enables multiple uses of the same coin in the bottom-up approach."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "amount + 1 is an integer sentinel larger than any valid answer; reachable answers are at most amount, so unreachable states stay amount + 1 and never win a minimum.",
+        "reason": "The learner explains both the initialization sentinel reasoning (Q1) and how the return statement checks for unreachable amounts using it (Q5), demonstrating full understanding."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because value increases from coin to amount, dp[value - coin] can already include the current coin, so the coin is reused.",
+        "reason": "The learner identifies the unbounded knapsack/coin-change recurrence accumulation pattern via loop direction."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Time is O(C * A) with C coins and amount A, since both nested loops are bounded by amount; space is O(A) for dp.",
+        "reason": "The learner gives the correct time and space complexity with clear justification in terms of amount and coins."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "startedAt": "2026-12-29T15:25:17.777Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "coin-change__short",
+    "problemId": "coin-change",
+    "style": "short",
+    "runIndex": 2,
+    "expectedVerdict": "partially_understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": false,
+    "scorePercent": 100,
+    "weightedScore": 30,
+    "maxWeightedScore": 30,
+    "assessedWeight": 15,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, because the increasing loop allows reuse; make the inner loop go downward from amount to coin so each coin is used at most once.",
+        "reason": "The learner correctly states that the code would not work for single-use without changing the direction and explains how changing it downward handles the constraint."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It returns 0: dp has length 1, dp[0] is set to 0, and the inner loops are empty.",
+        "reason": "The learner correctly describes what happens when the amount is 0 and includes reasoning about the array length and empty loops."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because value increases from coin to amount, dp[value - coin] can already include the current coin, so the coin is reused.",
+        "reason": "The learner explains the unbounded knapsack/reuse mechanism clearly in their own words."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "amount + 1 is an integer sentinel larger than any valid answer; reachable answers are at most amount, so unreachable states stay amount + 1 and never win a minimum.",
+        "reason": "The learner thoroughly explains both the sentinel value choice and how the return statement handles unreachable states using that sentinel."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Time is O(C * A) with C coins and amount A, since both nested loops are bounded by amount; space is O(A) for dp.",
+        "reason": "The learner provides both time and space complexities correctly along with a breakdown in terms of coins and amount."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "startedAt": "2026-12-29T15:25:31.509Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "coin-change__short",
+    "problemId": "coin-change",
+    "style": "short",
+    "runIndex": 3,
+    "expectedVerdict": "partially_understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": false,
+    "scorePercent": 100,
+    "weightedScore": 30,
+    "maxWeightedScore": 30,
+    "assessedWeight": 15,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, because the increasing loop allows reuse; make the inner loop go downward from amount to coin so each coin is used at most once.",
+        "reason": "The learner correctly identified that the code fails for the constraint twist and explained how to change the inner loop to solve it."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It returns 0: dp has length 1, dp[0] is set to 0, and the inner loops are empty.",
+        "reason": "The learner accurately explained what happens for amount = 0, noting the length, base case initialization, and skipped loops."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because value increases from coin to amount, dp[value - coin] can already include the current coin, so the coin is reused.",
+        "reason": "The learner clearly explained why the inner loop iteration direction allows multiple coin uses in their own words."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "amount + 1 is an integer sentinel larger than any valid answer; reachable answers are at most amount, so unreachable states stay amount + 1 and never win a minimum.",
+        "reason": "The learner explained both the initialization sentinel and the final return handling thoroughly and accurately across questions 1 and 5."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Time is O(C * A) with C coins and amount A, since both nested loops are bounded by amount; space is O(A) for dp.",
+        "reason": "The learner provided a correct and complete breakdown of both time and space complexity with clear reasoning."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "startedAt": "2026-12-29T15:25:42.753Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "coin-change__short",
+    "problemId": "coin-change",
+    "style": "short",
+    "runIndex": 4,
+    "expectedVerdict": "partially_understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": false,
+    "scorePercent": 100,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, because the increasing loop allows reuse; make the inner loop go downward from amount to coin so each coin is used at most once.",
+        "reason": "The learner correctly states the code would not work for single-use coins and explains that the loop direction enables reuse, proposing the standard backward-loop fix."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It returns 0: dp has length 1, dp[0] is set to 0, and the inner loops are empty.",
+        "reason": "The learner accurately describes the behavior for an amount of 0, mentioning the dp table size, base case, and why the loops do not run."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because value increases from coin to amount, dp[value - coin] can already include the current coin, so the coin is reused.",
+        "reason": "The learner clearly explains how the ascending inner loop order allows the algorithm to reuse the same coin multiple times in a bottom-up approach."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "amount + 1 is an integer sentinel larger than any valid answer; reachable answers are at most amount, so unreachable states stay amount + 1 and never win a minimum.",
+        "reason": "Both code-related questions (Q1 and Q5) are thoroughly and accurately explained with reasoning regarding sentinels and return conditions."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, because the increasing loop allows reuse; make the inner loop go downward from amount to coin so each coin is used at most once.",
+        "reason": "The learner successfully recognizes the unbounded knapsack/coin change pattern and how loop direction differentiates unlimited vs single-use items."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Time is O(C * A) with C coins and amount A, since both nested loops are bounded by amount; space is O(A) for dp.",
+        "reason": "The learner correctly specifies both time and space complexity with clear variable definitions."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "startedAt": "2026-12-29T15:25:51.561Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "coin-change__short",
+    "problemId": "coin-change",
+    "style": "short",
+    "runIndex": 5,
+    "expectedVerdict": "partially_understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": false,
+    "scorePercent": 100,
+    "weightedScore": 30,
+    "maxWeightedScore": 30,
+    "assessedWeight": 15,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, because the increasing loop allows reuse; make the inner loop go downward from amount to coin so each coin is used at most once.",
+        "reason": "The learner correctly identified that the code breaks for the constraint twist and explained that looping backwards is necessary to use each coin at most once."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It returns 0: dp has length 1, dp[0] is set to 0, and the inner loops are empty.",
+        "reason": "The learner completely and accurately explained what happens when the amount is 0, detailing the size of dp, the base case, and why the loops are skipped."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because value increases from coin to amount, dp[value - coin] can already include the current coin, so the coin is reused.",
+        "reason": "The learner explains how the inner loop direction allows multiple uses of a coin in the unbounded knapsack approach."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "amount + 1 is an integer sentinel larger than any valid answer; reachable answers are at most amount, so unreachable states stay amount + 1 and never win a minimum.",
+        "reason": "The learner explains both the initialization sentinel reasoning and how the return statement correctly handles unreachable states."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Time is O(C * A) with C coins and amount A, since both nested loops are bounded by amount; space is O(A) for dp.",
+        "reason": "The learner provides both time and space complexity with correct breakdown reasoning."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "startedAt": "2026-12-29T15:26:03.441Z",
+    "status": "ok",
+    "error": null
+  }
+]

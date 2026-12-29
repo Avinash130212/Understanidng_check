@@ -1,0 +1,645 @@
+[
+  {
+    "marked": "simulated",
+    "problemId": "group-anagrams",
+    "title": "Group Anagrams",
+    "topic": "Arrays and Hashing",
+    "language": "Python",
+    "statement": "Given an array of strings strs, group the anagrams together. You may return the answer in any order.\n\nAn anagram is a word formed by rearranging the letters of another word, using all the original letters exactly once.\n\nExample 1:\nInput: strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]\nOutput: [[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]\n\nExample 2:\nInput: strs = [\"\"]\nOutput: [[\"\"]]\n\nExample 3:\nInput: strs = [\"a\"]\nOutput: [[\"a\"]]\n\nConstraints:\n1 <= strs.length <= 10^4\n0 <= strs[i].length <= 100\nstrs[i] consists of lowercase English letters.",
+    "code": "from collections import defaultdict\n\n\ndef group_anagrams(strs):\n    groups = defaultdict(list)\n    for word in strs:\n        groups[\"\".join(sorted(word))].append(word)\n    return list(groups.values())",
+    "generatedAt": "2026-12-29T14:53:20.377Z",
+    "plan": {
+      "problemSummary": "Group an array of strings into anagrams using sorted string signatures and a hash map.",
+      "assumptions": [
+        "Strings contain only lowercase English letters as per constraints.",
+        "Hash map key derived from sorted characters is sufficient to uniquely identify anagram groups."
+      ],
+      "interviewQuestions": [
+        {
+          "id": "q1",
+          "type": "code",
+          "text": "Can you walk through what happens on line 5 when groups is initialized with defaultdict(list)?",
+          "codeLines": [
+            5,
+            5
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "defaultdict avoids KeyError",
+              "automatically initializes missing keys with an empty list"
+            ],
+            "memorizedSoundsLike": "It creates a dictionary with lists as default values.",
+            "solutionSurvives": true,
+            "why": "It is necessary for cleanly appending words without checking key existence.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q2",
+          "type": "code",
+          "text": "What is happening precisely on line 7 regarding key generation and appending?",
+          "codeLines": [
+            7,
+            7
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "sorted(word) breaks the word into sorted characters",
+              "join creates the canonical string key",
+              "word is appended to the list at that key"
+            ],
+            "memorizedSoundsLike": "It sorts the word and adds it to the hash map.",
+            "solutionSurvives": true,
+            "why": "This forms the core logic of grouping anagrams by a shared signature.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q3",
+          "type": "approach",
+          "text": "Why does sorting the characters of each string serve as a reliable signature for identifying anagrams?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "anagrams have the exact same character counts",
+              "sorting places characters in a deterministic order",
+              "identical character multisets yield identical sorted strings"
+            ],
+            "memorizedSoundsLike": "Because anagrams have the same letters.",
+            "solutionSurvives": true,
+            "why": "Canonical sorting guarantees that all anagram permutations map to the identical string key.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q4",
+          "type": "edge",
+          "text": "How does your code behave if the input array contains multiple empty strings?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "empty string sorted is empty string",
+              "they all map to key equal to empty string",
+              "they are correctly grouped together into a single list"
+            ],
+            "memorizedSoundsLike": "It handles empty strings because they sort to empty strings.",
+            "solutionSurvives": true,
+            "why": "Empty strings produce an empty string key, grouping all empty strings together.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q5",
+          "type": "twist",
+          "text": "What if string length K is very large, making the O(K log K) sorting per string too slow? Would your code still work, and what would need to change?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "solution still works logically",
+              "performance degrades for very long strings",
+              "replace sorted(word) with a character frequency count tuple to achieve O(K) time per string"
+            ],
+            "memorizedSoundsLike": "Use character counts instead of sorting.",
+            "solutionSurvives": false,
+            "why": "The current sorting approach becomes inefficient when K is extremely large.",
+            "ifFalseWhatChanges": "Replace the sorted string key with a 26-element tuple representing character counts to achieve linear time per string."
+          }
+        },
+        {
+          "id": "q6",
+          "type": "approach",
+          "text": "How does this sorting-based hash map approach compare in time complexity with using character frequency tuples as keys?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "sorting takes O(K log K) per string",
+              "frequency counting takes O(K) per string",
+              "overall complexity improves from O(N * K log K) to O(N * K)"
+            ],
+            "memorizedSoundsLike": "Counting is faster than sorting.",
+            "solutionSurvives": true,
+            "why": "Both approaches solve the problem, but frequency counting has a better asymptotic bound with respect to string length K.",
+            "ifFalseWhatChanges": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "marked": "simulated",
+    "problemId": "longest-substring",
+    "title": "Longest Substring Without Repeating Characters",
+    "topic": "Sliding Window",
+    "language": "Python",
+    "statement": "Given a string s, find the length of the longest substring without duplicate characters.\n\nExample 1:\nInput: s = \"abcabcbb\"\nOutput: 3\nExplanation: The answer is \"abc\", with the length of 3.\n\nExample 2:\nInput: s = \"bbbbb\"\nOutput: 1\nExplanation: The answer is \"b\", with the length of 1.\n\nExample 3:\nInput: s = \"pwwkew\"\nOutput: 3\nExplanation: The answer is \"wke\", with the length of 3.\n\nConstraints:\n0 <= s.length <= 5 * 10^4\ns consists of English letters, digits, symbols, and spaces.",
+    "code": "def length_of_longest_substring(s):\n    last_seen = {}\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last_seen and last_seen[ch] >= left:\n            left = last_seen[ch] + 1\n        last_seen[ch] = right\n        best = max(best, right - left + 1)\n    return best",
+    "generatedAt": "2026-12-29T14:53:46.155Z",
+    "plan": {
+      "problemSummary": "Find the length of the longest substring without repeating characters using a sliding window and a hash map.",
+      "assumptions": [
+        "The input string fits comfortably in memory",
+        "Characters can be used as dictionary keys"
+      ],
+      "interviewQuestions": [
+        {
+          "id": "q1",
+          "type": "code",
+          "text": "How do lines 5 to 7 update the left pointer when a duplicate character is encountered?",
+          "codeLines": [
+            5,
+            7
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Checks if ch is in last_seen",
+              "Ensures last_seen[ch] is greater than or equal to left",
+              "Jumps left directly to last_seen[ch] + 1"
+            ],
+            "memorizedSoundsLike": "It checks the map and moves the left pointer forward.",
+            "solutionSurvives": true,
+            "why": "This is the core optimization of the sliding window approach.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q2",
+          "type": "approach",
+          "text": "Why is the condition last_seen[ch] >= left strictly necessary in your if statement rather than just checking if ch in last_seen?",
+          "codeLines": [
+            5,
+            6
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Stale indices from previous windows",
+              "Preventing left pointer from moving backward"
+            ],
+            "memorizedSoundsLike": "It prevents old character positions from messing up the window.",
+            "solutionSurvives": true,
+            "why": "Without checking against left, characters seen outside the current window would incorrectly pull the left pointer backward.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q3",
+          "type": "edge",
+          "text": "Walk through what happens if the input string is completely empty.",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "Loop does not execute",
+              "Returns initial best value of 0"
+            ],
+            "memorizedSoundsLike": "It returns zero because the string has no length.",
+            "solutionSurvives": true,
+            "why": "The for loop over enumerate(s) is skipped entirely, leaving best at its initialized value of 0.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q4",
+          "type": "code",
+          "text": "How does the update to best on line 9 interact with the left and right pointers during each iteration?",
+          "codeLines": [
+            8,
+            9
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "right - left + 1 calculates current window size",
+              "max compares previous best with current window length"
+            ],
+            "memorizedSoundsLike": "It calculates the max length on every step.",
+            "solutionSurvives": true,
+            "why": "It ensures that the maximum window length is recorded continuously after adjusting the left bound and updating the character's latest index.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q5",
+          "type": "twist",
+          "text": "Would your code still work if we strictly required O(1) extra space complexity instead of using a hash map?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "Hash map takes O(min(N, M)) space",
+              "Charset size M could be large or arbitrary symbols"
+            ],
+            "memorizedSoundsLike": "No, because we need a hash map to store indices.",
+            "solutionSurvives": false,
+            "why": "The dictionary stores the most recent index for each unique character encountered, scaling with the size of the character set.",
+            "ifFalseWhatChanges": "We would need to restrict the character set to a fixed size like ASCII or use nested loops with pointers which would degrade the time complexity to O(N * M) or O(N^2)."
+          }
+        },
+        {
+          "id": "q6",
+          "type": "edge",
+          "text": "Trace your code step by step using the string 'pwwkew'.",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "Tracks indices for p, w, k, e",
+              "Demonstrates left pointer jumping when the second 'w' and second 'e' are encountered",
+              "Produces final length of 3 for 'wke'"
+            ],
+            "memorizedSoundsLike": "It processes each character and updates the window when duplicates appear.",
+            "solutionSurvives": true,
+            "why": "Tracing shows left jumping appropriately to avoid duplicates, correctly identifying the longest substring length as 3.",
+            "ifFalseWhatChanges": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "marked": "simulated",
+    "problemId": "daily-temperatures",
+    "title": "Daily Temperatures",
+    "topic": "Monotonic Stack",
+    "language": "Python",
+    "statement": "Given an array of integers temperatures representing the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0.\n\nExample 1:\nInput: temperatures = [73,74,75,71,69,72,76,73]\nOutput: [1,1,4,2,1,1,0,0]\n\nExample 2:\nInput: temperatures = [30,40,50,60]\nOutput: [1,1,1,0]\n\nExample 3:\nInput: temperatures = [30,60,90]\nOutput: [1,1,0]\n\nConstraints:\n1 <= temperatures.length <= 10^5\n30 <= temperatures[i] <= 100",
+    "code": "def daily_temperatures(temperatures):\n    n = len(temperatures)\n    answer = [0] * n\n    stack = []\n    for i, temp in enumerate(temperatures):\n        while stack and temperatures[stack[-1]] < temp:\n            prev = stack.pop()\n            answer[prev] = i - prev\n        stack.append(i)\n    return answer",
+    "generatedAt": "2026-12-29T14:54:07.366Z",
+    "plan": {
+      "problemSummary": "Given an array of daily temperatures, return an array where each element represents the number of days until a warmer temperature occurs, or 0 if none exists.",
+      "assumptions": [
+        "Temperatures array fits entirely in memory",
+        "Integer indices and values do not exceed standard integer limits"
+      ],
+      "interviewQuestions": [
+        {
+          "id": "q1",
+          "type": "code",
+          "text": "Why do we store the index i instead of the temperature value itself on the stack?",
+          "codeLines": [
+            5,
+            9
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Need to calculate distance between days using index difference i - prev",
+              "Index gives access to both temperature value and position"
+            ],
+            "memorizedSoundsLike": "We store indices to compute the difference in days.",
+            "solutionSurvives": true,
+            "why": "Storing indices is necessary to compute the exact number of days waited via i - prev.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q2",
+          "type": "approach",
+          "text": "Walk through the time complexity and explain why every element is pushed and popped at most once.",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "Each index is pushed onto the stack exactly once",
+              "Each index is popped from the stack at most once",
+              "Results in O(N) linear time complexity"
+            ],
+            "memorizedSoundsLike": "It is O(N) because each element is visited once.",
+            "solutionSurvives": true,
+            "why": "The amortized cost per element is constant since every index enters and leaves the stack once.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q3",
+          "type": "edge",
+          "text": "How does your code handle an array of strictly decreasing temperatures such as [76, 75, 74]?",
+          "codeLines": [
+            5,
+            9
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "The while loop condition temperatures[stack[-1]] < temp never triggers",
+              "Each index is simply pushed to the stack",
+              "Answer array remains all zeros"
+            ],
+            "memorizedSoundsLike": "It just pushes them to the stack and leaves answers as zero.",
+            "solutionSurvives": true,
+            "why": "No temperature is warmer than the previous, so the stack accumulates indices and answers default to 0.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q4",
+          "type": "edge",
+          "text": "What happens in the while loop and stack when the input array contains consecutive duplicate temperature values?",
+          "codeLines": [
+            6,
+            8
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Equal temperatures do not satisfy the strict inequality temperatures[stack[-1]] < temp",
+              "Duplicate values are pushed onto the stack rather than triggering pops",
+              "They wait for a strictly warmer future day"
+            ],
+            "memorizedSoundsLike": "Duplicates get pushed to the stack.",
+            "solutionSurvives": true,
+            "why": "The strict less-than check prevents popping on equal values, correctly treating them as not warmer.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q5",
+          "type": "twist",
+          "text": "Would your code still work if the problem asked for the previous warmer day instead of the next warmer day, and what would need to change?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "Iterating from left to right would still work if we adjust how we search the stack",
+              "Or iterating from right to left with a monotonic stack",
+              "The logic for index subtraction would change"
+            ],
+            "memorizedSoundsLike": "We can just loop backwards.",
+            "solutionSurvives": false,
+            "why": "The current stack looks forward for future warmer days, whereas previous warmer days require looking backward in the array.",
+            "ifFalseWhatChanges": "We would either need to iterate from right to left or maintain a stack of past elements and search backwards, changing the pop and distance calculation logic."
+          }
+        },
+        {
+          "id": "q6",
+          "type": "twist",
+          "text": "Can this problem be solved with O(1) extra space without using a stack, and if so, how does that affect the time complexity?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "Can be solved in O(1) space by jumping across warmer days using the already computed answer array",
+              "Time complexity might degrade in the worst case depending on implementation or remain O(N) with optimal skipping"
+            ],
+            "memorizedSoundsLike": "Yes, by jumping through the answer array.",
+            "solutionSurvives": false,
+            "why": "The monotonic stack uses O(N) space; achieving O(1) space requires traversing the array differently and utilizing precomputed answer jumps.",
+            "ifFalseWhatChanges": "We must remove the stack data structure and instead use optimized pointer jumps using the result array, trading clarity and guaranteed O(N) worst-case performance."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "marked": "simulated",
+    "problemId": "number-of-islands",
+    "title": "Number of Islands",
+    "topic": "Graphs and Grid Traversal",
+    "language": "Python",
+    "statement": "Given an m x n 2D binary grid grid which represents a map of '1's (land) and '0's (water), return the number of islands.\n\nAn island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water.\n\nExample 1:\nInput: grid = [\n  [\"1\",\"1\",\"1\",\"1\",\"0\"],\n  [\"1\",\"1\",\"0\",\"1\",\"0\"],\n  [\"1\",\"1\",\"0\",\"0\",\"0\"],\n  [\"0\",\"0\",\"0\",\"0\",\"0\"]\n]\nOutput: 1\n\nExample 2:\nInput: grid = [\n  [\"1\",\"1\",\"0\",\"0\",\"0\"],\n  [\"1\",\"1\",\"0\",\"0\",\"0\"],\n  [\"0\",\"0\",\"1\",\"0\",\"0\"],\n  [\"0\",\"0\",\"0\",\"1\",\"1\"]\n]\nOutput: 3\n\nConstraints:\nm == grid.length\nn == grid[i].length\n1 <= m, n <= 300\ngrid[i][j] is '0' or '1'.",
+    "code": "from collections import deque\n\n\ndef num_islands(grid):\n    if not grid or not grid[0]:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] != \"1\":\n                continue\n            count += 1\n            grid[r][c] = \"0\"\n            queue = deque([(r, c)])\n            while queue:\n                row, col = queue.popleft()\n                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                    nr, nc = row + dr, col + dc\n                    if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == \"1\":\n                        grid[nr][nc] = \"0\"\n                        queue.append((nr, nc))\n    return count",
+    "generatedAt": "2026-12-29T14:56:07.612Z",
+    "plan": {
+      "problemSummary": "The problem requires counting the number of connected components of '1's (land) in a 2D binary grid, where connections are horizontal or vertical.",
+      "assumptions": [
+        "The input grid is mutable and modifying it in-place is allowed.",
+        "The input is a well-formed 2D list representing '0' and '1'."
+      ],
+      "interviewQuestions": [
+        {
+          "id": "q1",
+          "type": "code",
+          "text": "What happens on lines 18 through 22 when a neighbor is found to be '1', and why is this assignment performed immediately?",
+          "codeLines": [
+            18,
+            22
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Marks the neighbor as '0' before pushing to the queue",
+              "Prevents duplicate visits and infinite loops",
+              "Avoids the need for a separate visited data structure"
+            ],
+            "memorizedSoundsLike": "We set it to zero so we don't visit it again.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q2",
+          "type": "approach",
+          "text": "How does using a Breadth-First Search queue with deque compare to a Depth-First Search approach regarding peak memory usage on a heavily populated grid?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "BFS queue size depends on the maximum width or perimeter layer of the island",
+              "DFS recursion stack depends on the maximum depth of the graph",
+              "Both can reach O(m * n) in worst-case scenarios like a spiral or filled grid"
+            ],
+            "memorizedSoundsLike": "BFS uses a queue and DFS uses a stack.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q3",
+          "type": "edge",
+          "text": "Trace the execution of your code on a grid consisting entirely of '1's of dimensions m by n. What is the maximum number of elements stored in the queue at any single moment?",
+          "codeLines": [
+            12,
+            22
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "The queue will store elements proportional to the perimeter or width of the expanding wavefront",
+              "Can grow up to O(min(m, n)) or O(m + n) depending on shape",
+              "In the worst diagonal pattern, it holds bounded elements, but a filled grid keeps neighbor layers active"
+            ],
+            "memorizedSoundsLike": "The queue gets very large.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q4",
+          "type": "twist",
+          "text": "Would your code still work if the input grid was completely immutable, and what, if anything, would need to change?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "The current solution modifies the grid in-place to track visited cells",
+              "An immutable grid means we cannot assign grid[nr][nc] = '0'",
+              "We would need to introduce a separate visited set or boolean matrix of size O(m * n)"
+            ],
+            "memorizedSoundsLike": "No, because we can't change the grid.",
+            "solutionSurvives": false,
+            "why": "The code relies on mutating grid cells from '1' to '0' to mark them as visited and prevent re-exploration.",
+            "ifFalseWhatChanges": "We must allocate an external data structure such as a visited set of tuples or a separate 2D boolean array to keep track of visited coordinates."
+          }
+        },
+        {
+          "id": "q5",
+          "type": "code",
+          "text": "Why do lines 12 through 14 check for grid[r][c] != '1' and immediately continue, and how does this affect the outer loop progression?",
+          "codeLines": [
+            12,
+            14
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Skips water cells ('0') and already visited land cells",
+              "Ensures BFS is only triggered for the unvisited start of a new island",
+              "Guarantees each connected component is counted exactly once"
+            ],
+            "memorizedSoundsLike": "It skips zeroes.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q6",
+          "type": "twist",
+          "text": "How would your algorithm need to be modified if diagonal connections were also considered part of the same island?",
+          "codeLines": [
+            19,
+            19
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Update the direction offsets tuple to include diagonal directions like (1, 1), (1, -1), (-1, 1), (-1, -1)",
+              "The rest of the BFS traversal and in-place marking logic remains structurally identical"
+            ],
+            "memorizedSoundsLike": "We just add diagonal directions to the moves list.",
+            "solutionSurvives": true,
+            "why": "The BFS framework and visited marking generalize directly to any adjacency definition by simply expanding the neighbor offset list.",
+            "ifFalseWhatChanges": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "marked": "simulated",
+    "problemId": "coin-change",
+    "title": "Coin Change",
+    "topic": "Dynamic Programming",
+    "language": "Python",
+    "statement": "You are given an integer array coins representing coin denominations and an integer amount representing a total amount of money. Return the fewest number of coins that you need to make up that amount. If that amount of money cannot be made up by any combination of the coins, return -1.\n\nYou may assume that you have an infinite number of each kind of coin.\n\nExample 1:\nInput: coins = [1,2,5], amount = 11\nOutput: 3\nExplanation: 11 = 5 + 5 + 1\n\nExample 2:\nInput: coins = [2], amount = 3\nOutput: -1\n\nExample 3:\nInput: coins = [1], amount = 0\nOutput: 0\n\nConstraints:\n1 <= coins.length <= 12\n1 <= coins[i] <= 2^31 - 1\n0 <= amount <= 10^4",
+    "code": "def coin_change(coins, amount):\n    dp = [amount + 1] * (amount + 1)\n    dp[0] = 0\n    for coin in coins:\n        for value in range(coin, amount + 1):\n            dp[value] = min(dp[value], dp[value - coin] + 1)\n    return -1 if dp[amount] > amount else dp[amount]",
+    "generatedAt": "2026-12-29T14:56:32.522Z",
+    "plan": {
+      "problemSummary": "Find the fewest number of coins needed to make up a given amount using a bottom-up 1D dynamic programming approach.",
+      "assumptions": [
+        "The amount is a non-negative integer.",
+        "Coin denominations are positive integers.",
+        "The amount is small enough that an O(amount * n) time and O(amount) space solution will not exceed memory or time limits."
+      ],
+      "interviewQuestions": [
+        {
+          "id": "q1",
+          "type": "code",
+          "text": "Why is the dp array initialized with amount + 1 instead of infinity or -1?",
+          "codeLines": [
+            2,
+            2
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Amount + 1 acts as a safe representation of infinity because the maximum possible coins needed for any valid amount cannot exceed amount.",
+              "It avoids overflow issues compared to float('inf') while ensuring any valid computed minimum will be strictly smaller."
+            ],
+            "memorizedSoundsLike": "It represents infinity so we can take the minimum later.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q2",
+          "type": "approach",
+          "text": "How does the inner loop ensure that each coin can be used multiple times in this bottom-up approach?",
+          "codeLines": [
+            4,
+            6
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Iterating from coin to amount in ascending order allows previously updated states using the current coin to be referenced again.",
+              "This unbounded knapsack pattern accumulates coin usages within the same pass over the coin."
+            ],
+            "memorizedSoundsLike": "We loop from coin to amount to build up the values.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q3",
+          "type": "edge",
+          "text": "What happens if the input amount is 0 according to this specific implementation?",
+          "codeLines": [
+            2,
+            3
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "The dp array is created of size 1 with initial value amount + 1, then dp[0] is set to 0.",
+              "The outer loops over coins will not run because range(coin, 0 + 1) is empty when coin > 0, and the function returns dp[0] which is 0."
+            ],
+            "memorizedSoundsLike": "It returns zero because base case is set.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q4",
+          "type": "twist",
+          "text": "Would your code still work if each coin could only be used once, and what, if anything, would need to change?",
+          "codeLines": [
+            4,
+            6
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "No, the current code allows multiple uses because of the left-to-right inner loop direction.",
+              "We would need to change the inner loop to iterate backwards from amount down to coin to ensure each coin is used at most once."
+            ],
+            "memorizedSoundsLike": "No, it would use the same coin multiple times.",
+            "solutionSurvives": false,
+            "why": "Iterating forwards allows a coin that was just included for value minus coin to be used again for the current value.",
+            "ifFalseWhatChanges": "Change the inner loop range from range(coin, amount + 1) to range(amount, coin - 1, -1)."
+          }
+        },
+        {
+          "id": "q5",
+          "type": "code",
+          "text": "How does the final return statement handle unreachable amounts?",
+          "codeLines": [
+            7,
+            7
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "It checks whether dp[amount] is greater than amount.",
+              "If it is, it means the value was never updated from its initial sentinel value of amount + 1, so it returns -1."
+            ],
+            "memorizedSoundsLike": "It checks if the value is greater than amount and returns minus one.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q6",
+          "type": "approach",
+          "text": "What is the time and space complexity breakdown in terms of amount and the number of coins?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "Time complexity is O(amount * n) where n is the number of coins, due to the nested loops.",
+              "Space complexity is O(amount) for storing the 1D dp array of size amount + 1."
+            ],
+            "memorizedSoundsLike": "O of amount times coins time and O of amount space.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        }
+      ]
+    }
+  }
+]

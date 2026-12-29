@@ -1,0 +1,667 @@
+{
+  "marked": "simulated",
+  "generatedAt": "2026-12-29T15:29:10.879Z",
+  "precommit": {
+    "frozenAt": "2026-12-29T14:59:08.054Z",
+    "sha256": {
+      "answers.json": "5133c64816eddde680a4db89af36d4bd9eb1ced026b87f0359dcf691acc9497e",
+      "solution-tests.json": "d944d42b13899de1686f61f92596e294b297c1dbf3296197b1a7f0f9394d561a",
+      "problems.mjs": "882da1ded22c3b88a4ad70cee3aacbf940cec474866b4e398f70b2734f190c0d"
+    },
+    "note": "Expected verdicts were assigned from answer style when answers.json was authored, before the evaluation runs for these 15 cases began. This snapshot hashes answers.json before any accuracy or consistency case was run; expected verdicts were not changed afterward."
+  },
+  "integrity": {
+    "answers.json": {
+      "precommitSha256": "5133c64816eddde680a4db89af36d4bd9eb1ced026b87f0359dcf691acc9497e",
+      "currentSha256": "5133c64816eddde680a4db89af36d4bd9eb1ced026b87f0359dcf691acc9497e",
+      "matchesPrecommit": true
+    },
+    "solution-tests.json": {
+      "precommitSha256": "d944d42b13899de1686f61f92596e294b297c1dbf3296197b1a7f0f9394d561a",
+      "currentSha256": "d944d42b13899de1686f61f92596e294b297c1dbf3296197b1a7f0f9394d561a",
+      "matchesPrecommit": true
+    },
+    "problems.mjs": {
+      "precommitSha256": "882da1ded22c3b88a4ad70cee3aacbf940cec474866b4e398f70b2734f190c0d",
+      "currentSha256": "882da1ded22c3b88a4ad70cee3aacbf940cec474866b4e398f70b2734f190c0d",
+      "matchesPrecommit": true
+    }
+  },
+  "manifest": {
+    "problems": [
+      {
+        "problemId": "group-anagrams",
+        "title": "Group Anagrams",
+        "topic": "Arrays and Hashing",
+        "questions": 6
+      },
+      {
+        "problemId": "longest-substring",
+        "title": "Longest Substring Without Repeating Characters",
+        "topic": "Sliding Window",
+        "questions": 6
+      },
+      {
+        "problemId": "daily-temperatures",
+        "title": "Daily Temperatures",
+        "topic": "Monotonic Stack",
+        "questions": 6
+      },
+      {
+        "problemId": "number-of-islands",
+        "title": "Number of Islands",
+        "topic": "Graphs and Grid Traversal",
+        "questions": 6
+      },
+      {
+        "problemId": "coin-change",
+        "title": "Coin Change",
+        "topic": "Dynamic Programming",
+        "questions": 6
+      }
+    ],
+    "solutionTests": {
+      "total_cases": 23,
+      "passed": 23,
+      "failed": 0
+    },
+    "simulatedAnswerCases": 15,
+    "csvRows": 63
+  },
+  "accuracy": {
+    "totalCases": 15,
+    "completedCases": 15,
+    "errorAttempts": 0,
+    "totalFollowUpsAsked": 30,
+    "matches": 5,
+    "mismatches": [
+      {
+        "caseId": "group-anagrams__memorized",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "observedVerdict": "partially_understood",
+        "scorePercent": 63
+      },
+      {
+        "caseId": "group-anagrams__short",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "observedVerdict": "understood",
+        "scorePercent": 100
+      },
+      {
+        "caseId": "longest-substring__memorized",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "observedVerdict": "partially_understood",
+        "scorePercent": 53
+      },
+      {
+        "caseId": "longest-substring__short",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "observedVerdict": "understood",
+        "scorePercent": 100
+      },
+      {
+        "caseId": "daily-temperatures__memorized",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "observedVerdict": "partially_understood",
+        "scorePercent": 65
+      },
+      {
+        "caseId": "daily-temperatures__short",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "observedVerdict": "understood",
+        "scorePercent": 100
+      },
+      {
+        "caseId": "number-of-islands__memorized",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "observedVerdict": "partially_understood",
+        "scorePercent": 59
+      },
+      {
+        "caseId": "number-of-islands__short",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "observedVerdict": "understood",
+        "scorePercent": 100
+      },
+      {
+        "caseId": "coin-change__memorized",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "observedVerdict": "partially_understood",
+        "scorePercent": 59
+      },
+      {
+        "caseId": "coin-change__short",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "observedVerdict": "understood",
+        "scorePercent": 100
+      }
+    ],
+    "byStyle": {
+      "strong": {
+        "count": 5,
+        "matches": 5,
+        "scores": [
+          {
+            "caseId": "group-anagrams__strong",
+            "scorePercent": 100,
+            "observedVerdict": "understood"
+          },
+          {
+            "caseId": "longest-substring__strong",
+            "scorePercent": 100,
+            "observedVerdict": "understood"
+          },
+          {
+            "caseId": "daily-temperatures__strong",
+            "scorePercent": 100,
+            "observedVerdict": "understood"
+          },
+          {
+            "caseId": "number-of-islands__strong",
+            "scorePercent": 100,
+            "observedVerdict": "understood"
+          },
+          {
+            "caseId": "coin-change__strong",
+            "scorePercent": 100,
+            "observedVerdict": "understood"
+          }
+        ]
+      },
+      "memorized": {
+        "count": 5,
+        "matches": 0,
+        "scores": [
+          {
+            "caseId": "group-anagrams__memorized",
+            "scorePercent": 63,
+            "observedVerdict": "partially_understood"
+          },
+          {
+            "caseId": "longest-substring__memorized",
+            "scorePercent": 53,
+            "observedVerdict": "partially_understood"
+          },
+          {
+            "caseId": "daily-temperatures__memorized",
+            "scorePercent": 65,
+            "observedVerdict": "partially_understood"
+          },
+          {
+            "caseId": "number-of-islands__memorized",
+            "scorePercent": 59,
+            "observedVerdict": "partially_understood"
+          },
+          {
+            "caseId": "coin-change__memorized",
+            "scorePercent": 59,
+            "observedVerdict": "partially_understood"
+          }
+        ]
+      },
+      "short": {
+        "count": 5,
+        "matches": 0,
+        "scores": [
+          {
+            "caseId": "group-anagrams__short",
+            "scorePercent": 100,
+            "observedVerdict": "understood"
+          },
+          {
+            "caseId": "longest-substring__short",
+            "scorePercent": 100,
+            "observedVerdict": "understood"
+          },
+          {
+            "caseId": "daily-temperatures__short",
+            "scorePercent": 100,
+            "observedVerdict": "understood"
+          },
+          {
+            "caseId": "number-of-islands__short",
+            "scorePercent": 100,
+            "observedVerdict": "understood"
+          },
+          {
+            "caseId": "coin-change__short",
+            "scorePercent": 100,
+            "observedVerdict": "understood"
+          }
+        ]
+      }
+    },
+    "cases": [
+      {
+        "caseId": "group-anagrams__strong",
+        "problemId": "group-anagrams",
+        "style": "strong",
+        "expectedVerdict": "understood",
+        "observedVerdict": "understood",
+        "observedVerdictLabel": "Understood",
+        "verdictMatch": true,
+        "scorePercent": 100,
+        "followUpsAsked": 0
+      },
+      {
+        "caseId": "group-anagrams__memorized",
+        "problemId": "group-anagrams",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "observedVerdict": "partially_understood",
+        "observedVerdictLabel": "Partially understood",
+        "verdictMatch": false,
+        "scorePercent": 63,
+        "followUpsAsked": 4
+      },
+      {
+        "caseId": "group-anagrams__short",
+        "problemId": "group-anagrams",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "observedVerdict": "understood",
+        "observedVerdictLabel": "Understood",
+        "verdictMatch": false,
+        "scorePercent": 100,
+        "followUpsAsked": 3
+      },
+      {
+        "caseId": "longest-substring__strong",
+        "problemId": "longest-substring",
+        "style": "strong",
+        "expectedVerdict": "understood",
+        "observedVerdict": "understood",
+        "observedVerdictLabel": "Understood",
+        "verdictMatch": true,
+        "scorePercent": 100,
+        "followUpsAsked": 0
+      },
+      {
+        "caseId": "longest-substring__memorized",
+        "problemId": "longest-substring",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "observedVerdict": "partially_understood",
+        "observedVerdictLabel": "Partially understood",
+        "verdictMatch": false,
+        "scorePercent": 53,
+        "followUpsAsked": 4
+      },
+      {
+        "caseId": "longest-substring__short",
+        "problemId": "longest-substring",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "observedVerdict": "understood",
+        "observedVerdictLabel": "Understood",
+        "verdictMatch": false,
+        "scorePercent": 100,
+        "followUpsAsked": 2
+      },
+      {
+        "caseId": "daily-temperatures__strong",
+        "problemId": "daily-temperatures",
+        "style": "strong",
+        "expectedVerdict": "understood",
+        "observedVerdict": "understood",
+        "observedVerdictLabel": "Understood",
+        "verdictMatch": true,
+        "scorePercent": 100,
+        "followUpsAsked": 0
+      },
+      {
+        "caseId": "daily-temperatures__memorized",
+        "problemId": "daily-temperatures",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "observedVerdict": "partially_understood",
+        "observedVerdictLabel": "Partially understood",
+        "verdictMatch": false,
+        "scorePercent": 65,
+        "followUpsAsked": 5
+      },
+      {
+        "caseId": "daily-temperatures__short",
+        "problemId": "daily-temperatures",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "observedVerdict": "understood",
+        "observedVerdictLabel": "Understood",
+        "verdictMatch": false,
+        "scorePercent": 100,
+        "followUpsAsked": 3
+      },
+      {
+        "caseId": "number-of-islands__strong",
+        "problemId": "number-of-islands",
+        "style": "strong",
+        "expectedVerdict": "understood",
+        "observedVerdict": "understood",
+        "observedVerdictLabel": "Understood",
+        "verdictMatch": true,
+        "scorePercent": 100,
+        "followUpsAsked": 0
+      },
+      {
+        "caseId": "number-of-islands__memorized",
+        "problemId": "number-of-islands",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "observedVerdict": "partially_understood",
+        "observedVerdictLabel": "Partially understood",
+        "verdictMatch": false,
+        "scorePercent": 59,
+        "followUpsAsked": 5
+      },
+      {
+        "caseId": "number-of-islands__short",
+        "problemId": "number-of-islands",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "observedVerdict": "understood",
+        "observedVerdictLabel": "Understood",
+        "verdictMatch": false,
+        "scorePercent": 100,
+        "followUpsAsked": 0
+      },
+      {
+        "caseId": "coin-change__strong",
+        "problemId": "coin-change",
+        "style": "strong",
+        "expectedVerdict": "understood",
+        "observedVerdict": "understood",
+        "observedVerdictLabel": "Understood",
+        "verdictMatch": true,
+        "scorePercent": 100,
+        "followUpsAsked": 0
+      },
+      {
+        "caseId": "coin-change__memorized",
+        "problemId": "coin-change",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "observedVerdict": "partially_understood",
+        "observedVerdictLabel": "Partially understood",
+        "verdictMatch": false,
+        "scorePercent": 59,
+        "followUpsAsked": 3
+      },
+      {
+        "caseId": "coin-change__short",
+        "problemId": "coin-change",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "observedVerdict": "understood",
+        "observedVerdictLabel": "Understood",
+        "verdictMatch": false,
+        "scorePercent": 100,
+        "followUpsAsked": 1
+      }
+    ]
+  },
+  "consistency": {
+    "cases": [
+      {
+        "caseId": "longest-substring__strong",
+        "style": "strong",
+        "expectedVerdict": "understood",
+        "completedRuns": 5,
+        "observedVerdicts": [
+          "understood",
+          "understood",
+          "understood",
+          "understood",
+          "understood"
+        ],
+        "verdictCounts": {
+          "understood": 5
+        },
+        "verdictConsistent": true,
+        "expectedMatchCount": 5,
+        "scorePercents": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "scoreStats": {
+          "count": 5,
+          "min": 100,
+          "median": 100,
+          "max": 100,
+          "mean": 100
+        }
+      },
+      {
+        "caseId": "number-of-islands__memorized",
+        "style": "memorized",
+        "expectedVerdict": "memorized",
+        "completedRuns": 5,
+        "observedVerdicts": [
+          "partially_understood",
+          "partially_understood",
+          "partially_understood",
+          "partially_understood",
+          "partially_understood"
+        ],
+        "verdictCounts": {
+          "partially_understood": 5
+        },
+        "verdictConsistent": true,
+        "expectedMatchCount": 0,
+        "scorePercents": [
+          59,
+          59,
+          59,
+          59,
+          59
+        ],
+        "scoreStats": {
+          "count": 5,
+          "min": 59,
+          "median": 59,
+          "max": 59,
+          "mean": 59
+        }
+      },
+      {
+        "caseId": "coin-change__short",
+        "style": "short",
+        "expectedVerdict": "partially_understood",
+        "completedRuns": 5,
+        "observedVerdicts": [
+          "understood",
+          "understood",
+          "understood",
+          "understood",
+          "understood"
+        ],
+        "verdictCounts": {
+          "understood": 5
+        },
+        "verdictConsistent": true,
+        "expectedMatchCount": 0,
+        "scorePercents": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "scoreStats": {
+          "count": 5,
+          "min": 100,
+          "median": 100,
+          "max": 100,
+          "mean": 100
+        }
+      }
+    ],
+    "totalRuns": 15,
+    "totalErrors": 0
+  },
+  "speed": {
+    "local": {
+      "healthWarm": {
+        "attempts": 10,
+        "successes": 10,
+        "failures": 0,
+        "latencyMs": {
+          "count": 10,
+          "min": 6.47,
+          "median": 21.45,
+          "max": 217.09,
+          "mean": 37.75
+        },
+        "failuresDetail": []
+      },
+      "gradeWarm": {
+        "attempts": 5,
+        "successes": 5,
+        "failures": 0,
+        "latencyMs": {
+          "count": 5,
+          "min": 2774.72,
+          "median": 2989.18,
+          "max": 7321.56,
+          "mean": 3801.42
+        },
+        "failuresDetail": []
+      }
+    },
+    "render": {
+      "coldHealth": {
+        "attempts": 1,
+        "successes": 1,
+        "failures": 0,
+        "latencyMs": {
+          "count": 1,
+          "min": 12473.12,
+          "median": 12473.12,
+          "max": 12473.12,
+          "mean": 12473.12
+        },
+        "failuresDetail": []
+      },
+      "warmHealth": {
+        "attempts": 10,
+        "successes": 10,
+        "failures": 0,
+        "latencyMs": {
+          "count": 10,
+          "min": 252.86,
+          "median": 280.6,
+          "max": 322.66,
+          "mean": 284.53
+        },
+        "failuresDetail": []
+      },
+      "warmStart": {
+        "attempts": 3,
+        "successes": 2,
+        "failures": 1,
+        "latencyMs": {
+          "count": 2,
+          "min": 17444.85,
+          "median": 25488.77,
+          "max": 33532.68,
+          "mean": 25488.77
+        },
+        "failuresDetail": [
+          {
+            "status": 503,
+            "error": null,
+            "responseBody": "{\"error\":\"Unable to prepare the interview right now. Check the Gemini API key and try again.\"}",
+            "latencyMs": 24522.01
+          }
+        ]
+      },
+      "warmAnswersSetupTotal": {
+        "attempts": 2,
+        "successes": 2,
+        "failures": 0,
+        "latencyMs": {
+          "count": 2,
+          "min": 37120,
+          "median": 46369.66,
+          "max": 55619.32,
+          "mean": 46369.66
+        },
+        "failuresDetail": []
+      },
+      "warmGrade": {
+        "attempts": 2,
+        "successes": 2,
+        "failures": 0,
+        "latencyMs": {
+          "count": 2,
+          "min": 8013.33,
+          "median": 9286.58,
+          "max": 10559.83,
+          "mean": 9286.58
+        },
+        "failuresDetail": []
+      }
+    }
+  },
+  "geminiCalls": {
+    "note": "Logical Gemini calls. Local call-log entries cover plan generation, 15 accuracy interviews (follow-up checks + grades), and consistency grades. Internal SDK/client retry attempts are not separately observable. Local speed grades and Render speed calls are inferred from observed HTTP responses/steps; failed Render starts are inferred from the server error message (plan-preparation failure follows a successful submission check).",
+    "logged": {
+      "attempts": 132,
+      "ok": 131,
+      "failed": 1,
+      "byPhase": {
+        "submission-check": {
+          "attempts": 6,
+          "ok": 6,
+          "failed": 0
+        },
+        "plan-generation": {
+          "attempts": 6,
+          "ok": 5,
+          "failed": 1
+        },
+        "follow-up-check": {
+          "attempts": 90,
+          "ok": 90,
+          "failed": 0
+        },
+        "grade": {
+          "attempts": 15,
+          "ok": 15,
+          "failed": 0
+        },
+        "consistency-grade": {
+          "attempts": 15,
+          "ok": 15,
+          "failed": 0
+        }
+      }
+    },
+    "localSpeed": {
+      "gradeCalls": 5,
+      "note": "One grading call per successful HTTP 200 /grade response."
+    },
+    "renderSpeed": {
+      "completedStepCalls": 18,
+      "failedStartInferredCalls": 2,
+      "totalInferredCalls": 20,
+      "startCalls": 4,
+      "followUpChecks": 12,
+      "gradeCalls": 2,
+      "note": "Each successful start = submission check + plan generation (2); each main answer = one follow-up check; each successful grade = one grading call. Failed starts are inferred from the returned error path: 'Unable to prepare the interview' implies a successful submission check followed by a failed plan generation (2 logical calls)."
+    },
+    "totalObserved": 157
+  }
+}

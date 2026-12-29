@@ -328,17 +328,21 @@ export function InterviewPage({ navigate }) {
     try {
       const result = await submitInterviewAnswer(session.sessionId, answerText);
       autoListenSuppressedRef.current = "";
-      setAnswerValue("");
-      if (result.followUp) {
-        setFollowUp(result.followUp);
-      } else if (result.next) {
-        setQuestion(result.next);
-        setQuestionIndex((index) => index + 1);
-        setFollowUp("");
-        setReportOpen(false);
-      } else if (result.done) {
-        setDone(true);
-        await requestGrade();
+      if (result.retry) {
+        setNotice(result.retry.message || "Please try answering in your own words.");
+      } else {
+        setAnswerValue("");
+        if (result.followUp) {
+          setFollowUp(result.followUp);
+        } else if (result.next) {
+          setQuestion(result.next);
+          setQuestionIndex((index) => index + 1);
+          setFollowUp("");
+          setReportOpen(false);
+        } else if (result.done) {
+          setDone(true);
+          await requestGrade();
+        }
       }
     } catch (error) {
       setNotice(error.message);

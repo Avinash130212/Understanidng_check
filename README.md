@@ -71,6 +71,18 @@ demand or `429` rate limits) are retried automatically with exponential
 backoff; if a call still fails, the UI keeps the answer and offers **Retry
 answer** / **Retry grading**.
 
+### Answer origin check
+
+Before an answer is added to the grading transcript, a conservative
+high-confidence check (`backend/src/answer-origin-check.js`) looks for answers
+that appear AI-generated or copied. Only high-confidence flags act: the answer
+is not recorded, the learner keeps their text and gets one retry per question
+with a prompt to explain it in their own words. A repeated flag never changes a
+rubric score; it is stored as `aiSuspected` metadata alongside the transcript
+entry. Short, terse, or voice-dictated answers are not penalized. The check uses
+`GEMINI_MODEL_ORIGIN` when set, and its threshold is
+`thresholds.aiAnswerRetryConfidence` in `config/app-config.js`.
+
 ### Read six real Two Sum questions
 
 After setting `backend/.env`, run this from the `backend` directory:

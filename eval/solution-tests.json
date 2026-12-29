@@ -1,0 +1,288 @@
+{
+  "marked": "simulated",
+  "total_cases": 23,
+  "passed": 23,
+  "failed": 0,
+  "results": [
+    {
+      "problem": "group_anagrams",
+      "case": 1,
+      "passed": true,
+      "expected": [
+        [
+          "bat"
+        ],
+        [
+          "nat",
+          "tan"
+        ],
+        [
+          "ate",
+          "eat",
+          "tea"
+        ]
+      ],
+      "actual": [
+        [
+          "ate",
+          "eat",
+          "tea"
+        ],
+        [
+          "bat"
+        ],
+        [
+          "nat",
+          "tan"
+        ]
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "group_anagrams",
+      "case": 2,
+      "passed": true,
+      "expected": [
+        [
+          ""
+        ]
+      ],
+      "actual": [
+        [
+          ""
+        ]
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "group_anagrams",
+      "case": 3,
+      "passed": true,
+      "expected": [
+        [
+          "a"
+        ]
+      ],
+      "actual": [
+        [
+          "a"
+        ]
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "group_anagrams",
+      "case": 4,
+      "passed": true,
+      "expected": [
+        [
+          "",
+          ""
+        ]
+      ],
+      "actual": [
+        [
+          "",
+          ""
+        ]
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "longest_substring",
+      "case": 1,
+      "passed": true,
+      "expected": 3,
+      "actual": 3,
+      "marked": "simulated"
+    },
+    {
+      "problem": "longest_substring",
+      "case": 2,
+      "passed": true,
+      "expected": 1,
+      "actual": 1,
+      "marked": "simulated"
+    },
+    {
+      "problem": "longest_substring",
+      "case": 3,
+      "passed": true,
+      "expected": 3,
+      "actual": 3,
+      "marked": "simulated"
+    },
+    {
+      "problem": "longest_substring",
+      "case": 4,
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "marked": "simulated"
+    },
+    {
+      "problem": "longest_substring",
+      "case": 5,
+      "passed": true,
+      "expected": 1,
+      "actual": 1,
+      "marked": "simulated"
+    },
+    {
+      "problem": "longest_substring",
+      "case": 6,
+      "passed": true,
+      "expected": 3,
+      "actual": 3,
+      "marked": "simulated"
+    },
+    {
+      "problem": "daily_temperatures",
+      "case": 1,
+      "passed": true,
+      "expected": [
+        1,
+        1,
+        4,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "actual": [
+        1,
+        1,
+        4,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "daily_temperatures",
+      "case": 2,
+      "passed": true,
+      "expected": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "actual": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "daily_temperatures",
+      "case": 3,
+      "passed": true,
+      "expected": [
+        1,
+        1,
+        0
+      ],
+      "actual": [
+        1,
+        1,
+        0
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "daily_temperatures",
+      "case": 4,
+      "passed": true,
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "num_islands",
+      "case": 1,
+      "passed": true,
+      "expected": 1,
+      "actual": 1,
+      "marked": "simulated"
+    },
+    {
+      "problem": "num_islands",
+      "case": 2,
+      "passed": true,
+      "expected": 3,
+      "actual": 3,
+      "marked": "simulated"
+    },
+    {
+      "problem": "num_islands",
+      "case": 3,
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "marked": "simulated"
+    },
+    {
+      "problem": "num_islands",
+      "case": 4,
+      "passed": true,
+      "expected": 1,
+      "actual": 1,
+      "marked": "simulated"
+    },
+    {
+      "problem": "coin_change",
+      "case": 1,
+      "passed": true,
+      "expected": 3,
+      "actual": 3,
+      "marked": "simulated"
+    },
+    {
+      "problem": "coin_change",
+      "case": 2,
+      "passed": true,
+      "expected": -1,
+      "actual": -1,
+      "marked": "simulated"
+    },
+    {
+      "problem": "coin_change",
+      "case": 3,
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "marked": "simulated"
+    },
+    {
+      "problem": "coin_change",
+      "case": 4,
+      "passed": true,
+      "expected": 2,
+      "actual": 2,
+      "marked": "simulated"
+    },
+    {
+      "problem": "coin_change",
+      "case": 5,
+      "passed": true,
+      "expected": 20,
+      "actual": 20,
+      "marked": "simulated"
+    }
+  ]
+}

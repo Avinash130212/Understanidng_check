@@ -100,3 +100,59 @@ test("returns done after the last answer", async () => {
   assert.deepEqual(result, { done: true });
   assert.equal(interview.currentQuestionIndex, 2);
 });
+
+test("asks for one retry on a high-confidence AI-generated answer without recording it", async () => {
+  const interview = session();
+  let followUpChecks = 0;
+  let originChecks = 0;
+  const checkFollowUp = async () => {
+    followUpChecks += 1;
+    return { needsFollowUp: false, followUp: "" };
+  };
+  const checkOrigin = async () => {
+    originChecks += 1;
+    return { flagged: true, confidence: 0.95, reason: "Generic template." };
+  };
+
+  const result = await submitAnswer(interview, "This algorithm is efficient and optimal.", checkFollowUp, checkOrigin);
+
+  assert.equal(result.retry?.message, "This answer reads like it may have been generated or copied rather than explained in your own words. Please try again and refer to the specific lines of your submitted code.");
+  assert.equal(followUpChecks, 0);
+  assert.equal(originChecks, 1);
+  assert.equal(interview.currentQuestionIndex, 0);
+  assert.deepEqual(interview.answers, []);
+});
+
+test("accepts the answer on a second flag and records aiSuspected as metadata only", async () => {
+  const interview = session();
+  const checkOrigin = async () => ({ flagged: true, confidence: 0.95, reason: "Generic template." });
+  const checkFollowUp = async () => ({ needsFollowUp: false, followUp: "" });
+
+  await submitAnswer(interview, "First attempt.", checkFollowUp, checkOrigin);
+  const result = await submitAnswer(interview, "Second attempt.", checkFollowUp, checkOrigin);
+
+  assert.deepEqual(result, { next: { id: "q2", type: "approach", text: "Why use this approach?", codeLines: null } });
+  assert.deepEqual(interview.answers, [{
+    questionId: "q1",
+    answer: "Second attempt.",
+    followUpAnswer: null,
+    followUpAsked: false,
+    aiSuspected: true,
+  }]);
+});
+
+test("also checks follow-up answers and caps retries at one per question", async () => {
+  const interview = session();
+  const checkFollowUp = async () => ({ needsFollowUp: true, followUp: "Walk me through your code step by step on that input." });
+  const checkOrigin = async () => ({ flagged: true, confidence: 0.9, reason: "Generic template." });
+
+  await submitAnswer(interview, "duplicates", checkFollowUp, async () => ({ flagged: false }));
+  const retry = await submitAnswer(interview, "Generic follow-up text.", checkFollowUp, checkOrigin);
+  assert.equal(typeof retry.retry?.message, "string");
+  assert.equal(interview.answers[0].followUpAnswer, null);
+
+  const result = await submitAnswer(interview, "At i zero, j starts at one, so the equal values are still compared.", checkFollowUp, checkOrigin);
+  assert.deepEqual(result, { next: { id: "q2", type: "approach", text: "Why use this approach?", codeLines: null } });
+  assert.equal(interview.answers[0].aiSuspected, true);
+  assert.equal(interview.answers[0].followUpAnswer, "At i zero, j starts at one, so the equal values are still compared.");
+});

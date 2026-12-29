@@ -1,0 +1,15 @@
+{
+  "marked": "simulated",
+  "frozenAt": "2026-12-29T14:59:08.054Z",
+  "note": "Expected verdicts were assigned from answer style when answers.json was authored, before the evaluation runs for these 15 cases began. This snapshot hashes answers.json before any accuracy or consistency case was run; expected verdicts were not changed afterward.",
+  "expectedVerdictRule": {
+    "strong": "understood",
+    "memorized": "memorized",
+    "short": "partially_understood"
+  },
+  "sha256": {
+    "answers.json": "5133c64816eddde680a4db89af36d4bd9eb1ced026b87f0359dcf691acc9497e",
+    "solution-tests.json": "d944d42b13899de1686f61f92596e294b297c1dbf3296197b1a7f0f9394d561a",
+    "problems.mjs": "882da1ded22c3b88a4ad70cee3aacbf940cec474866b4e398f70b2734f190c0d"
+  }
+}

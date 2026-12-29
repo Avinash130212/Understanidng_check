@@ -1,0 +1,2852 @@
+[
+  {
+    "marked": "simulated",
+    "caseId": "group-anagrams__strong",
+    "problemId": "group-anagrams",
+    "style": "strong",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": true,
+    "scorePercent": 100,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The current code still produces correct grouping because the sorted string is still a valid canonical key; only performance suffers. Sorting each word costs O(K log K) per string, so for very long strings I would replace sorted-word keys with a 26-element character-frequency tuple or a count string, which takes O(K) to build per word.",
+        "reason": "The learner correctly states that the code still works functionally and explains how to optimize it for large K."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Both empty strings sort to the empty string, so they produce the same key and are appended to the same group. The result contains one group with both empty strings, for example [['', '']]. No special-case code is needed because the empty string is a valid hashable key.",
+        "reason": "The learner accurately explains how empty strings behave and why they are correctly handled."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "If two words are anagrams they contain the same multiset of letters, and sorting gives a canonical ordering of that multiset. Therefore any two anagrams sort to exactly the same string, while words with different letter counts sort to different strings.",
+        "reason": "The learner thoroughly explains the reasoning behind using a sorted character string as a signature for anagrams."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "defaultdict(list) creates an empty dictionary where every missing key automatically gets a fresh empty list... Line 7 computes the key by sorting the characters of the current word and joining them back into a string",
+        "reason": "The learner gives a clear, comprehensive, and accurate explanation of both lines of code."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Each distinct sorted signature becomes one list containing exactly the words that are anagrams of each other. ... That makes the sorted string a collision-free signature for anagram groups.",
+        "reason": "The learner identifies the canonical signature and hashing/grouping pattern used in the solution."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Sorting-based keys take O(K log K) per word to build, giving O(N K log K) total key-building time over N words of length K... Frequency tuples built by scanning each word take O(K) per word, so O(N K) total key-building time.",
+        "reason": "The learner clearly contrasts the time complexities of the sorting approach versus the frequency tuple approach."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "defaultdict(list) creates an empty dictionary where every missing key automatically gets a fresh empty list. So on line 5 I do not have to check whether a key exists before appending. Later when line 7 indexes groups with a new signature, Python creates the list for that signature automatically and appends the word into it.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "Line 7 computes the key by sorting the characters of the current word and joining them back into a string, so eat, tea, and ate all produce aet. Then it appends the original word to groups[aet]. Each distinct sorted signature becomes one list containing exactly the words that are anagrams of each other.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "If two words are anagrams they contain the same multiset of letters, and sorting gives a canonical ordering of that multiset. Therefore any two anagrams sort to exactly the same string, while words with different letter counts sort to different strings. That makes the sorted string a collision-free signature for anagram groups.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "Both empty strings sort to the empty string, so they produce the same key and are appended to the same group. The result contains one group with both empty strings, for example [['', '']]. No special-case code is needed because the empty string is a valid hashable key.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q5",
+        "answer": "The current code still produces correct grouping because the sorted string is still a valid canonical key; only performance suffers. Sorting each word costs O(K log K) per string, so for very long strings I would replace sorted-word keys with a 26-element character-frequency tuple or a count string, which takes O(K) to build per word. The rest of the hash-map grouping stays the same.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q6",
+        "answer": "Sorting-based keys take O(K log K) per word to build, giving O(N K log K) total key-building time over N words of length K, plus hashing each K-length key. Frequency tuples built by scanning each word take O(K) per word, so O(N K) total key-building time. The tradeoff is that frequency keys need an alphabet-size array or tuple, typically O(26) or O(K) storage per key, and sorting can be faster for very short strings or large alphabets.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "Can you walk through what happens on line 5 when groups is initialized with defaultdict(list)?",
+        "answer": "defaultdict(list) creates an empty dictionary where every missing key automatically gets a fresh empty list. So on line 5 I do not have to check whether a key exists before appending. Later when line 7 indexes groups with a new signature, Python creates the list for that signature automatically and appends the word into it.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "code",
+        "questionText": "What is happening precisely on line 7 regarding key generation and appending?",
+        "answer": "Line 7 computes the key by sorting the characters of the current word and joining them back into a string, so eat, tea, and ate all produce aet. Then it appends the original word to groups[aet]. Each distinct sorted signature becomes one list containing exactly the words that are anagrams of each other.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "approach",
+        "questionText": "Why does sorting the characters of each string serve as a reliable signature for identifying anagrams?",
+        "answer": "If two words are anagrams they contain the same multiset of letters, and sorting gives a canonical ordering of that multiset. Therefore any two anagrams sort to exactly the same string, while words with different letter counts sort to different strings. That makes the sorted string a collision-free signature for anagram groups.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "edge",
+        "questionText": "How does your code behave if the input array contains multiple empty strings?",
+        "answer": "Both empty strings sort to the empty string, so they produce the same key and are appended to the same group. The result contains one group with both empty strings, for example [['', '']]. No special-case code is needed because the empty string is a valid hashable key.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "twist",
+        "questionText": "What if string length K is very large, making the O(K log K) sorting per string too slow? Would your code still work, and what would need to change?",
+        "answer": "The current code still produces correct grouping because the sorted string is still a valid canonical key; only performance suffers. Sorting each word costs O(K log K) per string, so for very long strings I would replace sorted-word keys with a 26-element character-frequency tuple or a count string, which takes O(K) to build per word. The rest of the hash-map grouping stays the same.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "approach",
+        "questionText": "How does this sorting-based hash map approach compare in time complexity with using character frequency tuples as keys?",
+        "answer": "Sorting-based keys take O(K log K) per word to build, giving O(N K log K) total key-building time over N words of length K, plus hashing each K-length key. Frequency tuples built by scanning each word take O(K) per word, so O(N K) total key-building time. The tradeoff is that frequency keys need an alphabet-size array or tuple, typically O(26) or O(K) storage per key, and sorting can be faster for very short strings or large alphabets.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:05:14.507Z",
+    "gradedAt": "2026-12-29T15:06:09.019Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "group-anagrams__memorized",
+    "problemId": "group-anagrams",
+    "style": "memorized",
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "observedVerdictLabel": "Partially understood",
+    "verdictMatch": false,
+    "scorePercent": 63,
+    "weightedScore": 20,
+    "maxWeightedScore": 32,
+    "assessedWeight": 16,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "Yes, it would still work because sorting is not related to the overall complexity. We can optimize it by using a better algorithm and hash map.",
+        "reason": "The learner misunderstands how the code handles large strings, claiming sorting is unrelated to complexity and giving confused follow-up reasoning."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "Empty strings are handled by the default dictionary. The algorithm returns an empty list because there are no characters to sort.",
+        "reason": "The learner recognizes that empty strings are processed, but gives an incorrect/shallow explanation that the algorithm returns an empty list instead of grouping them correctly."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Anagrams are words with the same characters. Sorting gives the same result, so we can use hashing to group them together. This is the optimal way to solve the problem.",
+        "reason": "The learner explains clearly that anagrams share the same characters and sorting provides a deterministic signature to hash and group them."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Line 7 uses sorted to make the key and then append puts the element into the list. This is the standard technique for grouping anagrams.",
+        "reason": "The learner correctly details how line 7 builds the sorted key and appends the word to the list."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Sorting is O(K log K) and frequency tuple is O(K), so frequency tuple is faster. That is why we always use frequency arrays for anagrams.",
+        "reason": "The learner correctly identifies the asymptotic complexities of sorting versus frequency counting."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "defaultdict(list) is a special dictionary from the collections module that automatically creates a default value. It is used to store the groups and is very efficient for grouping problems.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "Line 7 uses sorted to make the key and then append puts the element into the list. This is the standard technique for grouping anagrams.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "Anagrams are words with the same characters. Sorting gives the same result, so we can use hashing to group them together. This is the optimal way to solve the problem.",
+        "followUpAnswer": "Because anagrams have the same letters, their sorted version is equal.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q4",
+        "answer": "Empty strings are handled by the default dictionary. The algorithm returns an empty list because there are no characters to sort.",
+        "followUpAnswer": "It returns nothing for empty strings since sorted of nothing is nothing.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q5",
+        "answer": "Yes, it would still work because sorting is not related to the overall complexity. We can optimize it by using a better algorithm and hash map.",
+        "followUpAnswer": "The code would not work for very large strings because O(K log K) is quadratic, so we need a frequency array.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q6",
+        "answer": "Sorting is O(K log K) and frequency tuple is O(K), so frequency tuple is faster. That is why we always use frequency arrays for anagrams.",
+        "followUpAnswer": "Frequency tuples are better in every case because they are O(1) and sorting is slow.",
+        "followUpAsked": true
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "Can you walk through what happens on line 5 when groups is initialized with defaultdict(list)?",
+        "answer": "defaultdict(list) is a special dictionary from the collections module that automatically creates a default value. It is used to store the groups and is very efficient for grouping problems.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "code",
+        "questionText": "What is happening precisely on line 7 regarding key generation and appending?",
+        "answer": "Line 7 uses sorted to make the key and then append puts the element into the list. This is the standard technique for grouping anagrams.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "approach",
+        "questionText": "Why does sorting the characters of each string serve as a reliable signature for identifying anagrams?",
+        "answer": "Anagrams are words with the same characters. Sorting gives the same result, so we can use hashing to group them together. This is the optimal way to solve the problem.",
+        "followUpAsked": true,
+        "followUpText": "How does the code use this sorted result to group the words together?",
+        "followUpAnswer": "Because anagrams have the same letters, their sorted version is equal.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "edge",
+        "questionText": "How does your code behave if the input array contains multiple empty strings?",
+        "answer": "Empty strings are handled by the default dictionary. The algorithm returns an empty list because there are no characters to sort.",
+        "followUpAsked": true,
+        "followUpText": "Can you walk through the code on an input array containing multiple empty strings to show what key is generated in the dictionary and what is appended to it?",
+        "followUpAnswer": "It returns nothing for empty strings since sorted of nothing is nothing.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "twist",
+        "questionText": "What if string length K is very large, making the O(K log K) sorting per string too slow? Would your code still work, and what would need to change?",
+        "answer": "Yes, it would still work because sorting is not related to the overall complexity. We can optimize it by using a better algorithm and hash map.",
+        "followUpAsked": true,
+        "followUpText": "Which assumption or code change is affected when string length K is very large?",
+        "followUpAnswer": "The code would not work for very large strings because O(K log K) is quadratic, so we need a frequency array.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "approach",
+        "questionText": "How does this sorting-based hash map approach compare in time complexity with using character frequency tuples as keys?",
+        "answer": "Sorting is O(K log K) and frequency tuple is O(K), so frequency tuple is faster. That is why we always use frequency arrays for anagrams.",
+        "followUpAsked": true,
+        "followUpText": "What makes the sorting approach necessary or useful in certain contexts despite the difference in time complexity?",
+        "followUpAnswer": "Frequency tuples are better in every case because they are O(1) and sorting is slow.",
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:06:19.588Z",
+    "gradedAt": "2026-12-29T15:07:23.569Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "group-anagrams__short",
+    "problemId": "group-anagrams",
+    "style": "short",
+    "expectedVerdict": "partially_understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": false,
+    "scorePercent": 100,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It would still be correct but slower; replace sorted keys with character-count tuples for O(K) key building.",
+        "reason": "The learner correctly states that the code still works logically but suffers performance degradation, and suggests character-count tuples for optimization."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Both empty strings produce the empty-string key, so they end up in the same group together.",
+        "reason": "The learner accurately details how empty strings are handled, resulting in an empty-string key and proper grouping."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Sorting costs O(K log K) per key while frequency tuples cost O(K), so frequency keys give better asymptotic total time.",
+        "reason": "The learner provides comprehensive reasoning comparing the sorting approach with frequency tuples and explains why sorting serves as a reliable signature."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It creates an empty list for each new key automatically.",
+        "reason": "The learner clearly explains the purpose of defaultdict and how line 7 generates canonical keys and appends the words."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Anagrams have the same letters, so sorting puts them in the same canonical order and produces the same key.",
+        "reason": "The learner identifies the underlying pattern that sorting places identical multisets of characters into a deterministic canonical order."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Sorting costs O(K log K) per key while frequency tuples cost O(K), so frequency keys give better asymptotic total time.",
+        "reason": "The learner correctly compares time complexities for both string-processing strategies."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "It creates an empty list for each new key automatically.",
+        "followUpAnswer": "So missing keys do not raise KeyError and we can append directly.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q2",
+        "answer": "It sorts the word, joins it into the key string, and appends the original word to that group.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "Anagrams have the same letters, so sorting puts them in the same canonical order and produces the same key.",
+        "followUpAnswer": "Same multiset of characters sorts to the same string.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q4",
+        "answer": "Both empty strings produce the empty-string key, so they end up in the same group together.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q5",
+        "answer": "It would still be correct but slower; replace sorted keys with character-count tuples for O(K) key building.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q6",
+        "answer": "Sorting costs O(K log K) per key while frequency tuples cost O(K), so frequency keys give better asymptotic total time.",
+        "followUpAnswer": "Both group in a hash map; only key construction differs, O(K log K) versus O(K).",
+        "followUpAsked": true
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "Can you walk through what happens on line 5 when groups is initialized with defaultdict(list)?",
+        "answer": "It creates an empty list for each new key automatically.",
+        "followUpAsked": true,
+        "followUpText": "Which part of the code or operation causes a new key to be created and linked to that empty list on line 5?",
+        "followUpAnswer": "So missing keys do not raise KeyError and we can append directly.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "code",
+        "questionText": "What is happening precisely on line 7 regarding key generation and appending?",
+        "answer": "It sorts the word, joins it into the key string, and appends the original word to that group.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "approach",
+        "questionText": "Why does sorting the characters of each string serve as a reliable signature for identifying anagrams?",
+        "answer": "Anagrams have the same letters, so sorting puts them in the same canonical order and produces the same key.",
+        "followUpAsked": true,
+        "followUpText": "How does the code use that sorted result as a key in the dictionary?",
+        "followUpAnswer": "Same multiset of characters sorts to the same string.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "edge",
+        "questionText": "How does your code behave if the input array contains multiple empty strings?",
+        "answer": "Both empty strings produce the empty-string key, so they end up in the same group together.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "twist",
+        "questionText": "What if string length K is very large, making the O(K log K) sorting per string too slow? Would your code still work, and what would need to change?",
+        "answer": "It would still be correct but slower; replace sorted keys with character-count tuples for O(K) key building.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "approach",
+        "questionText": "How does this sorting-based hash map approach compare in time complexity with using character frequency tuples as keys?",
+        "answer": "Sorting costs O(K log K) per key while frequency tuples cost O(K), so frequency keys give better asymptotic total time.",
+        "followUpAsked": true,
+        "followUpText": "How does the code implement the sorting approach compared to building frequency tuples?",
+        "followUpAnswer": "Both group in a hash map; only key construction differs, O(K log K) versus O(K).",
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:07:37.702Z",
+    "gradedAt": "2026-12-29T15:08:38.578Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "longest-substring__strong",
+    "problemId": "longest-substring",
+    "style": "strong",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": true,
+    "scorePercent": 100,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time.",
+        "reason": "The learner correctly recognizes that the hash map violates strict O(1) extra space for arbitrary alphabets, explains why, and provides an alternative approach."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0.",
+        "reason": "The learner accurately details the behavior of the empty string edge case and reasons about the loop execution and return value."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards, re-including invalid characters. Checking last_seen[ch] >= left ensures I only shrink the window when the duplicate actually lies inside it.",
+        "reason": "The learner thoroughly explains the necessity of the condition in their own words, avoiding stale indices pulling the left pointer backward."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer.",
+        "reason": "The learner clearly explains how the code computes window sizes and updates the best length at each step."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right.",
+        "reason": "The learner recognizes the sliding window pattern and how the left pointer management maintains a duplicate-free window."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2... The function returns 3.",
+        "reason": "The learner performs a complete, accurate step-by-step trace of the code using the requested test string."
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "right and ch are the current position and character. If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1. That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right. The condition prevents left from moving backwards when the earlier occurrence is already outside the window.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "Because last_seen is never cleared, it can contain a character whose most recent occurrence is before left, outside the current valid window. If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards, re-including invalid characters. Checking last_seen[ch] >= left ensures I only shrink the window when the duplicate actually lies inside it.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0. There are no indexing operations that could fail on the empty string.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer. Since left only moves forward when needed, the computed length always reflects a duplicate-free substring ending at right, and taking the max over all right values yields the longest substring overall.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q5",
+        "answer": "No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time. For a fixed ASCII alphabet a 256-entry boolean array is technically O(1) space and still O(n), but as written for arbitrary Unicode symbols the hash map is not O(1) space, so the algorithm would need to be rewritten.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q6",
+        "answer": "Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2. Next w at index 2: seen at 1 which is at least left=0, so left becomes 2, last_seen[w]=2, window is just w of length 1, best stays 2. Next k at index 3: new, window wk of length 2, best stays 2. Next e at index 4: new, window wke of length 3, best becomes 3. Next w at index 5: seen at 2, and 2 >= left=2, so left becomes 3, last_seen[w]=5, window kew of length 3, best stays 3. The function returns 3.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "How do lines 5 to 7 update the left pointer when a duplicate character is encountered?",
+        "answer": "right and ch are the current position and character. If ch was seen before and that previous index is at or to the right of left, the current window already contains ch, so I move left to last_seen[ch] + 1. That discards the old copy of ch and everything before it, restoring a duplicate-free window ending at right. The condition prevents left from moving backwards when the earlier occurrence is already outside the window.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "Why is the condition last_seen[ch] >= left strictly necessary in your if statement rather than just checking if ch in last_seen?",
+        "answer": "Because last_seen is never cleared, it can contain a character whose most recent occurrence is before left, outside the current valid window. If I only checked ch in last_seen, I would move left to old_index + 1, which could be smaller than the current left and would move left backwards, re-including invalid characters. Checking last_seen[ch] >= left ensures I only shrink the window when the duplicate actually lies inside it.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "Walk through what happens if the input string is completely empty.",
+        "answer": "The function initializes left to 0 and best to 0, then for right, ch in enumerate of an empty string executes zero times because there are no characters. It skips the loop and returns best, which is 0. There are no indexing operations that could fail on the empty string.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "code",
+        "questionText": "How does the update to best on line 9 interact with the left and right pointers during each iteration?",
+        "answer": "At the end of every iteration, after left is adjusted, the current valid window is from left to right inclusive, and its length is right - left + 1. best stores the maximum window length seen so far, so line 9 updates best only when the current window is longer. Since left only moves forward when needed, the computed length always reflects a duplicate-free substring ending at right, and taking the max over all right values yields the longest substring overall.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "twist",
+        "questionText": "Would your code still work if we strictly required O(1) extra space complexity instead of using a hash map?",
+        "answer": "No, the current implementation relies on last_seen storing up to one entry per distinct character, which is O(min(n, alphabet)) extra space. Under strict O(1) extra space, I could use a sliding window with nested scans to check duplicates, which takes O(n^2) time. For a fixed ASCII alphabet a 256-entry boolean array is technically O(1) space and still O(n), but as written for arbitrary Unicode symbols the hash map is not O(1) space, so the algorithm would need to be rewritten.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "edge",
+        "questionText": "Trace your code step by step using the string 'pwwkew'.",
+        "answer": "Start with p at index 0: left=0, last_seen={p:0}, best=1. Next w at index 1: not seen, window is pw, last_seen[w]=1, best=2. Next w at index 2: seen at 1 which is at least left=0, so left becomes 2, last_seen[w]=2, window is just w of length 1, best stays 2. Next k at index 3: new, window wk of length 2, best stays 2. Next e at index 4: new, window wke of length 3, best becomes 3. Next w at index 5: seen at 2, and 2 >= left=2, so left becomes 3, last_seen[w]=5, window kew of length 3, best stays 3. The function returns 3.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:08:47.856Z",
+    "gradedAt": "2026-12-29T15:10:00.344Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "longest-substring__memorized",
+    "problemId": "longest-substring",
+    "style": "memorized",
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "observedVerdictLabel": "Partially understood",
+    "verdictMatch": false,
+    "scorePercent": 53,
+    "weightedScore": 19,
+    "maxWeightedScore": 36,
+    "assessedWeight": 18,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "Yes, we can use a sliding window with O(1) space by using two pointers. The time complexity will still be O(n).",
+        "reason": "The learner claims the code would work with O(1) space without a hash map by using two pointers, which contradicts the answer key stating the solution requires the hash map/dictionary to scale with the character set."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "The code returns 0 because the string length is zero. The loop does not run, so the answer is zero.",
+        "reason": "Correctly identifies that an empty string returns 0 and the loop is skipped, but provides a shallow explanation without fully detailing the initialization state."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "Because we need to check if the character is already present in the current window. If it is present, we update the left pointer to avoid duplicates.",
+        "reason": "Mentions that checking the condition ensures the character is in the current window, but misses the key insight regarding stale indices and preventing the left pointer from moving backward."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The left pointer is updated to the maximum of its current position and the duplicate position plus one.",
+        "reason": "Accurately explains how lines 5-7 update the left pointer and mentions the window size calculation logic in q4."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "We use a sliding window and two pointers. When a duplicate is found, we move the left pointer forward to make the window valid again. This is the standard sliding window technique.",
+        "reason": "Correctly identifies the pattern as the sliding window technique and explains its core purpose."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "The time complexity will still be O(n).",
+        "reason": "Mentions time complexity briefly, but provides a shallow and incorrect analysis for the space constraint twist."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We can see p, then pw, then w repeats so left moves, then wke is the longest, length 3.",
+        "reason": "Traces through the string 'pwwkew' and shows the correct final length and movement of the left pointer, but lacks a complete step-by-step token trace."
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "We use a sliding window and two pointers. When a duplicate is found, we move the left pointer forward to make the window valid again. This is the standard sliding window technique.",
+        "followUpAnswer": "The left pointer is updated to the maximum of its current position and the duplicate position plus one.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q2",
+        "answer": "Because we need to check if the character is already present in the current window. If it is present, we update the left pointer to avoid duplicates.",
+        "followUpAnswer": "The condition means the character was seen before, so it is a duplicate and we remove it from the window.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q3",
+        "answer": "The code returns 0 because the string length is zero. The loop does not run, so the answer is zero.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "best stores the maximum length and updates every time using max. The pointers define the window and the length is right minus left plus one.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q5",
+        "answer": "Yes, we can use a sliding window with O(1) space by using two pointers. The time complexity will still be O(n).",
+        "followUpAnswer": "We can just compare characters with two pointers instead of storing them in a hash map, which removes the extra space.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q6",
+        "answer": "For pwwkew, the longest substring is wke because it has no repeating characters, so the answer is 3. The window slides past the duplicate.",
+        "followUpAnswer": "We can see p, then pw, then w repeats so left moves, then wke is the longest, length 3.",
+        "followUpAsked": true
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "How do lines 5 to 7 update the left pointer when a duplicate character is encountered?",
+        "answer": "We use a sliding window and two pointers. When a duplicate is found, we move the left pointer forward to make the window valid again. This is the standard sliding window technique.",
+        "followUpAsked": true,
+        "followUpText": "Which specific condition or line in lines 5 to 7 determines how far the left pointer moves?",
+        "followUpAnswer": "The left pointer is updated to the maximum of its current position and the duplicate position plus one.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "Why is the condition last_seen[ch] >= left strictly necessary in your if statement rather than just checking if ch in last_seen?",
+        "answer": "Because we need to check if the character is already present in the current window. If it is present, we update the left pointer to avoid duplicates.",
+        "followUpAsked": true,
+        "followUpText": "How does your code implement the check to ensure the character is in the current window rather than an older one?",
+        "followUpAnswer": "The condition means the character was seen before, so it is a duplicate and we remove it from the window.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "Walk through what happens if the input string is completely empty.",
+        "answer": "The code returns 0 because the string length is zero. The loop does not run, so the answer is zero.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "code",
+        "questionText": "How does the update to best on line 9 interact with the left and right pointers during each iteration?",
+        "answer": "best stores the maximum length and updates every time using max. The pointers define the window and the length is right minus left plus one.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "twist",
+        "questionText": "Would your code still work if we strictly required O(1) extra space complexity instead of using a hash map?",
+        "answer": "Yes, we can use a sliding window with O(1) space by using two pointers. The time complexity will still be O(n).",
+        "followUpAsked": true,
+        "followUpText": "Which assumption or code change is affected when moving to O(1) extra space without a hash map?",
+        "followUpAnswer": "We can just compare characters with two pointers instead of storing them in a hash map, which removes the extra space.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "edge",
+        "questionText": "Trace your code step by step using the string 'pwwkew'.",
+        "answer": "For pwwkew, the longest substring is wke because it has no repeating characters, so the answer is 3. The window slides past the duplicate.",
+        "followUpAsked": true,
+        "followUpText": "Can you walk through the code step by step on the string 'pwwkew' to show how the window slides past the duplicate?",
+        "followUpAnswer": "We can see p, then pw, then w repeats so left moves, then wke is the longest, length 3.",
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:10:14.698Z",
+    "gradedAt": "2026-12-29T15:11:21.344Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "longest-substring__short",
+    "problemId": "longest-substring",
+    "style": "short",
+    "expectedVerdict": "partially_understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": false,
+    "scorePercent": 100,
+    "weightedScore": 30,
+    "maxWeightedScore": 30,
+    "assessedWeight": 15,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Not as written, because last_seen can grow with the number of distinct characters; an O(1)-space version would need a fixed-size structure or a different algorithm.",
+        "reason": "The learner correctly identified that the hash map scales with distinct characters and noted that O(1) space requires a fixed-size structure."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The loop runs zero times and it returns best, which is 0.",
+        "reason": "The learner fully explained how the empty string case is handled by skipping the loop and returning the initial value."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because a previously seen occurrence might be left of left, so we only move left if that occurrence is still inside the window.",
+        "reason": "The learner clearly explained the necessity of checking against the left pointer to avoid pulling it backward with stale indices."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "best is updated to the larger of its current value and right - left + 1, the current window length.",
+        "reason": "The learner accurately explained how the window size calculation and maximum tracker work."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "p gives best 1, pw gives 2, the second w moves left to 2, then wke gives 3, and the final w keeps best at 3; it returns 3.",
+        "reason": "The learner provided an accurate step-by-step trace of the algorithm using the string 'pwwkew'."
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "If ch was seen at an index inside the current window, left moves to that index plus one.",
+        "followUpAnswer": "It removes the previous copy of ch from the window.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q2",
+        "answer": "Because a previously seen occurrence might be left of left, so we only move left if that occurrence is still inside the window.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "The loop runs zero times and it returns best, which is 0.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "best is updated to the larger of its current value and right - left + 1, the current window length.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q5",
+        "answer": "Not as written, because last_seen can grow with the number of distinct characters; an O(1)-space version would need a fixed-size structure or a different algorithm.",
+        "followUpAnswer": "With a fixed-size alphabet array it is O(1) extra space; otherwise the hash-map solution is O(n) space.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q6",
+        "answer": "p gives best 1, pw gives 2, the second w moves left to 2, then wke gives 3, and the final w keeps best at 3; it returns 3.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "How do lines 5 to 7 update the left pointer when a duplicate character is encountered?",
+        "answer": "If ch was seen at an index inside the current window, left moves to that index plus one.",
+        "followUpAsked": true,
+        "followUpText": "Which condition on line 5 ensures that left only moves when the duplicate is inside the current window?",
+        "followUpAnswer": "It removes the previous copy of ch from the window.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "Why is the condition last_seen[ch] >= left strictly necessary in your if statement rather than just checking if ch in last_seen?",
+        "answer": "Because a previously seen occurrence might be left of left, so we only move left if that occurrence is still inside the window.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "Walk through what happens if the input string is completely empty.",
+        "answer": "The loop runs zero times and it returns best, which is 0.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "code",
+        "questionText": "How does the update to best on line 9 interact with the left and right pointers during each iteration?",
+        "answer": "best is updated to the larger of its current value and right - left + 1, the current window length.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "twist",
+        "questionText": "Would your code still work if we strictly required O(1) extra space complexity instead of using a hash map?",
+        "answer": "Not as written, because last_seen can grow with the number of distinct characters; an O(1)-space version would need a fixed-size structure or a different algorithm.",
+        "followUpAsked": true,
+        "followUpText": "Which assumption or code change is affected when trying to achieve O(1) extra space complexity instead of using a hash map?",
+        "followUpAnswer": "With a fixed-size alphabet array it is O(1) extra space; otherwise the hash-map solution is O(n) space.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "edge",
+        "questionText": "Trace your code step by step using the string 'pwwkew'.",
+        "answer": "p gives best 1, pw gives 2, the second w moves left to 2, then wke gives 3, and the final w keeps best at 3; it returns 3.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:11:30.848Z",
+    "gradedAt": "2026-12-29T15:12:24.136Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "daily-temperatures__strong",
+    "problemId": "daily-temperatures",
+    "style": "strong",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": true,
+    "scorePercent": 100,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The current code finds the next warmer day to the right. For the previous warmer day to the left, I would scan left to right and maintain a monotonic decreasing stack of indices...",
+        "reason": "The learner correctly analyzed how the twist would alter the approach while recognizing that the traversal logic and conditions would need modification."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "For 76, 75, 74 the temperatures are strictly decreasing. At 76 stack is [0]; at 75, 76 is not less than 75 so no pop and stack becomes [0, 1]... Consecutive equal temperatures do not pop because the while loop uses strict less-than...",
+        "reason": "The learner fully explained how both strictly decreasing inputs and duplicate values are handled, providing clear reasoning for the resulting states."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The answer we need to fill is i - prev, the number of days between a previous day and the current warmer day, so I need the earlier day's index to compute that distance...",
+        "reason": "The learner clearly explained why storing indices instead of values is necessary for distance calculation."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The for loop runs n times and performs one push per day. Each index is popped at most once because popping removes it permanently from the stack.",
+        "reason": "The learner explained the mechanics of the code operations accurately and in their own words."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The monotonic stack is what gives O(n) time by remembering unresolved indices...",
+        "reason": "The learner explicitly recognized and named the underlying pattern (monotonic stack) and its role in achieving optimal performance."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Thus total time is O(n) and space is O(n) for the stack and answer.",
+        "reason": "The learner correctly identified both time and space complexities and justified why."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "The answer we need to fill is i - prev, the number of days between a previous day and the current warmer day, so I need the earlier day's index to compute that distance and to write into answer[prev]. The temperature value is already available as temperatures[prev], so I only need to store positions. Storing indices also lets me look up both the index and the temperature from the input array.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "The for loop runs n times and performs one push per day. Each index is popped at most once because popping removes it permanently from the stack. The while condition comparisons across all iterations total O(n) amortized: every pop is charged to one earlier push, and each day causes at most one failed while check plus one push. Thus total time is O(n) and space is O(n) for the stack and answer.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "For 76, 75, 74 the temperatures are strictly decreasing. At 76 stack is [0]; at 75, 76 is not less than 75 so no pop and stack becomes [0, 1]; at 74 no pop and stack becomes [0, 1, 2]. The while loop never executes, so answer stays [0, 0, 0], which is correct because no later day is warmer.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "Consecutive equal temperatures do not pop because the while loop uses strict less-than, not less-than-or-equal. For example with 70, 70, 75: at index 0 stack is [0]; at index 1 temp is 70 and 70 < 70 is false, so stack is [0, 1]; at index 2 temp 75 pops both 1 and 0 and sets answer[1]=1 and answer[0]=2. That is correct because the first warmer day for both 70s is the 75 two days later.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q5",
+        "answer": "The current code finds the next warmer day to the right. For the previous warmer day to the left, I would scan left to right and maintain a monotonic decreasing stack of indices: before pushing current i, pop while the stack is nonempty and temperatures[stack[-1]] <= temperatures[i], so cooler or equal earlier days can never be the previous warmer day for i or later days; then if the stack is nonempty, the top is the nearest previous day with a warmer temperature and answer[i] = i - stack[-1]; finally push i. The core monotonic-stack idea remains, but the scan direction and pop condition change.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q6",
+        "answer": "No, for arbitrary temperature arrays you generally cannot compute the next greater element for all positions in O(1) extra space and O(n) time. The monotonic stack is what gives O(n) time by remembering unresolved indices, and it takes O(n) space in the worst case, such as strictly decreasing input. Without a stack, you can do a nested scan for each day to find the next warmer day in O(n^2) time and O(1) extra space, not counting the required answer array.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "Why do we store the index i instead of the temperature value itself on the stack?",
+        "answer": "The answer we need to fill is i - prev, the number of days between a previous day and the current warmer day, so I need the earlier day's index to compute that distance and to write into answer[prev]. The temperature value is already available as temperatures[prev], so I only need to store positions. Storing indices also lets me look up both the index and the temperature from the input array.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "Walk through the time complexity and explain why every element is pushed and popped at most once.",
+        "answer": "The for loop runs n times and performs one push per day. Each index is popped at most once because popping removes it permanently from the stack. The while condition comparisons across all iterations total O(n) amortized: every pop is charged to one earlier push, and each day causes at most one failed while check plus one push. Thus total time is O(n) and space is O(n) for the stack and answer.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "How does your code handle an array of strictly decreasing temperatures such as [76, 75, 74]?",
+        "answer": "For 76, 75, 74 the temperatures are strictly decreasing. At 76 stack is [0]; at 75, 76 is not less than 75 so no pop and stack becomes [0, 1]; at 74 no pop and stack becomes [0, 1, 2]. The while loop never executes, so answer stays [0, 0, 0], which is correct because no later day is warmer.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "edge",
+        "questionText": "What happens in the while loop and stack when the input array contains consecutive duplicate temperature values?",
+        "answer": "Consecutive equal temperatures do not pop because the while loop uses strict less-than, not less-than-or-equal. For example with 70, 70, 75: at index 0 stack is [0]; at index 1 temp is 70 and 70 < 70 is false, so stack is [0, 1]; at index 2 temp 75 pops both 1 and 0 and sets answer[1]=1 and answer[0]=2. That is correct because the first warmer day for both 70s is the 75 two days later.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "twist",
+        "questionText": "Would your code still work if the problem asked for the previous warmer day instead of the next warmer day, and what would need to change?",
+        "answer": "The current code finds the next warmer day to the right. For the previous warmer day to the left, I would scan left to right and maintain a monotonic decreasing stack of indices: before pushing current i, pop while the stack is nonempty and temperatures[stack[-1]] <= temperatures[i], so cooler or equal earlier days can never be the previous warmer day for i or later days; then if the stack is nonempty, the top is the nearest previous day with a warmer temperature and answer[i] = i - stack[-1]; finally push i. The core monotonic-stack idea remains, but the scan direction and pop condition change.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "twist",
+        "questionText": "Can this problem be solved with O(1) extra space without using a stack, and if so, how does that affect the time complexity?",
+        "answer": "No, for arbitrary temperature arrays you generally cannot compute the next greater element for all positions in O(1) extra space and O(n) time. The monotonic stack is what gives O(n) time by remembering unresolved indices, and it takes O(n) space in the worst case, such as strictly decreasing input. Without a stack, you can do a nested scan for each day to find the next warmer day in O(n^2) time and O(1) extra space, not counting the required answer array.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:12:32.881Z",
+    "gradedAt": "2026-12-29T15:13:37.155Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "daily-temperatures__memorized",
+    "problemId": "daily-temperatures",
+    "style": "memorized",
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "observedVerdictLabel": "Partially understood",
+    "verdictMatch": false,
+    "scorePercent": 65,
+    "weightedScore": 22,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "Yes, we can just reverse the array and use the same algorithm to find the previous warmer day. The code does not need any other changes.",
+        "reason": "The learner gives an incorrect analysis for both twist questions, claiming the code works directly by reversing or changing to nested loops, missing the correct monotonic stack adaptations or jump optimizations."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "Duplicates get popped from the stack immediately because we only keep strictly warmer days on the stack.",
+        "reason": "The learner correctly addresses decreasing arrays (score 1 for part), but completely misunderstands duplicate values by claiming they get popped immediately instead of being pushed."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The time complexity is O(n) because each element is pushed and popped once. This is the advantage of using a monotonic stack in this problem.",
+        "reason": "The learner explains why the monotonic stack approach yields linear time complexity with clear reasoning about pushes and pops."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "We store the index because the stack is a monotonic stack and we need to calculate the distance between days. The index tells us the position in the array.",
+        "reason": "The learner explains why indices are stored on the stack to compute distances and positions."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "This is the advantage of using a monotonic stack in this problem.",
+        "reason": "The learner correctly identifies the monotonic stack pattern."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Every element enters and leaves the stack at most one time, so the total work is linear.",
+        "reason": "The learner clearly states and explains the O(N) time complexity."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "We store the index because the stack is a monotonic stack and we need to calculate the distance between days. The index tells us the position in the array.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "The time complexity is O(n) because each element is pushed and popped once. This is the advantage of using a monotonic stack in this problem.",
+        "followUpAnswer": "Every element enters and leaves the stack at most one time, so the total work is linear.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q3",
+        "answer": "For a decreasing array, the stack will store all the temperatures and the answer will be all zeros because no warmer day is found.",
+        "followUpAnswer": "Each day is pushed and nothing is popped, so the result is zeros.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q4",
+        "answer": "Duplicates get popped from the stack immediately because we only keep strictly warmer days on the stack.",
+        "followUpAnswer": "Equal temperatures are removed by the while loop when the next element is processed.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q5",
+        "answer": "Yes, we can just reverse the array and use the same algorithm to find the previous warmer day. The code does not need any other changes.",
+        "followUpAnswer": "Reverse the input and apply the stack again, then reverse the answer.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q6",
+        "answer": "Yes, we can always solve it with O(1) space by using two pointers, but the time complexity becomes O(n^2).",
+        "followUpAnswer": "Without extra space we can use nested loops and check every next day, which is O(n^2).",
+        "followUpAsked": true
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "Why do we store the index i instead of the temperature value itself on the stack?",
+        "answer": "We store the index because the stack is a monotonic stack and we need to calculate the distance between days. The index tells us the position in the array.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "Walk through the time complexity and explain why every element is pushed and popped at most once.",
+        "answer": "The time complexity is O(n) because each element is pushed and popped once. This is the advantage of using a monotonic stack in this problem.",
+        "followUpAsked": true,
+        "followUpText": "How does the code ensure each element is pushed and popped at most once?",
+        "followUpAnswer": "Every element enters and leaves the stack at most one time, so the total work is linear.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "How does your code handle an array of strictly decreasing temperatures such as [76, 75, 74]?",
+        "answer": "For a decreasing array, the stack will store all the temperatures and the answer will be all zeros because no warmer day is found.",
+        "followUpAsked": true,
+        "followUpText": "Can you walk through the code on [76, 75, 74] to show how the stack stores the indices and when elements are popped?",
+        "followUpAnswer": "Each day is pushed and nothing is popped, so the result is zeros.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "edge",
+        "questionText": "What happens in the while loop and stack when the input array contains consecutive duplicate temperature values?",
+        "answer": "Duplicates get popped from the stack immediately because we only keep strictly warmer days on the stack.",
+        "followUpAsked": true,
+        "followUpText": "Can you walk through how the while loop handles the stack when two consecutive days have the exact same temperature?",
+        "followUpAnswer": "Equal temperatures are removed by the while loop when the next element is processed.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "twist",
+        "questionText": "Would your code still work if the problem asked for the previous warmer day instead of the next warmer day, and what would need to change?",
+        "answer": "Yes, we can just reverse the array and use the same algorithm to find the previous warmer day. The code does not need any other changes.",
+        "followUpAsked": true,
+        "followUpText": "Which assumption or code change is affected when reversing the array to find the previous warmer day?",
+        "followUpAnswer": "Reverse the input and apply the stack again, then reverse the answer.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "twist",
+        "questionText": "Can this problem be solved with O(1) extra space without using a stack, and if so, how does that affect the time complexity?",
+        "answer": "Yes, we can always solve it with O(1) space by using two pointers, but the time complexity becomes O(n^2).",
+        "followUpAsked": true,
+        "followUpText": "Which assumption or code change is affected when switching to two pointers to achieve O(1) space?",
+        "followUpAnswer": "Without extra space we can use nested loops and check every next day, which is O(n^2).",
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:13:49.091Z",
+    "gradedAt": "2026-12-29T15:14:41.847Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "daily-temperatures__short",
+    "problemId": "daily-temperatures",
+    "style": "short",
+    "expectedVerdict": "partially_understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": false,
+    "scorePercent": 100,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Not as written; it finds the next warmer day to the right. For previous warmer, scan left to right with a decreasing stack and pop while top is less than or equal to current, then use the top index to compute distance.",
+        "reason": "The learner correctly explains that the current code does not work directly for previous warmer days and explains how the approach or logic would need to change."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Equal temperatures do not pop because the comparison is strict less-than; for 70, 70, 75 both 70s pop when 75 arrives and get answers 2 and 1.",
+        "reason": "The learner accurately covers both strictly decreasing temperatures (in q3) and consecutive duplicates (in q4), explaining both the strict inequality behavior and the expected outcome."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It is O(n) time: each index is pushed once and popped at most once, so the while loop totals O(n) work.",
+        "reason": "The learner clearly explains why every element is pushed and popped at most once, providing complete reasoning for the linear time complexity."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "To compute the day difference i - prev and write into answer[prev]; the temperature itself is already in the array.",
+        "reason": "The learner directly answers why indices are stored instead of values, noting that it allows distance computation and that temperatures are already accessible via the array."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Dropping the stack trades O(n) space for O(n^2) time; strictly decreasing input needs O(n) stack for linear time.",
+        "reason": "The learner demonstrates a solid grasp of pattern recognition regarding stack usage versus brute force space-time tradeoffs."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It is O(n) time: each index is pushed once and popped at most once",
+        "reason": "The learner explicitly discusses the time complexity as O(n)."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "To compute the day difference i - prev and write into answer[prev]; the temperature itself is already in the array.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "It is O(n) time: each index is pushed once and popped at most once, so the while loop totals O(n) work.",
+        "followUpAnswer": "Amortized over all iterations, there are at most n pushes and n pops.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q3",
+        "answer": "It leaves all zeros because no day has a later warmer temperature; every index gets pushed and none pops.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "Equal temperatures do not pop because the comparison is strict less-than; for 70, 70, 75 both 70s pop when 75 arrives and get answers 2 and 1.",
+        "followUpAnswer": "They stay on the stack until a strictly warmer day appears.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q5",
+        "answer": "Not as written; it finds the next warmer day to the right. For previous warmer, scan left to right with a decreasing stack and pop while top is less than or equal to current, then use the top index to compute distance.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q6",
+        "answer": "No for general input in O(n) time; without a stack you can scan forward for each day in O(n^2) time and O(1) extra space besides the output.",
+        "followUpAnswer": "Dropping the stack trades O(n) space for O(n^2) time; strictly decreasing input needs O(n) stack for linear time.",
+        "followUpAsked": true
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "Why do we store the index i instead of the temperature value itself on the stack?",
+        "answer": "To compute the day difference i - prev and write into answer[prev]; the temperature itself is already in the array.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "Walk through the time complexity and explain why every element is pushed and popped at most once.",
+        "answer": "It is O(n) time: each index is pushed once and popped at most once, so the while loop totals O(n) work.",
+        "followUpAsked": true,
+        "followUpText": "How does the while loop condition ensure that an index is only popped when a warmer temperature is found?",
+        "followUpAnswer": "Amortized over all iterations, there are at most n pushes and n pops.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "How does your code handle an array of strictly decreasing temperatures such as [76, 75, 74]?",
+        "answer": "It leaves all zeros because no day has a later warmer temperature; every index gets pushed and none pops.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "edge",
+        "questionText": "What happens in the while loop and stack when the input array contains consecutive duplicate temperature values?",
+        "answer": "Equal temperatures do not pop because the comparison is strict less-than; for 70, 70, 75 both 70s pop when 75 arrives and get answers 2 and 1.",
+        "followUpAsked": true,
+        "followUpText": "Can you walk through the execution of the stack and while loop step-by-step for the exact input [70, 70, 75]?",
+        "followUpAnswer": "They stay on the stack until a strictly warmer day appears.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "twist",
+        "questionText": "Would your code still work if the problem asked for the previous warmer day instead of the next warmer day, and what would need to change?",
+        "answer": "Not as written; it finds the next warmer day to the right. For previous warmer, scan left to right with a decreasing stack and pop while top is less than or equal to current, then use the top index to compute distance.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "twist",
+        "questionText": "Can this problem be solved with O(1) extra space without using a stack, and if so, how does that affect the time complexity?",
+        "answer": "No for general input in O(n) time; without a stack you can scan forward for each day in O(n^2) time and O(1) extra space besides the output.",
+        "followUpAsked": true,
+        "followUpText": "Which assumption or code change is affected when trying to achieve O(1) extra space?",
+        "followUpAnswer": "Dropping the stack trades O(n) space for O(n^2) time; strictly decreasing input needs O(n) stack for linear time.",
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:14:50.665Z",
+    "gradedAt": "2026-12-29T15:15:42.281Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "number-of-islands__strong",
+    "problemId": "number-of-islands",
+    "style": "strong",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": true,
+    "scorePercent": 100,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, the current BFS mutates grid by writing 0 into every visited land cell to mark it visited. If grid is immutable, that assignment is disallowed. I would keep a separate visited set or boolean m by n array and check membership before enqueueing neighbors",
+        "reason": "The learner correctly identified that the algorithm cannot survive without modification on an immutable grid, explained why, and provided the exact correct fix."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The largest layer has min(m, n) cells, and the queue size stays around that layer size, so the maximum number of elements stored in the queue at once is min(m, n).",
+        "reason": "The learner provided an accurate trace for an all-ones grid and correctly analyzed the peak queue size."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "On a densely populated open grid, BFS explores in layers and the queue size is tied to the frontier width, often O(m + n) and on an all-ones rectangle O(min(m, n)). An iterative DFS stack can grow with a long winding path, up to O(mn) in the worst case, and recursive DFS uses the call stack and can hit Python's recursion limit",
+        "reason": "The learner gave a thorough comparison of memory usage between BFS and DFS."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Marking it visited immediately prevents the same land cell from being enqueued again by another neighbor while this BFS is running, which avoids duplicate work and double counting... If it is 0, either water or land already changed to 0 because it was visited as part of an earlier island, continue skips to the next inner-loop column",
+        "reason": "The learner clearly explained the purpose of immediate assignment and the skip/continue behavior."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "To include diagonal connections, I would expand the neighbor direction list from four orthogonal moves to all eight directions around each cell",
+        "reason": "The learner correctly identified how to adapt the traversal pattern for diagonal connectivity."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Both BFS and DFS are O(mn) worst-case in memory, but their typical peaks differ... both have O(mn) worst-case memory and O(mn) time.",
+        "reason": "The learner clearly stated both time and space complexities with context."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "When exploring a popped cell, the loop over the four orthogonal neighbors checks bounds and whether the neighbor is land. If it is land, I immediately set grid[nr][nc] to 0 before appending it to the queue. Marking it visited immediately prevents the same land cell from being enqueued again by another neighbor while this BFS is running, which avoids duplicate work and double counting. Then the queue processes it later to discover its neighbors.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "Both BFS and DFS are O(mn) worst-case in memory, but their typical peaks differ. BFS with a deque holds discovered frontier cells, and marking on enqueue keeps each cell in the queue at most once. On a densely populated open grid, BFS explores in layers and the queue size is tied to the frontier width, often O(m + n) and on an all-ones rectangle O(min(m, n)). An iterative DFS stack can grow with a long winding path, up to O(mn) in the worst case, and recursive DFS uses the call stack and can hit Python's recursion limit on large grids. So BFS is safer for very deep paths, though both have O(mn) worst-case memory and O(mn) time.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "On an all-ones m by n grid, the outer loop first sees cell (0, 0), increments count to 1, marks it 0, and enqueues it. BFS floods the entire grid from that first cell because every cell is orthogonally connected, so no unvisited land remains and the final count is 1. For peak queue size, BFS explores in Manhattan-distance layers from (0, 0), which are anti-diagonals. The largest layer has min(m, n) cells, and the queue size stays around that layer size, so the maximum number of elements stored in the queue at once is min(m, n).",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "No, the current BFS mutates grid by writing 0 into every visited land cell to mark it visited. If grid is immutable, that assignment is disallowed. I would keep a separate visited set or boolean m by n array and check membership before enqueueing neighbors, while leaving grid as read-only. The counting and BFS logic stay the same, just using the visited structure instead of overwriting land cells.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q5",
+        "answer": "The nested loops visit every cell. The if checks whether the current cell is land, meaning it equals 1. If it is 0, either water or land already changed to 0 because it was visited as part of an earlier island, continue skips to the next inner-loop column without doing anything else. That ensures the outer loop only starts a new BFS when it finds a previously unvisited land cell, so each island is counted exactly once and visited land is not counted again.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q6",
+        "answer": "To include diagonal connections, I would expand the neighbor direction list from four orthogonal moves to all eight directions around each cell: dr and dc each in -1, 0, 1 excluding the pair 0, 0. Then the same BFS or DFS marks any of the eight surrounding land cells as part of the same island. The rest of the algorithm and its O(mn) time and space complexity stay the same, just with a larger constant factor for eight neighbor checks instead of four.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "What happens on lines 18 through 22 when a neighbor is found to be '1', and why is this assignment performed immediately?",
+        "answer": "When exploring a popped cell, the loop over the four orthogonal neighbors checks bounds and whether the neighbor is land. If it is land, I immediately set grid[nr][nc] to 0 before appending it to the queue. Marking it visited immediately prevents the same land cell from being enqueued again by another neighbor while this BFS is running, which avoids duplicate work and double counting. Then the queue processes it later to discover its neighbors.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "How does using a Breadth-First Search queue with deque compare to a Depth-First Search approach regarding peak memory usage on a heavily populated grid?",
+        "answer": "Both BFS and DFS are O(mn) worst-case in memory, but their typical peaks differ. BFS with a deque holds discovered frontier cells, and marking on enqueue keeps each cell in the queue at most once. On a densely populated open grid, BFS explores in layers and the queue size is tied to the frontier width, often O(m + n) and on an all-ones rectangle O(min(m, n)). An iterative DFS stack can grow with a long winding path, up to O(mn) in the worst case, and recursive DFS uses the call stack and can hit Python's recursion limit on large grids. So BFS is safer for very deep paths, though both have O(mn) worst-case memory and O(mn) time.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "Trace the execution of your code on a grid consisting entirely of '1's of dimensions m by n. What is the maximum number of elements stored in the queue at any single moment?",
+        "answer": "On an all-ones m by n grid, the outer loop first sees cell (0, 0), increments count to 1, marks it 0, and enqueues it. BFS floods the entire grid from that first cell because every cell is orthogonally connected, so no unvisited land remains and the final count is 1. For peak queue size, BFS explores in Manhattan-distance layers from (0, 0), which are anti-diagonals. The largest layer has min(m, n) cells, and the queue size stays around that layer size, so the maximum number of elements stored in the queue at once is min(m, n).",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "twist",
+        "questionText": "Would your code still work if the input grid was completely immutable, and what, if anything, would need to change?",
+        "answer": "No, the current BFS mutates grid by writing 0 into every visited land cell to mark it visited. If grid is immutable, that assignment is disallowed. I would keep a separate visited set or boolean m by n array and check membership before enqueueing neighbors, while leaving grid as read-only. The counting and BFS logic stay the same, just using the visited structure instead of overwriting land cells.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "code",
+        "questionText": "Why do lines 12 through 14 check for grid[r][c] != '1' and immediately continue, and how does this affect the outer loop progression?",
+        "answer": "The nested loops visit every cell. The if checks whether the current cell is land, meaning it equals 1. If it is 0, either water or land already changed to 0 because it was visited as part of an earlier island, continue skips to the next inner-loop column without doing anything else. That ensures the outer loop only starts a new BFS when it finds a previously unvisited land cell, so each island is counted exactly once and visited land is not counted again.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "twist",
+        "questionText": "How would your algorithm need to be modified if diagonal connections were also considered part of the same island?",
+        "answer": "To include diagonal connections, I would expand the neighbor direction list from four orthogonal moves to all eight directions around each cell: dr and dc each in -1, 0, 1 excluding the pair 0, 0. Then the same BFS or DFS marks any of the eight surrounding land cells as part of the same island. The rest of the algorithm and its O(mn) time and space complexity stay the same, just with a larger constant factor for eight neighbor checks instead of four.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:15:52.224Z",
+    "gradedAt": "2026-12-29T15:16:45.261Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "number-of-islands__memorized",
+    "problemId": "number-of-islands",
+    "style": "memorized",
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "observedVerdictLabel": "Partially understood",
+    "verdictMatch": false,
+    "scorePercent": 59,
+    "weightedScore": 20,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We just use a visited set and do not modify the grid; the rest of the code is the same.",
+        "reason": "The learner correctly suggests using a visited set for an immutable grid (aligning with the solution surviving conceptually), but provides a slightly contradictory main answer claiming immutability does not affect it."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "The queue stores one row at a time in a wave.",
+        "reason": "The learner correctly identifies the wavefront behavior of the queue for a fully populated grid, but lacks a detailed explanation of the exact max size scaling."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses a queue and DFS uses a stack. BFS is better for shortest path and DFS is better for recursion.",
+        "reason": "The learner mentions queue vs stack and basic memory usage, but gives a somewhat generic response about shortest paths rather than focusing specifically on peak memory across grid shapes."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "We set it to 0 so that it is marked as visited and will not be visited again.",
+        "reason": "The learner clearly explains the purpose of assigning '0' immediately to prevent duplicate visits and handles why water or visited cells are skipped in q5."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We add the diagonal directions to the traversal and then run the same algorithm.",
+        "reason": "The learner correctly recognizes that diagonal connections can be handled by adding diagonal directions, though they initially claim DFS is required."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "BFS uses O(V) memory because the queue can contain all vertices, and DFS uses O(V) recursion stack.",
+        "reason": "The learner correctly notes O(V) memory bounds for BFS and DFS, but lacks a deeper discussion of time complexity."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "When a neighbor is 1, it means it is land, so we add it to the queue and continue the BFS traversal. This visits all the connected nodes of the island.",
+        "followUpAnswer": "We set it to 0 so that it is marked as visited and will not be visited again.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q2",
+        "answer": "BFS uses a queue and DFS uses a stack. BFS is better for shortest path and DFS is better for recursion. The memory usage is O(V + E) for both.",
+        "followUpAnswer": "BFS uses O(V) memory because the queue can contain all vertices, and DFS uses O(V) recursion stack.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q3",
+        "answer": "For an all-ones grid, the whole grid is one island, so the answer is 1. The queue stores one row at a time in a wave.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "The code still works because the grid is only read once. Python lists are mutable, so immutability does not affect the BFS.",
+        "followUpAnswer": "We just use a visited set and do not modify the grid; the rest of the code is the same.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q5",
+        "answer": "The if statement checks if the cell is not 1, which means it is water, so it skips it. This makes the algorithm efficient and it moves to the next cell.",
+        "followUpAnswer": "The outer loop continues to the next row and ignores water cells.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q6",
+        "answer": "For diagonal connections we need to use DFS instead of BFS, and the answer will be the number of diagonal components in the grid.",
+        "followUpAnswer": "We add the diagonal directions to the traversal and then run the same algorithm.",
+        "followUpAsked": true
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "What happens on lines 18 through 22 when a neighbor is found to be '1', and why is this assignment performed immediately?",
+        "answer": "When a neighbor is 1, it means it is land, so we add it to the queue and continue the BFS traversal. This visits all the connected nodes of the island.",
+        "followUpAsked": true,
+        "followUpText": "Which specific line or condition performs the assignment when a neighbor is found, and why is that assignment performed immediately?",
+        "followUpAnswer": "We set it to 0 so that it is marked as visited and will not be visited again.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "How does using a Breadth-First Search queue with deque compare to a Depth-First Search approach regarding peak memory usage on a heavily populated grid?",
+        "answer": "BFS uses a queue and DFS uses a stack. BFS is better for shortest path and DFS is better for recursion. The memory usage is O(V + E) for both.",
+        "followUpAsked": true,
+        "followUpText": "How does the code implement the queue for BFS and the stack for DFS to result in that peak memory usage?",
+        "followUpAnswer": "BFS uses O(V) memory because the queue can contain all vertices, and DFS uses O(V) recursion stack.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "Trace the execution of your code on a grid consisting entirely of '1's of dimensions m by n. What is the maximum number of elements stored in the queue at any single moment?",
+        "answer": "For an all-ones grid, the whole grid is one island, so the answer is 1. The queue stores one row at a time in a wave.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "twist",
+        "questionText": "Would your code still work if the input grid was completely immutable, and what, if anything, would need to change?",
+        "answer": "The code still works because the grid is only read once. Python lists are mutable, so immutability does not affect the BFS.",
+        "followUpAsked": true,
+        "followUpText": "Which specific assumption or code change is affected if the grid is immutable?",
+        "followUpAnswer": "We just use a visited set and do not modify the grid; the rest of the code is the same.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "code",
+        "questionText": "Why do lines 12 through 14 check for grid[r][c] != '1' and immediately continue, and how does this affect the outer loop progression?",
+        "answer": "The if statement checks if the cell is not 1, which means it is water, so it skips it. This makes the algorithm efficient and it moves to the next cell.",
+        "followUpAsked": true,
+        "followUpText": "Which line or condition causes the outer loops to continue checking subsequent cells after skipping the water?",
+        "followUpAnswer": "The outer loop continues to the next row and ignores water cells.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "twist",
+        "questionText": "How would your algorithm need to be modified if diagonal connections were also considered part of the same island?",
+        "answer": "For diagonal connections we need to use DFS instead of BFS, and the answer will be the number of diagonal components in the grid.",
+        "followUpAsked": true,
+        "followUpText": "Which assumption or code change is affected that makes DFS necessary for diagonal connections instead of BFS?",
+        "followUpAnswer": "We add the diagonal directions to the traversal and then run the same algorithm.",
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:17:12.739Z",
+    "gradedAt": "2026-12-29T15:18:08.652Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "number-of-islands__short",
+    "problemId": "number-of-islands",
+    "style": "short",
+    "expectedVerdict": "partially_understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": false,
+    "scorePercent": 100,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, because it writes 0 into the grid to mark visited; instead maintain a separate visited set or boolean grid and leave the grid unchanged.",
+        "reason": "The learner correctly recognized that the code fails on an immutable grid and suggested adding a separate visited set or boolean grid."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "All cells connect, so the count is 1; from the corner the BFS wavefront peaks at min(m, n) queued cells.",
+        "reason": "The learner accurately traced the queue size on a fully populated grid in terms of the wavefront and min(m, n)."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Both are O(mn) worst case; BFS queue peaks at frontier width, while DFS stack depth can follow a long path and recursive DFS may hit the recursion limit.",
+        "reason": "The learner explains the memory difference between BFS queue and DFS stack/recursion depth thoroughly."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It skips water or already-visited cells so a new BFS only starts on unvisited land; continue advances the inner loop's column.",
+        "reason": "The learner covers both the marking/queueing behavior and the reason for skipping cells and advancing loops cleanly."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Add the four diagonal offsets, row and column each plus or minus one, to the direction loop; the same BFS then treats diagonal neighbors as connected.",
+        "reason": "The learner correctly notes that changing adjacency requires only updating the offset tuple directions."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Both are O(mn) worst case; BFS queue peaks at frontier width...",
+        "reason": "Complexity-related trade-offs are correctly discussed in the context of memory usage."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "For each in-bounds neighbor that is 1, it is marked 0 and added to the queue so each land cell is enqueued once.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "Both are O(mn) worst case; BFS queue peaks at frontier width, while DFS stack depth can follow a long path and recursive DFS may hit the recursion limit.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "All cells connect, so the count is 1; from the corner the BFS wavefront peaks at min(m, n) queued cells.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "No, because it writes 0 into the grid to mark visited; instead maintain a separate visited set or boolean grid and leave the grid unchanged.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q5",
+        "answer": "It skips water or already-visited cells so a new BFS only starts on unvisited land; continue advances the inner loop's column.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q6",
+        "answer": "Add the four diagonal offsets, row and column each plus or minus one, to the direction loop; the same BFS then treats diagonal neighbors as connected.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "What happens on lines 18 through 22 when a neighbor is found to be '1', and why is this assignment performed immediately?",
+        "answer": "For each in-bounds neighbor that is 1, it is marked 0 and added to the queue so each land cell is enqueued once.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "How does using a Breadth-First Search queue with deque compare to a Depth-First Search approach regarding peak memory usage on a heavily populated grid?",
+        "answer": "Both are O(mn) worst case; BFS queue peaks at frontier width, while DFS stack depth can follow a long path and recursive DFS may hit the recursion limit.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "Trace the execution of your code on a grid consisting entirely of '1's of dimensions m by n. What is the maximum number of elements stored in the queue at any single moment?",
+        "answer": "All cells connect, so the count is 1; from the corner the BFS wavefront peaks at min(m, n) queued cells.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "twist",
+        "questionText": "Would your code still work if the input grid was completely immutable, and what, if anything, would need to change?",
+        "answer": "No, because it writes 0 into the grid to mark visited; instead maintain a separate visited set or boolean grid and leave the grid unchanged.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "code",
+        "questionText": "Why do lines 12 through 14 check for grid[r][c] != '1' and immediately continue, and how does this affect the outer loop progression?",
+        "answer": "It skips water or already-visited cells so a new BFS only starts on unvisited land; continue advances the inner loop's column.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "twist",
+        "questionText": "How would your algorithm need to be modified if diagonal connections were also considered part of the same island?",
+        "answer": "Add the four diagonal offsets, row and column each plus or minus one, to the direction loop; the same BFS then treats diagonal neighbors as connected.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:18:19.506Z",
+    "gradedAt": "2026-12-29T15:19:21.415Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "coin-change__strong",
+    "problemId": "coin-change",
+    "style": "strong",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": true,
+    "scorePercent": 100,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, as written the increasing inner loop reuses each coin unlimited times. For each coin at most once, the 0/1 version, I would iterate value downward from amount to coin for each coin, so dp[value - coin] refers to a state that has not used the current coin yet.",
+        "reason": "The learner correctly recognizes that the code allows multiple uses and explains that iterating downward is necessary for the 0/1 knapsack twist."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "If amount is 0, line 2 creates dp with length 1, namely a one-element array filled with amount + 1 = 1. Line 3 sets dp[0] = 0. The outer loop runs over coins, but range(coin, 1) is empty for every coin at least 1, so nothing changes.",
+        "reason": "The learner gives a complete and accurate tracing and explanation of what happens when the amount is 0."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because value increases, dp[value - coin] may already have been updated earlier in the same outer iteration using the same coin, meaning we can add the current coin again. That is unlimited use.",
+        "reason": "The learner clearly explains why the inner loop direction allows reuse of coins in the bottom-up approach."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The sentinel amount + 1 is an upper bound on any reachable answer because using at most amount coins of value 1 or fewer larger coins suffices whenever an amount is reachable... At the end, dp[amount] equals the sentinel amount + 1 if the amount cannot be formed...",
+        "reason": "The learner comprehensively explains both the choice of sentinel value and how the return statement checks for unreachable amounts."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Coins processed in different outer iterations combine freely, so the increasing inner loop is the unbounded knapsack pattern.",
+        "reason": "The learner correctly identifies the dynamic programming pattern being used."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Time complexity is O(C * A) where C is the number of coins and A is amount: the outer loop runs C times and the inner loop runs up to A - coin + 1... Space is O(A) for the one-dimensional dp array.",
+        "reason": "The learner provides accurate time and space complexities with clear reasoning."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "dp[v] stores the minimum coins to make amount v. The sentinel amount + 1 is an upper bound on any reachable answer because using at most amount coins of value 1 or fewer larger coins suffices whenever an amount is reachable. So any value still equal to amount + 1 means unreachable, and min comparisons ignore it: adding one to the sentinel gives amount + 2, which never beats the sentinel. Using float infinity also works, but an integer sentinel avoids float comparisons and lets the final check compare dp[amount] > amount. With -1 we would need explicit reachability checks before adding one.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "The outer loop iterates over coin denominations and the inner loop goes from value = coin up to amount in increasing order, updating dp[value] = min(dp[value], dp[value - coin] + 1). Because value increases, dp[value - coin] may already have been updated earlier in the same outer iteration using the same coin, meaning we can add the current coin again. That is unlimited use. Coins processed in different outer iterations combine freely, so the increasing inner loop is the unbounded knapsack pattern.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "If amount is 0, line 2 creates dp with length 1, namely a one-element array filled with amount + 1 = 1. Line 3 sets dp[0] = 0. The outer loop runs over coins, but range(coin, 1) is empty for every coin at least 1, so nothing changes. The return condition dp[0] > 0 is 0 > 0, which is false, so it returns dp[0] = 0, correct because zero coins make amount 0.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "No, as written the increasing inner loop reuses each coin unlimited times. For each coin at most once, the 0/1 version, I would iterate value downward from amount to coin for each coin, so dp[value - coin] refers to a state that has not used the current coin yet. That prevents reuse. The outer coin loop and the same dp recurrence stay, with only the inner loop direction changing.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q5",
+        "answer": "At the end, dp[amount] equals the sentinel amount + 1 if the amount cannot be formed, because no combination reduced it to a valid count at most amount. The return statement checks whether dp[amount] > amount and returns -1 in that case; otherwise it returns dp[amount]. For amount 0, dp[0] was set to 0 and returns 0. Any reachable amount has minimum coins at most amount because coin values are at least 1, so the threshold cleanly separates unreachable from reachable.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q6",
+        "answer": "Time complexity is O(C * A) where C is the number of coins and A is amount: the outer loop runs C times and the inner loop runs up to A - coin + 1, which is at most A + 1, iterations, and each iteration does O(1) work. Space is O(A) for the one-dimensional dp array. The input coins array uses O(C) storage but is not extra working space.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "Why is the dp array initialized with amount + 1 instead of infinity or -1?",
+        "answer": "dp[v] stores the minimum coins to make amount v. The sentinel amount + 1 is an upper bound on any reachable answer because using at most amount coins of value 1 or fewer larger coins suffices whenever an amount is reachable. So any value still equal to amount + 1 means unreachable, and min comparisons ignore it: adding one to the sentinel gives amount + 2, which never beats the sentinel. Using float infinity also works, but an integer sentinel avoids float comparisons and lets the final check compare dp[amount] > amount. With -1 we would need explicit reachability checks before adding one.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "How does the inner loop ensure that each coin can be used multiple times in this bottom-up approach?",
+        "answer": "The outer loop iterates over coin denominations and the inner loop goes from value = coin up to amount in increasing order, updating dp[value] = min(dp[value], dp[value - coin] + 1). Because value increases, dp[value - coin] may already have been updated earlier in the same outer iteration using the same coin, meaning we can add the current coin again. That is unlimited use. Coins processed in different outer iterations combine freely, so the increasing inner loop is the unbounded knapsack pattern.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "What happens if the input amount is 0 according to this specific implementation?",
+        "answer": "If amount is 0, line 2 creates dp with length 1, namely a one-element array filled with amount + 1 = 1. Line 3 sets dp[0] = 0. The outer loop runs over coins, but range(coin, 1) is empty for every coin at least 1, so nothing changes. The return condition dp[0] > 0 is 0 > 0, which is false, so it returns dp[0] = 0, correct because zero coins make amount 0.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "twist",
+        "questionText": "Would your code still work if each coin could only be used once, and what, if anything, would need to change?",
+        "answer": "No, as written the increasing inner loop reuses each coin unlimited times. For each coin at most once, the 0/1 version, I would iterate value downward from amount to coin for each coin, so dp[value - coin] refers to a state that has not used the current coin yet. That prevents reuse. The outer coin loop and the same dp recurrence stay, with only the inner loop direction changing.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "code",
+        "questionText": "How does the final return statement handle unreachable amounts?",
+        "answer": "At the end, dp[amount] equals the sentinel amount + 1 if the amount cannot be formed, because no combination reduced it to a valid count at most amount. The return statement checks whether dp[amount] > amount and returns -1 in that case; otherwise it returns dp[amount]. For amount 0, dp[0] was set to 0 and returns 0. Any reachable amount has minimum coins at most amount because coin values are at least 1, so the threshold cleanly separates unreachable from reachable.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "approach",
+        "questionText": "What is the time and space complexity breakdown in terms of amount and the number of coins?",
+        "answer": "Time complexity is O(C * A) where C is the number of coins and A is amount: the outer loop runs C times and the inner loop runs up to A - coin + 1, which is at most A + 1, iterations, and each iteration does O(1) work. Space is O(A) for the one-dimensional dp array. The input coins array uses O(C) storage but is not extra working space.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:19:36.572Z",
+    "gradedAt": "2026-12-29T15:20:31.509Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "coin-change__memorized",
+    "problemId": "coin-change",
+    "style": "memorized",
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "observedVerdictLabel": "Partially understood",
+    "verdictMatch": false,
+    "scorePercent": 59,
+    "weightedScore": 20,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "If each coin could only be used once, we would need to add a second dimension for the coins. The answer would still be the minimum coins using dynamic programming.",
+        "reason": "The learner incorrectly claims that we need to add a second dimension instead of looping backwards on a 1D array, and fails to recognize how the direction of the inner loop governs coin reuse."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "If amount is 0, the loop does not run and the function returns -1 because dp is initialized to amount + 1 as infinity.",
+        "reason": "The learner correctly recognizes that the loop does not run when amount is 0, but gives an incorrect conclusion that it returns -1 instead of 0."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The inner loop goes from coin to amount and uses dp[value - coin] + 1, so we can use the same coin again. This is the unbounded knapsack pattern in dynamic programming.",
+        "reason": "The learner explains how the inner loop order and recurrence relation enable multiple coin usage clearly in their own words."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because amount + 1 is used as infinity for this problem. In dynamic programming we initialize the array with a large value so that the minimum can be computed correctly. Using -1 would give negative numbers in the comparison.",
+        "reason": "The learner provides a clear explanation for the sentinel value choice and why negative numbers wouldn't work."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "This is the unbounded knapsack pattern in dynamic programming.",
+        "reason": "The learner correctly identifies the pattern name but gives a shallow explanation without additional reasoning."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The time complexity is O(n * amount) and the space complexity is O(amount), where n is the number of coins. This is standard for coin change dynamic programming.",
+        "reason": "The learner correctly states the time and space complexity with a clear breakdown."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "Because amount + 1 is used as infinity for this problem. In dynamic programming we initialize the array with a large value so that the minimum can be computed correctly. Using -1 would give negative numbers in the comparison.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "The inner loop goes from coin to amount and uses dp[value - coin] + 1, so we can use the same coin again. This is the unbounded knapsack pattern in dynamic programming.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "If amount is 0, the loop does not run and the function returns -1 because dp is initialized to amount + 1 as infinity.",
+        "followUpAnswer": "The array has one element equal to 1, which is greater than 0, so the return condition gives -1.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q4",
+        "answer": "If each coin could only be used once, we would need to add a second dimension for the coins. The answer would still be the minimum coins using dynamic programming.",
+        "followUpAnswer": "We would change the state to include the coin index and take the minimum over using or skipping each coin.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q5",
+        "answer": "The return statement checks if dp[amount] is greater than amount and then returns -1, otherwise it returns dp[amount]. This handles the unreachable case.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q6",
+        "answer": "The time complexity is O(n * amount) and the space complexity is O(amount), where n is the number of coins. This is standard for coin change dynamic programming.",
+        "followUpAnswer": "Dynamic programming takes O(n * amount) time and O(amount) space because we use a one-dimensional array.",
+        "followUpAsked": true
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "Why is the dp array initialized with amount + 1 instead of infinity or -1?",
+        "answer": "Because amount + 1 is used as infinity for this problem. In dynamic programming we initialize the array with a large value so that the minimum can be computed correctly. Using -1 would give negative numbers in the comparison.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "How does the inner loop ensure that each coin can be used multiple times in this bottom-up approach?",
+        "answer": "The inner loop goes from coin to amount and uses dp[value - coin] + 1, so we can use the same coin again. This is the unbounded knapsack pattern in dynamic programming.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "What happens if the input amount is 0 according to this specific implementation?",
+        "answer": "If amount is 0, the loop does not run and the function returns -1 because dp is initialized to amount + 1 as infinity.",
+        "followUpAsked": true,
+        "followUpText": "Can you walk through lines 2 and 3 on the input amount = 0 to trace what dp[0] becomes?",
+        "followUpAnswer": "The array has one element equal to 1, which is greater than 0, so the return condition gives -1.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "twist",
+        "questionText": "Would your code still work if each coin could only be used once, and what, if anything, would need to change?",
+        "answer": "If each coin could only be used once, we would need to add a second dimension for the coins. The answer would still be the minimum coins using dynamic programming.",
+        "followUpAsked": true,
+        "followUpText": "Which assumption or code change is affected when adding a second dimension for the coins?",
+        "followUpAnswer": "We would change the state to include the coin index and take the minimum over using or skipping each coin.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "code",
+        "questionText": "How does the final return statement handle unreachable amounts?",
+        "answer": "The return statement checks if dp[amount] is greater than amount and then returns -1, otherwise it returns dp[amount]. This handles the unreachable case.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "approach",
+        "questionText": "What is the time and space complexity breakdown in terms of amount and the number of coins?",
+        "answer": "The time complexity is O(n * amount) and the space complexity is O(amount), where n is the number of coins. This is standard for coin change dynamic programming.",
+        "followUpAsked": true,
+        "followUpText": "How do the nested loops and the size of the dp array implement the O(n * amount) time complexity and O(amount) space complexity?",
+        "followUpAnswer": "Dynamic programming takes O(n * amount) time and O(amount) space because we use a one-dimensional array.",
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:20:45.491Z",
+    "gradedAt": "2026-12-29T15:21:49.374Z",
+    "status": "ok",
+    "error": null
+  },
+  {
+    "marked": "simulated",
+    "caseId": "coin-change__short",
+    "problemId": "coin-change",
+    "style": "short",
+    "expectedVerdict": "partially_understood",
+    "observedVerdict": "understood",
+    "observedVerdictLabel": "Understood",
+    "verdictMatch": false,
+    "scorePercent": 100,
+    "weightedScore": 30,
+    "maxWeightedScore": 30,
+    "assessedWeight": 15,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, because the increasing loop allows reuse; make the inner loop go downward from amount to coin so each coin is used at most once.",
+        "reason": "The learner correctly identified that the code fails for the single-use constraint twist and explained how to fix it by looping backwards."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "It returns 0: dp has length 1, dp[0] is set to 0, and the inner loops are empty.",
+        "reason": "The learner completely and correctly explained what happens when the input amount is 0, addressing both the base case and why the loop doesn't execute."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because value increases from coin to amount, dp[value - coin] can already include the current coin, so the coin is reused.",
+        "reason": "The learner clearly explained the unbounded knapsack property regarding the inner loop direction in their own words."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "amount + 1 is an integer sentinel larger than any valid answer; reachable answers are at most amount, so unreachable states stay amount + 1 and never win a minimum.",
+        "reason": "The learner provided a comprehensive explanation of why amount + 1 is used as a sentinel value and how the return statement handles unreachable amounts with supporting reasoning."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Time is O(C * A) with C coins and amount A, since both nested loops are bounded by amount; space is O(A) for dp.",
+        "reason": "The learner accurately stated the time and space complexity with a clear explanation of variables and components."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ],
+    "transcript": [
+      {
+        "questionId": "q1",
+        "answer": "amount + 1 is an integer sentinel larger than any valid answer; reachable answers are at most amount, so unreachable states stay amount + 1 and never win a minimum.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q2",
+        "answer": "Because value increases from coin to amount, dp[value - coin] can already include the current coin, so the coin is reused.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q3",
+        "answer": "It returns 0: dp has length 1, dp[0] is set to 0, and the inner loops are empty.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q4",
+        "answer": "No, because the increasing loop allows reuse; make the inner loop go downward from amount to coin so each coin is used at most once.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      },
+      {
+        "questionId": "q5",
+        "answer": "If dp[amount] is still greater than amount it returns -1; otherwise it returns dp[amount].",
+        "followUpAnswer": "The sentinel amount + 1 is greater than amount, while any reachable minimum is at most amount.",
+        "followUpAsked": true
+      },
+      {
+        "questionId": "q6",
+        "answer": "Time is O(C * A) with C coins and amount A, since both nested loops are bounded by amount; space is O(A) for dp.",
+        "followUpAnswer": null,
+        "followUpAsked": false
+      }
+    ],
+    "trace": [
+      {
+        "questionId": "q1",
+        "questionType": "code",
+        "questionText": "Why is the dp array initialized with amount + 1 instead of infinity or -1?",
+        "answer": "amount + 1 is an integer sentinel larger than any valid answer; reachable answers are at most amount, so unreachable states stay amount + 1 and never win a minimum.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q2",
+        "questionType": "approach",
+        "questionText": "How does the inner loop ensure that each coin can be used multiple times in this bottom-up approach?",
+        "answer": "Because value increases from coin to amount, dp[value - coin] can already include the current coin, so the coin is reused.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q3",
+        "questionType": "edge",
+        "questionText": "What happens if the input amount is 0 according to this specific implementation?",
+        "answer": "It returns 0: dp has length 1, dp[0] is set to 0, and the inner loops are empty.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q4",
+        "questionType": "twist",
+        "questionText": "Would your code still work if each coin could only be used once, and what, if anything, would need to change?",
+        "answer": "No, because the increasing loop allows reuse; make the inner loop go downward from amount to coin so each coin is used at most once.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q5",
+        "questionType": "code",
+        "questionText": "How does the final return statement handle unreachable amounts?",
+        "answer": "If dp[amount] is still greater than amount it returns -1; otherwise it returns dp[amount].",
+        "followUpAsked": true,
+        "followUpText": "Which condition makes dp[amount] stay greater than amount for unreachable amounts?",
+        "followUpAnswer": "The sentinel amount + 1 is greater than amount, while any reachable minimum is at most amount.",
+        "aiSuspected": false
+      },
+      {
+        "questionId": "q6",
+        "questionType": "approach",
+        "questionText": "What is the time and space complexity breakdown in terms of amount and the number of coins?",
+        "answer": "Time is O(C * A) with C coins and amount A, since both nested loops are bounded by amount; space is O(A) for dp.",
+        "followUpAsked": false,
+        "followUpText": "",
+        "followUpAnswer": null,
+        "aiSuspected": false
+      }
+    ],
+    "startedAt": "2026-12-29T15:21:58.207Z",
+    "gradedAt": "2026-12-29T15:22:52.125Z",
+    "status": "ok",
+    "error": null
+  }
+]

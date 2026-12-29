@@ -6,6 +6,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { appConfig } from "../../config/app-config.js";
+import { checkAnswerOrigin } from "./answer-origin-check.js";
 import { submitAnswer } from "./answer-service.js";
 import { checkNeedsFollowUp } from "./follow-up.js";
 import { appendGrade } from "./grade-store.js";
@@ -90,7 +91,7 @@ app.post("/api/v1/interviews/:id/answers", async (request, response) => {
   }
 
   try {
-    return response.json(await submitAnswer(session, validation.value, checkNeedsFollowUp));
+    return response.json(await submitAnswer(session, validation.value, checkNeedsFollowUp, checkAnswerOrigin));
   } catch (error) {
     console.error("Follow-up check failed:", error.message);
     return response.status(503).json({
