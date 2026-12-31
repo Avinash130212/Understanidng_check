@@ -13,6 +13,10 @@ test("builds a grading prompt with instructions and untrusted submission data", 
   assert.match(prompt, /Grade ONLY the learner's answers\./);
   assert.match(prompt, /Every score needs an EVIDENCE QUOTE copied exactly/);
   assert.match(prompt, /Do not give a verdict\. Do not add up the total\./);
+  assert.match(prompt, /wrong claim about the main point of the question/i);
+  assert.match(prompt, /minor slip/i);
+  assert.match(prompt, /generic textbook answer not tied to the submitted code scores at most 1/i);
+  assert.doesNotMatch(prompt, /0 = wrong, missing, or only a generic phrase/i);
   assert.match(prompt, /<problem>\nTwo Sum\n<\/problem>/);
   assert.match(prompt, /<questions_with_answer_keys>/);
   assert.match(prompt, /"questionId": "q1"/);

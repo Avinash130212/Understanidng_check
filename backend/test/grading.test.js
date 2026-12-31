@@ -140,6 +140,70 @@ test("rejects a grading response missing a rubric dimension", () => {
   assert.match(gradeValidationError(result), /dry_run is missing/i);
 });
 
+test("caps the score when neither constraint_twist nor edge_cases scores 2 and one scores 0", () => {
+  const grade = evaluateGradingResult(gradingResult({
+    constraint_twist: dimension(0),
+    edge_cases: dimension(1),
+  }));
+
+  assert.equal(grade.rawScorePercent, 67);
+  assert.equal(grade.scorePercent, 49);
+  assert.equal(grade.scoreCapApplied, true);
+  assert.equal(grade.verdict, "memorized");
+});
+
+test("does not cap when one of the two high-weight dimensions scores 2", () => {
+  const grade = evaluateGradingResult(gradingResult({
+    constraint_twist: dimension(0),
+    edge_cases: dimension(2),
+  }));
+
+  assert.equal(grade.rawScorePercent, 78);
+  assert.equal(grade.scorePercent, 78);
+  assert.equal(grade.scoreCapApplied, false);
+  assert.equal(grade.verdict, "understood");
+});
+
+test("does not cap when neither scores 2 but neither scores 0", () => {
+  const grade = evaluateGradingResult(gradingResult({
+    constraint_twist: dimension(1),
+    edge_cases: dimension(1),
+  }));
+
+  assert.equal(grade.rawScorePercent, 78);
+  assert.equal(grade.scorePercent, 78);
+  assert.equal(grade.scoreCapApplied, false);
+  assert.equal(grade.verdict, "understood");
+});
+
+test("caps when one dimension is unassessed and the other scores 0", () => {
+  const grade = evaluateGradingResult(gradingResult({
+    constraint_twist: dimension(0),
+    edge_cases: { assessed: false, score: null, evidence: "", reason: "Not assessed." },
+  }));
+
+  assert.equal(grade.scoreCapApplied, true);
+  assert.equal(grade.scorePercent, 49);
+  assert.equal(grade.verdict, "memorized");
+});
+
+test("keeps an already low capped score unchanged", () => {
+  const grade = evaluateGradingResult(gradingResult({
+    constraint_twist: dimension(0),
+    edge_cases: dimension(1),
+    why_this_approach: dimension(0),
+    code_explanation: dimension(0),
+    pattern_recognition: dimension(0),
+    time_space_complexity: dimension(0),
+    dry_run: dimension(0),
+  }));
+
+  assert.equal(grade.rawScorePercent, 11);
+  assert.equal(grade.scorePercent, 11);
+  assert.equal(grade.scoreCapApplied, true);
+  assert.equal(grade.verdict, "memorized");
+});
+
 test("corrects one invalid grading response before succeeding", async () => {
   const requests = [];
   const result = gradingResult();

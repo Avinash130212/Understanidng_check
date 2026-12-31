@@ -101,9 +101,21 @@ export function evaluateGradingResult(result, config = appConfig) {
   });
 
   const maxWeightedScore = assessedWeight * 2;
-  const scorePercent = assessedWeight === 0
+  const rawScorePercent = assessedWeight === 0
     ? 0
     : Math.round((weightedScore / maxWeightedScore) * 100);
+
+  // Cap only when neither high-weight robustness dimension scores 2 and at
+  // least one of them scores 0. Unassessed dimensions never score 2 or 0.
+  const dimensionByKey = Object.fromEntries(dimensions.map((item) => [item.key, item]));
+  const constraintTwistScore = dimensionByKey.constraint_twist.score;
+  const edgeCasesScore = dimensionByKey.edge_cases.score;
+  const neitherScoresTwo = constraintTwistScore !== 2 && edgeCasesScore !== 2;
+  const atLeastOneScoresZero = constraintTwistScore === 0 || edgeCasesScore === 0;
+  const scoreCapApplied = neitherScoresTwo && atLeastOneScoresZero;
+  const scorePercent = scoreCapApplied
+    ? Math.min(rawScorePercent, config.thresholds.partiallyUnderstoodPercent - 1)
+    : rawScorePercent;
 
   let verdict;
   if (assessedWeight === 0) {
@@ -120,6 +132,8 @@ export function evaluateGradingResult(result, config = appConfig) {
     verdict,
     verdictLabel: verdictLabels[verdict],
     scorePercent,
+    rawScorePercent,
+    scoreCapApplied,
     weightedScore,
     maxWeightedScore,
     assessedWeight,
