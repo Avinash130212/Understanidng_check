@@ -1,0 +1,19 @@
+{
+  "marked": "simulated",
+  "createdAt": "2026-12-30T07:15:11.104Z",
+  "expectedVerdictRule": {
+    "strong": "understood",
+    "memorized": "memorized",
+    "short": "understood"
+  },
+  "capRule": {
+    "description": "Apply cap only when neither constraint_twist nor edge_cases scores 2 and at least one scores 0",
+    "capBelowPercent": 50
+  },
+  "hashes": {
+    "eval/round2/answers.json": "85b8685bc05cb8a733bf06dfb930cadefb160252bedb2240b6ef7dfeab4f4f49",
+    "eval/round2/problems.mjs": "33c8e6507ecb385ddcaa0d2d71c47723122ad29b21f409b4db7f7e50161bdaae",
+    "eval/round2/frozen-plans.json": "6b10a8834c74993fdaecda8a79ae8d0e98941a2758b32ba487839b16de6f31ed",
+    "eval/round2/solution-tests.json": "34dff1b2cdadb0219b3f4e96ec39a973e890a3869e205654c637663d948a4f17"
+  }
+}

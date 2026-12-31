@@ -1,0 +1,770 @@
+{
+  "marked": "simulated",
+  "generatedAt": "2026-12-30T08:23:12.818Z",
+  "model": "gemini-3.5-flash-lite",
+  "precommitCreatedAt": "2026-12-30T07:15:11.104Z",
+  "callCounts": {
+    "followUpChecks": 90,
+    "oldGrades": 15,
+    "newGrades": 15,
+    "totalLogicalPlanned": 120
+  },
+  "totals": {
+    "oldMatches": 11,
+    "newMatches": 14
+  },
+  "styleMatches": {
+    "strong": {
+      "old": 5,
+      "new": 5,
+      "total": 5
+    },
+    "memorized": {
+      "old": 1,
+      "new": 4,
+      "total": 5
+    },
+    "short": {
+      "old": 5,
+      "new": 5,
+      "total": 5
+    }
+  },
+  "rows": [
+    {
+      "caseId": "search-rotated__strong",
+      "problemId": "search-rotated",
+      "style": "strong",
+      "expectedVerdict": "understood",
+      "followUpsAsked": 0,
+      "old": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "search-rotated__memorized",
+      "problemId": "search-rotated",
+      "style": "memorized",
+      "expectedVerdict": "memorized",
+      "followUpsAsked": 3,
+      "old": {
+        "status": "ok",
+        "verdict": "partially_understood",
+        "scorePercent": 68,
+        "rawScorePercent": 68,
+        "scoreCapApplied": false,
+        "verdictMatch": false,
+        "weightedScore": 23,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 0,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 1,
+          "time_space_complexity": 1,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "memorized",
+        "scorePercent": 47,
+        "rawScorePercent": 47,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 16,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 0,
+          "edge_cases": 2,
+          "why_this_approach": 1,
+          "code_explanation": 1,
+          "pattern_recognition": 1,
+          "time_space_complexity": 0,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "search-rotated__short",
+      "problemId": "search-rotated",
+      "style": "short",
+      "expectedVerdict": "understood",
+      "followUpsAsked": 1,
+      "old": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 36,
+        "maxWeightedScore": 36,
+        "assessedWeight": 18,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": 2
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "linked-list-cycle__strong",
+      "problemId": "linked-list-cycle",
+      "style": "strong",
+      "expectedVerdict": "understood",
+      "followUpsAsked": 0,
+      "old": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 85,
+        "rawScorePercent": 85,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 29,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 1,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 1,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "linked-list-cycle__memorized",
+      "problemId": "linked-list-cycle",
+      "style": "memorized",
+      "expectedVerdict": "memorized",
+      "followUpsAsked": 4,
+      "old": {
+        "status": "ok",
+        "verdict": "memorized",
+        "scorePercent": 46,
+        "rawScorePercent": 46,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 13,
+        "maxWeightedScore": 28,
+        "assessedWeight": 14,
+        "dimensions": {
+          "constraint_twist": 0,
+          "edge_cases": 1,
+          "why_this_approach": 2,
+          "code_explanation": 1,
+          "pattern_recognition": null,
+          "time_space_complexity": null,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "memorized",
+        "scorePercent": 49,
+        "rawScorePercent": 53,
+        "scoreCapApplied": true,
+        "verdictMatch": true,
+        "weightedScore": 18,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 0,
+          "edge_cases": 1,
+          "why_this_approach": 2,
+          "code_explanation": 1,
+          "pattern_recognition": 2,
+          "time_space_complexity": 1,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "linked-list-cycle__short",
+      "problemId": "linked-list-cycle",
+      "style": "short",
+      "expectedVerdict": "understood",
+      "followUpsAsked": 0,
+      "old": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 28,
+        "maxWeightedScore": 28,
+        "assessedWeight": 14,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": null,
+          "time_space_complexity": null,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 28,
+        "maxWeightedScore": 28,
+        "assessedWeight": 14,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": null,
+          "time_space_complexity": null,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "lca-bst__strong",
+      "problemId": "lca-bst",
+      "style": "strong",
+      "expectedVerdict": "understood",
+      "followUpsAsked": 0,
+      "old": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "lca-bst__memorized",
+      "problemId": "lca-bst",
+      "style": "memorized",
+      "expectedVerdict": "memorized",
+      "followUpsAsked": 1,
+      "old": {
+        "status": "ok",
+        "verdict": "partially_understood",
+        "scorePercent": 53,
+        "rawScorePercent": 53,
+        "scoreCapApplied": false,
+        "verdictMatch": false,
+        "weightedScore": 18,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 0,
+          "edge_cases": 0,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "memorized",
+        "scorePercent": 49,
+        "rawScorePercent": 53,
+        "scoreCapApplied": true,
+        "verdictMatch": true,
+        "weightedScore": 18,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 0,
+          "edge_cases": 0,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "lca-bst__short",
+      "problemId": "lca-bst",
+      "style": "short",
+      "expectedVerdict": "understood",
+      "followUpsAsked": 1,
+      "old": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "kth-largest__strong",
+      "problemId": "kth-largest",
+      "style": "strong",
+      "expectedVerdict": "understood",
+      "followUpsAsked": 0,
+      "old": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "kth-largest__memorized",
+      "problemId": "kth-largest",
+      "style": "memorized",
+      "expectedVerdict": "memorized",
+      "followUpsAsked": 1,
+      "old": {
+        "status": "ok",
+        "verdict": "partially_understood",
+        "scorePercent": 74,
+        "rawScorePercent": 74,
+        "scoreCapApplied": false,
+        "verdictMatch": false,
+        "weightedScore": 25,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 0,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 1,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "partially_understood",
+        "scorePercent": 74,
+        "rawScorePercent": 74,
+        "scoreCapApplied": false,
+        "verdictMatch": false,
+        "weightedScore": 25,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 0,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 1,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "kth-largest__short",
+      "problemId": "kth-largest",
+      "style": "short",
+      "expectedVerdict": "understood",
+      "followUpsAsked": 1,
+      "old": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 28,
+        "maxWeightedScore": 28,
+        "assessedWeight": 14,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": null,
+          "time_space_complexity": null,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "subsets__strong",
+      "problemId": "subsets",
+      "style": "strong",
+      "expectedVerdict": "understood",
+      "followUpsAsked": 0,
+      "old": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 36,
+        "maxWeightedScore": 36,
+        "assessedWeight": 18,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": 2
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 34,
+        "maxWeightedScore": 34,
+        "assessedWeight": 17,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": null
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "subsets__memorized",
+      "problemId": "subsets",
+      "style": "memorized",
+      "expectedVerdict": "memorized",
+      "followUpsAsked": 0,
+      "old": {
+        "status": "ok",
+        "verdict": "partially_understood",
+        "scorePercent": 72,
+        "rawScorePercent": 72,
+        "scoreCapApplied": false,
+        "verdictMatch": false,
+        "weightedScore": 23,
+        "maxWeightedScore": 32,
+        "assessedWeight": 16,
+        "dimensions": {
+          "constraint_twist": 0,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": null,
+          "time_space_complexity": 1,
+          "dry_run": 2
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "memorized",
+        "scorePercent": 49,
+        "rawScorePercent": 50,
+        "scoreCapApplied": true,
+        "verdictMatch": true,
+        "weightedScore": 18,
+        "maxWeightedScore": 36,
+        "assessedWeight": 18,
+        "dimensions": {
+          "constraint_twist": 0,
+          "edge_cases": 1,
+          "why_this_approach": 1,
+          "code_explanation": 2,
+          "pattern_recognition": 1,
+          "time_space_complexity": 1,
+          "dry_run": 2
+        },
+        "error": null
+      }
+    },
+    {
+      "caseId": "subsets__short",
+      "problemId": "subsets",
+      "style": "short",
+      "expectedVerdict": "understood",
+      "followUpsAsked": 0,
+      "old": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 36,
+        "maxWeightedScore": 36,
+        "assessedWeight": 18,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": 2,
+          "time_space_complexity": 2,
+          "dry_run": 2
+        },
+        "error": null
+      },
+      "new": {
+        "status": "ok",
+        "verdict": "understood",
+        "scorePercent": 100,
+        "rawScorePercent": 100,
+        "scoreCapApplied": false,
+        "verdictMatch": true,
+        "weightedScore": 32,
+        "maxWeightedScore": 32,
+        "assessedWeight": 16,
+        "dimensions": {
+          "constraint_twist": 2,
+          "edge_cases": 2,
+          "why_this_approach": 2,
+          "code_explanation": 2,
+          "pattern_recognition": null,
+          "time_space_complexity": 2,
+          "dry_run": 2
+        },
+        "error": null
+      }
+    }
+  ]
+}

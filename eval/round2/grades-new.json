@@ -1,0 +1,1352 @@
+[
+  {
+    "marked": "simulated",
+    "caseId": "search-rotated__strong",
+    "style": "strong",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:18:36.750Z",
+    "status": "ok",
+    "verdict": "understood",
+    "verdictLabel": "Understood",
+    "scorePercent": 100,
+    "rawScorePercent": 100,
+    "scoreCapApplied": false,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, not reliably. With duplicates, nums[lo] <= nums[mid] does not guarantee the left half is sorted: for example [1,0,1,1,1] with target 0 can send the search right and miss index 1. When nums[lo] == nums[mid] == nums[hi], both halves can look identical even though one contains the rotation. I would add a case when the boundary and middle values are all equal to shrink both ends by one, and otherwise use a modified binary search; the worst case becomes O(n) because many equal elements may need scanning.",
+        "reason": "The learner correctly identifies that duplicates break the sorted half assumption, provides an example, and suggests the standard fix (shrinking boundaries) along with the O(n) worst-case time complexity consequence."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "For nums = [5] and target = 5, lo = 0 and hi = 0, so the loop runs. mid is 0, line 5 sees nums[0] == target, and line 6 returns 0 immediately without ever reaching the rotation check on line 7.",
+        "reason": "The learner accurately traces both single element and unrotated edge cases, tying the explanation directly to the code implementation."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Because lo and mid can be equal when the window has one or two elements, and with distinct values equality happens exactly then. In a two-element rotated window such as [3, 1] with target 1, lo = mid = 0 and nums[lo] > nums[hi]. The <= branch treats the one-element left side as sorted; since nums[mid] already failed the equality check on line 5, line 8 is false and line 11 sets lo = mid + 1, so the next iteration checks index 1 and finds the target.",
+        "reason": "The learner gives a thorough, code-tied explanation of why <= is used instead of <, completely covering how small windows work."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Lines 7 through 11 check whether the left segment from lo to mid is sorted. If nums[lo] <= nums[mid], there is no rotation drop inside that left segment, so the values from lo through mid are in ascending order.",
+        "reason": "The learner provides a precise and clear explanation of how the code identifies the sorted left half and directs the search space accordingly."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "When nums is strictly ascending and unrotated, nums[lo] <= nums[mid] is always true for every window, so the left-sorted branch at lines 7 through 11 always runs and the rotated else branch at line 12 is never used... It behaves like ordinary binary search and returns the index or -1 in O(log n) time.",
+        "reason": "The learner recognizes the relationship between rotated and standard binary search patterns under unrotated conditions."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Each iteration checks the middle element and then discards at least half of the active range by setting either hi = mid - 1 or lo = mid + 1. Because the window [lo, hi] is split around mid, its length shrinks from n to at most about n/2 per iteration. Halving can happen only O(log n) times before the window is empty, so the total time is O(log n) and the pointers use O(1) extra space.",
+        "reason": "The learner clearly describes the logarithmic halving behavior of the pointers and mentions space complexity."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "search-rotated__memorized",
+    "style": "memorized",
+    "expectedVerdict": "memorized",
+    "observedVerdict": "memorized",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:18:58.249Z",
+    "status": "ok",
+    "verdict": "memorized",
+    "verdictLabel": "Likely memorized",
+    "scorePercent": 47,
+    "rawScorePercent": 47,
+    "scoreCapApplied": false,
+    "weightedScore": 16,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "Yes, the code works unchanged with duplicate values because the <= comparison already treats equal endpoints as sorted.",
+        "reason": "The learner claims that the code works unchanged with duplicate values, which contradicts the answer key stating that duplicates break the algorithm and require special handling."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "For a single-element array, the loop runs once with lo = hi = mid = 0. The equality check returns 0 if that element is the target; otherwise the boundary moves and the loop ends with -1.",
+        "reason": "Accurately traces single-element handling and unrotated arrays with correct reasoning."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "We use <= instead of strict < because binary search boundaries are normally inclusive.",
+        "reason": "Explains the less-than-or-equal comparison generically as inclusive boundaries rather than specifically mentioning how it handles single or two-element windows where lo equals mid."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "Lines 7 through 11 check whether the left half of the current window is sorted. If nums[lo] <= nums[mid], the rotation point must be to the right, so the code searches the left half",
+        "reason": "Correctly identifies that the lines check for a sorted left half, but includes a minor slip/confusion regarding where the rotation point is when nums[lo] <= nums[mid] (it means the left half is sorted, not necessarily that the rotation point is to the right)."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "It still works like binary search because each branch halves the range.",
+        "reason": "Recognizes the underlying pattern as a modified binary search, but the explanation is fairly generic."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "The space complexity is O(log n) because binary search keeps a recursive call stack for each half.",
+        "reason": "Makes a wrong claim that the iterative code uses a recursive call stack leading to O(log n) space complexity instead of O(1)."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "search-rotated__short",
+    "style": "short",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:19:15.000Z",
+    "status": "ok",
+    "verdict": "understood",
+    "verdictLabel": "Understood",
+    "scorePercent": 100,
+    "rawScorePercent": 100,
+    "scoreCapApplied": false,
+    "weightedScore": 36,
+    "maxWeightedScore": 36,
+    "assessedWeight": 18,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No; duplicates can break the sorted-half test, so when nums[lo] == nums[mid] == nums[hi] skip equal ends and allow O(n) worst case.",
+        "reason": "The learner correctly identifies that duplicates break the sorted half assumption and suggests the correct fix."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "lo=hi=0, mid=0, nums[0]==target returns 0 on the first check.",
+        "reason": "Accurately traces single-element case and unrotated behavior."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Equality happens when lo == mid, i.e. the window has one or two elements, so the left side is just nums[lo]. Using <= keeps that one-element left side in the sorted branch",
+        "reason": "Provides a detailed explanation of why the less-than-or-equal-to comparison is needed for small windows."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "If nums[lo] <= nums[mid], the left part from lo to mid is sorted; the code checks if target is inside that sorted range and moves hi or lo.",
+        "reason": "Clearly explains how the sorted half condition functions."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Each update discards about half the range, so the loop runs O(log n) times with O(1) pointers.",
+        "reason": "Recognizes the binary search pattern and how the search space is divided."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Each update discards about half the range, so the loop runs O(log n) times with O(1) pointers.",
+        "reason": "Accurately states time and space complexity."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "lo=hi=0, mid=0, nums[0]==target returns 0 on the first check.",
+        "reason": "Correct step-by-step trace of the single-element edge case."
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "linked-list-cycle__strong",
+    "style": "strong",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:19:23.809Z",
+    "status": "ok",
+    "verdict": "understood",
+    "verdictLabel": "Understood",
+    "scorePercent": 100,
+    "rawScorePercent": 100,
+    "scoreCapApplied": false,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The current code returns only a boolean, so it would need a second phase after detecting the meeting point. Once slow == fast inside the cycle, reset one pointer to head while keeping the other at the meeting node...",
+        "reason": "The learner correctly identified that the function currently returns a boolean and explained the standard Floyd's algorithm two-phase approach needed to return the starting node."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "With head equal to None, line 8 assigns None to both slow and fast. The while condition on line 9 evaluates fast as false right away and the loop body never runs.",
+        "reason": "The learner accurately explained both empty list and self-loop edge cases, tying them directly to the provided code lines and behavior."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Once both pointers are inside the cycle, every iteration reduces the circular distance from fast to slow by one node, because fast moves two steps while slow moves one.",
+        "reason": "The learner provided a clear, precise explanation of why the two-pointer tortoise-and-hare approach guarantees closure of distance inside a cycle."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Line 7 defines has_cycle, and line 8 initializes both slow and fast to head, so they start at the same node. On each iteration slow takes one next step on line 10, while fast takes two next steps on line 11.",
+        "reason": "The learner thoroughly explained pointer initialization and traversal mechanics while referencing exact line numbers from the submitted code."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Once both pointers are inside the cycle, every iteration reduces the circular distance from fast to slow by one node...",
+        "reason": "The learner correctly recognized the fast-and-slow pointer pattern and its mathematical properties for cycle detection."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Since slow advances one and fast three, the relative speed is two, and they still eventually coincide when both are in the cycle, so cycle detection remains correct in O(n) time.",
+        "reason": "The learner correctly discussed the linear time complexity of the algorithm."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "linked-list-cycle__memorized",
+    "style": "memorized",
+    "expectedVerdict": "memorized",
+    "observedVerdict": "memorized",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:20:19.825Z",
+    "status": "ok",
+    "verdict": "memorized",
+    "verdictLabel": "Likely memorized",
+    "scorePercent": 49,
+    "rawScorePercent": 53,
+    "scoreCapApplied": true,
+    "weightedScore": 18,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "Return slow at line 13 instead of True, and no second phase is needed.",
+        "reason": "The learner incorrectly claims that the first meeting point is the entrance of the cycle, and that no second phase is needed, which contradicts the correct algorithm."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "For a single node pointing to itself, fast.next is the node, but fast.next.next is None because there is only one node, so the while condition fails and the function returns False.",
+        "reason": "The learner answers correctly for empty list, but makes a wrong trace/claim on the self-loop edge case (saying fast.next.next is None on a self-loop, which is incorrect since self-loop means head.next = head)."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Once both pointers are inside the cycle, fast gains one node on slow every iteration because fast moves two steps and slow moves one. The cycle has finite length, so the gap eventually closes and they meet.",
+        "reason": "Clear explanation of relative speed and gap closure tied to the pointers."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "Line 7 sets slow to head and line 8 sets fast to head.next, so the two pointers start one node apart.",
+        "reason": "The learner misreads the code, claiming fast starts at head.next (lines 7 and 8 actually both initialize to head), making a factual error about the code itself."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Floyd's algorithm detects the start of the cycle at the first collision",
+        "reason": "Demonstrates recognition of the pattern/algorithm used (Floyd's cycle-finding algorithm)."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "Detection stays O(n)",
+        "reason": "Mentions time complexity briefly, generic statement."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "linked-list-cycle__short",
+    "style": "short",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:20:38.154Z",
+    "status": "ok",
+    "verdict": "understood",
+    "verdictLabel": "Understood",
+    "scorePercent": 100,
+    "rawScorePercent": 100,
+    "scoreCapApplied": false,
+    "weightedScore": 28,
+    "maxWeightedScore": 28,
+    "assessedWeight": 14,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Not as written; after finding a meeting point, reset one pointer to head and move both one step until they meet again; that node is the entry.",
+        "reason": "The learner correctly understands that the code needs modifications to return the actual entry node, aligning with the twist expectations."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "fast is None, so the while condition is false immediately and it returns False.",
+        "reason": "Accurately describes how the empty list edge case is handled by evaluating fast as None."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Inside a cycle fast gains one node per step on slow, so the gap eventually becomes zero and they meet.",
+        "reason": "Provides a clear and correct explanation of the relative speed guarantee."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Line 8 sets both slow and fast to head; slow moves one node per loop and fast moves two, checking they can move first.",
+        "reason": "Accurately explains initialization and pointer movement tied directly to the code implementation."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "lca-bst__strong",
+    "style": "strong",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:21:06.828Z",
+    "status": "ok",
+    "verdict": "understood",
+    "verdictLabel": "Understood",
+    "scorePercent": 100,
+    "rawScorePercent": 100,
+    "scoreCapApplied": false,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, the code relies on BST ordering and would fail on a general binary tree. In an ordinary binary tree, one node might be small and the other large even though both live in the same subtree, so value comparisons cannot choose a branch.",
+        "reason": "The learner correctly explains that the BST property is required, value comparisons fail without it, and gives correct analysis for both twists."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "When p is the parent of q and q is in p's left subtree, every ancestor above p sees both values on the same side. Once root becomes p, p.val is equal to root.val, so neither both-less nor both-greater is true. Execution reaches else on line 13 and returns p...",
+        "reason": "Accurately traces how the code hits the else branch and returns the correct parent/LCA node."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "In a BST every value in a node's left subtree is smaller and every value in its right subtree is larger. Therefore, if both p and q are smaller than the current node, their LCA must be somewhere in the left subtree...",
+        "reason": "Clearly explains the BST ordering property and split point rationale in their own words."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "At line 8 the while loop is active and root exists. Line 9 tests whether both p.val and q.val are less than root.val; when true, line 10 replaces root with root.left and jumps back to the while condition.",
+        "reason": "Provides a detailed line-by-line walkthrough tied directly to the provided code implementation."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The while loop only keeps a single root pointer and moves it down one level at a time, so it uses O(1) extra space even on a completely skewed tree. Recursion would need O(h) call-stack frames...",
+        "reason": "Demonstrates clear recognition of iterative vs recursive traversal advantages."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The while loop only keeps a single root pointer and moves it down one level at a time, so it uses O(1) extra space even on a completely skewed tree. Recursion would need O(h) call-stack frames...",
+        "reason": "Accurately analyzes the space complexity benefits of the iterative approach."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "lca-bst__memorized",
+    "style": "memorized",
+    "expectedVerdict": "memorized",
+    "observedVerdict": "memorized",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:21:15.632Z",
+    "status": "ok",
+    "verdict": "memorized",
+    "verdictLabel": "Likely memorized",
+    "scorePercent": 49,
+    "rawScorePercent": 53,
+    "scoreCapApplied": true,
+    "weightedScore": 18,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "The same code works on any binary tree because the comparisons only use node values and do not really depend on the BST ordering.",
+        "reason": "The learner made a wrong claim stating that the BST iterative code works on a standard binary tree, which contradicts the answer key."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "When p is the parent of q, both nodes stay on the same side until the loop goes past p, so the LCA is p's parent.",
+        "reason": "The learner gave an incorrect answer for the parent-child relationship edge case, failing to identify that the code returns p itself as the LCA."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "In a BST, all values in the left subtree are smaller than the node and all values in the right subtree are larger. If both p and q are smaller than the current root, the LCA is in the left subtree; if both are larger, it is in the right subtree; otherwise the current node is the LCA.",
+        "reason": "The learner correctly explains the BST split point approach clearly and in their own words."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Lines 8 through 13 descend the tree. If both values are smaller than root, line 10 sets root to root.left; if both are larger, line 12 sets root to root.right. The loop keeps following one path until the values split or one matches the current node.",
+        "reason": "The learner provides a detailed, code-tied explanation of the while loop and line reassignments."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The while loop uses O(1) extra space because it only stores the current root pointer. A recursive version would use O(h) call-stack space, which becomes O(n) on a skewed tree.",
+        "reason": "Demonstrates clear understanding of iterative vs recursive patterns regarding space complexity and call stack usage."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The while loop uses O(1) extra space because it only stores the current root pointer. A recursive version would use O(h) call-stack space, which becomes O(n) on a skewed tree.",
+        "reason": "Correctly identifies the O(1) space complexity of the iterative solution and contrasts it properly with recursion."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "lca-bst__short",
+    "style": "short",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:21:32.206Z",
+    "status": "ok",
+    "verdict": "understood",
+    "verdictLabel": "Understood",
+    "scorePercent": 100,
+    "rawScorePercent": 100,
+    "scoreCapApplied": false,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No; BST ordering is gone, so use postorder DFS that returns matching nodes and combines left/right results, in O(n) time.",
+        "reason": "The learner correctly identified that a standard binary tree breaks the BST-based approach and correctly proposed switching to a general binary tree DFS approach."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "When root reaches p, one value equals root, so both conditions are false and else returns p.",
+        "reason": "The learner correctly analyzed what happens when one node is the ancestor of the other and hits the else branch."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "In a BST, if both values are smaller than root, the LCA is in the left subtree; if both are larger, it is right; otherwise root is the LCA.",
+        "reason": "The learner clearly explained the BST ordering property and why the split point defines the LCA."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Line 9 sees both less than root, line 10 sets root to root.left, and the next while iteration repeats; the elif/else are skipped.",
+        "reason": "The learner gave a precise code walkthrough tied directly to the provided implementation."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Iterative uses O(1) extra space; recursion uses O(h) stack space, which is O(n) for a skewed tree.",
+        "reason": "The learner correctly compared iterative vs recursive approaches and their impact on tree traversals."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Iterative uses O(1) extra space; recursion uses O(h) stack space, which is O(n) for a skewed tree.",
+        "reason": "The learner accurately discussed the space complexity implications of using a while loop over recursion."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "kth-largest__strong",
+    "style": "strong",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:21:41.255Z",
+    "status": "ok",
+    "verdict": "understood",
+    "verdictLabel": "Understood",
+    "scorePercent": 100,
+    "rawScorePercent": 100,
+    "scoreCapApplied": false,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Yes, it remains correct when k is close to n; when k = n no pops ever occur and heap[0] is the minimum, which is the nth largest. However, the time is O(n log k), so near n it is O(n log n) because each of n pushes costs O(log n). Quickselect has O(n) expected time and O(1) extra space in place but O(n^2) worst case and mutates the array; the heap gives predictable O(n log k) time and does not mutate input.",
+        "reason": "The learner correctly answers both constraint twists about large k and continuous data streams, addressing survival, complexity differences compared to Quickselect, and streaming space bounds accurately."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "For k = 1 and the first element, heap starts empty, the push makes its length 1, and len(heap) > 1 is false, so no pop happens. The heap now holds that single value. As later elements arrive, each push makes length 2 and the pop discards the smaller, so the heap ends up holding only the maximum.",
+        "reason": "The learner handles edge cases thoroughly and correctly for both k=1 and duplicate elements, tying the response directly to the code behavior."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "A min-heap of size k keeps the k largest values seen so far, with the smallest of those k at the root. That root is exactly the kth largest among the processed values, so after scanning all numbers heap[0] is the answer. A max-heap containing all elements needs O(n) extra space and, unless heapified in O(n), costs O(n log n) to build; the size-k min-heap uses only O(k) space and O(n log k) time.",
+        "reason": "The learner gives a clear, comprehensive, and well-reasoned explanation of why a min-heap of size k is used over a max-heap containing all elements."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Line 7 pushes the current number, temporarily making the heap size k + 1 when it was already full. If line 8 sees len(heap) > k, line 9 calls heappop, which removes the smallest value because heapq is a min-heap. The heap size returns to k and contains the k largest values seen so far.",
+        "reason": "The learner explains the line-by-line mechanism of the heap size exceeding k and subsequent popping accurately and in their own words."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "A min-heap of size k keeps the k largest values seen so far, with the smallest of those k at the root.",
+        "reason": "The learner clearly recognizes the Top-K pattern using a bounded min-heap."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "the size-k min-heap uses only O(k) space and O(n log k) time.",
+        "reason": "The learner accurately states both time and space complexities."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "kth-largest__memorized",
+    "style": "memorized",
+    "expectedVerdict": "memorized",
+    "observedVerdict": "partially_understood",
+    "verdictMatch": false,
+    "startedAt": "2026-12-30T08:22:00.075Z",
+    "status": "ok",
+    "verdict": "partially_understood",
+    "verdictLabel": "Partially understood",
+    "scorePercent": 74,
+    "rawScorePercent": 74,
+    "scoreCapApplied": false,
+    "weightedScore": 25,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "When k is close to n, almost no elements are popped, so each push is effectively O(1) and the total time becomes O(n). Quickselect is O(n log n) in the worst case and uses O(n) extra space.",
+        "reason": "The learner gives an incorrect time complexity analysis when k is close to n (claiming O(N) instead of O(N log N)) and mixes up Quickselect complexities."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "If all elements are equal, every value is the same, so it does not matter which copy is popped. The heap stays at size k and heap[0] returns that repeated value.",
+        "reason": "Correctly addresses the duplicate edge case and explains why the heap behaves correctly, tied to the code."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "A min-heap of size k keeps the k smallest elements seen so far, and because heapq puts the smallest element at the root, heap[0] is the kth largest after the loop.",
+        "reason": "Accurately explains why a min-heap of size k is used and how the root represents the target element."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Line 7 pushes the current number into the heap. If line 8 sees len(heap) > k, line 9 pops the smallest element, which is the root of the min-heap, bringing the heap back to size k.",
+        "reason": "Accurately explains line-by-line what happens when the heap size exceeds k, tied directly to the code implementation."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "The loop can process a stream one element at a time, but it needs O(n) memory because heapq must keep all elements to know the kth largest.",
+        "reason": "Recognizes the pattern of handling data streams and bounded-size min-heap tracking."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "When k is close to n, almost no elements are popped, so each push is effectively O(1) and the total time becomes O(n).",
+        "reason": "Contains an incorrect complexity claim regarding the heap operation when k is close to N, scored under twist but reflects time complexity understanding."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "kth-largest__short",
+    "style": "short",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:22:09.087Z",
+    "status": "ok",
+    "verdict": "understood",
+    "verdictLabel": "Understood",
+    "scorePercent": 100,
+    "rawScorePercent": 100,
+    "scoreCapApplied": false,
+    "weightedScore": 28,
+    "maxWeightedScore": 28,
+    "assessedWeight": 14,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Correct; time becomes O(n log k) which is O(n log n) near n. Quickselect is O(n) average but O(n^2) worst case and uses O(1) extra space.",
+        "reason": "The learner correctly answers that the code works, explains the time complexity behavior when k approaches N, and correctly discusses Quickselect."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Heap keeps k copies of that value; every extra push pops one copy, and heap[0] returns the repeated value.",
+        "reason": "The learner addresses edge cases (k equals 1 and identical elements) accurately and ties them specifically to the code's behavior."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Min-heap of size k keeps the k largest seen; root is the smallest of them, which is the kth largest. This uses O(k) space and O(n log k) time instead of O(n) space for a max-heap.",
+        "reason": "The learner explains why a min-heap of size k is used instead of a full max-heap, explicitly connecting it to the time and space benefits."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Push makes size k+1; if over k, heappop removes the smallest, bringing size back to k and keeping the largest k.",
+        "reason": "The learner gives a clear, precise explanation of what happens to the heap when len(heap) exceeds k in the submitted code."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "subsets__strong",
+    "style": "strong",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:22:17.790Z",
+    "status": "ok",
+    "verdict": "understood",
+    "verdictLabel": "Understood",
+    "scorePercent": 100,
+    "rawScorePercent": 100,
+    "scoreCapApplied": false,
+    "weightedScore": 34,
+    "maxWeightedScore": 34,
+    "assessedWeight": 17,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No, duplicates would create repeated subsets such as [1] twice. To return unique subsets, sort nums first, then in the loop skip a value when i > index and nums[i] == nums[i - 1]; this prevents choosing the same duplicate at the same recursion level while still allowing unique combinations.",
+        "reason": "The learner correctly identified that the code does not survive without modification when duplicates are present, explained why duplicates occur, and provided the correct solution involving sorting and skipping elements."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "backtrack(0, []) first appends a copy of [] to result. The loop at index 0 runs once with i = 0: 0 is appended to current, making [0], and it calls backtrack(1, [0]). That call appends [0] to result, and its loop range(1, 1) is empty, so it returns. The outer call pops 0 and finishes. Result is [[], [0]].",
+        "reason": "The learner correctly traced the execution for [0] and also adequately covered the recursion stack limit edge case for n=10 in question q5."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "index is the first array position still available to choose. The loop starts at index, so elements before it cannot be chosen again, and each choice nums[i] recurses with i + 1 so the subset's indices are always increasing. That generates each subset exactly once",
+        "reason": "The learner clearly explained how the index parameter controls available elements and ensures correct combination generation without duplicates."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "current is the same mutable list reused throughout the recursion. Line 5 appends current[:] so each result entry gets its own snapshot of the subset as it exists at that moment. Without the slice, result would store many references to one list, and later appends and pops would mutate all of them",
+        "reason": "The learner accurately explained why current[:] is used, detailing how shallow copying prevents later mutations from affecting stored subsets."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "There are 2^n subsets, and producing each requires copying up to n elements on line 5, so total time is O(n * 2^n). The loop overhead and recursion nodes are also exponential, but the per-subset copy adds the n factor.",
+        "reason": "The learner correctly recognized the combinatorial subset generation pattern and accurately analyzed the components of the time complexity."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "There are 2^n subsets, and producing each requires copying up to n elements on line 5, so total time is O(n * 2^n)... Output space is O(n * 2^n) because storing all subsets copies them, plus O(n) stack space.",
+        "reason": "The learner accurately provided and explained both time and space complexity with the precise factor of n."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "subsets__memorized",
+    "style": "memorized",
+    "expectedVerdict": "memorized",
+    "observedVerdict": "memorized",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:22:37.864Z",
+    "status": "ok",
+    "verdict": "memorized",
+    "verdictLabel": "Likely memorized",
+    "scorePercent": 49,
+    "rawScorePercent": 50,
+    "scoreCapApplied": true,
+    "weightedScore": 18,
+    "maxWeightedScore": 36,
+    "assessedWeight": 18,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 0,
+        "maxScore": 2,
+        "evidence": "No extra handling is needed for duplicates because each recursive call advances to i + 1, so the same index is never reused.",
+        "reason": "The learner made a wrong claim that no extra handling is needed for duplicates, contradicting the answer key which states the solution does not survive without modification."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "The recursion explores all 2^n subsets, so the call stack can grow to 2^n frames. At n = 10 that is 1024 frames, which can hit Python's default recursion limit and raise RecursionError.",
+        "reason": "For q3, the trace is correct. For q5, the maximum depth of the recursion stack is confused with the total number of nodes/subsets (2^n instead of n), which is a wrong claim or major misunderstanding for recursion depth."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "The index parameter tells the loop where to start so elements before it are not chosen again. Each recursive call uses i + 1, which prevents reusing an element and also skips duplicate values at the same level.",
+        "reason": "The answer explains how the index parameter controls the available elements, but incorrectly claims it skips duplicate values (given the input has unique elements, and the base code does not handle duplicates)."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "current is the same mutable list reused at every recursive call. Appending current[:] stores a snapshot, so later append and pop operations do not change the subsets already saved in result.",
+        "reason": "The learner correctly explains why current[:] is used, directly referencing the mutable nature of the list and how slicing prevents mutations from affecting already saved subsets."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "There are 2^n subsets, and each recursive step does constant work to append or pop, so the time complexity is O(2^n).",
+        "reason": "The learner recognizes the subset generation pattern and the 2^n scaling factor, but omits the factor of n for copying subsets."
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 1,
+        "maxScore": 2,
+        "evidence": "There are 2^n subsets, and each recursive step does constant work to append or pop, so the time complexity is O(2^n). The space is O(2^n) for the result plus O(n) for the recursion stack.",
+        "reason": "Identifies the time and space complexity correctly in general terms, though misses the factor of n in time complexity for copying."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "backtrack(0, []) first appends a copy of []. The loop chooses 0, appends 0 to current, and calls backtrack(1, [0]), which appends [0]. The loop then ends and the pop restores current, so the result is [[], [0]].",
+        "reason": "Explicitly requested by q3, the learner accurately traces the execution of the code for nums = [0]."
+      }
+    ]
+  },
+  {
+    "marked": "simulated",
+    "caseId": "subsets__short",
+    "style": "short",
+    "expectedVerdict": "understood",
+    "observedVerdict": "understood",
+    "verdictMatch": true,
+    "startedAt": "2026-12-30T08:23:02.644Z",
+    "status": "ok",
+    "verdict": "understood",
+    "verdictLabel": "Understood",
+    "scorePercent": 100,
+    "rawScorePercent": 100,
+    "scoreCapApplied": false,
+    "weightedScore": 32,
+    "maxWeightedScore": 32,
+    "assessedWeight": 16,
+    "dimensions": [
+      {
+        "key": "constraint_twist",
+        "label": "Constraint twists",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "No; duplicates generate repeated subsets. Sort nums and in the loop skip nums[i]==nums[i-1] when i>index.",
+        "reason": "The learner correctly states the code does not survive without modification, explains why duplicates cause repeated subsets, and correctly describes sorting and skipping duplicate elements."
+      },
+      {
+        "key": "edge_cases",
+        "label": "Edge cases",
+        "weight": 4,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Max stack depth is n+1 = 11 frames at n=10, well under Python's 1000 limit; total calls are 2^n but not nested.",
+        "reason": "The learner accurately addresses the edge cases/constraints regarding maximum recursion stack depth and relates it properly to the input constraint."
+      },
+      {
+        "key": "why_this_approach",
+        "label": "Why this approach",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "index is the next position allowed; looping from index and recursing with i+1 builds each subset once in increasing index order.",
+        "reason": "The learner clearly explains the role of the index parameter and how it controls available elements to avoid duplicates and form combinations."
+      },
+      {
+        "key": "code_explanation",
+        "label": "Code explanation",
+        "weight": 3,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "current is mutated later, so appending current[:] stores an independent copy; without it all result entries would point to the same emptied list.",
+        "reason": "The learner clearly explains why slicing is used to create a copy of the mutable list and ties it directly to the code's implementation."
+      },
+      {
+        "key": "pattern_recognition",
+        "label": "Pattern recognition",
+        "weight": 2,
+        "assessed": false,
+        "score": null,
+        "maxScore": 2,
+        "evidence": "",
+        "reason": "not assessed"
+      },
+      {
+        "key": "time_space_complexity",
+        "label": "Time and space complexity",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "Time is O(n * 2^n) because there are 2^n subsets and each copy takes up to O(n); output space is O(n * 2^n).",
+        "reason": "The learner provides the correct time and space complexity with a clear explanation of the factors involved (2^n subsets and copying cost)."
+      },
+      {
+        "key": "dry_run",
+        "label": "Dry run",
+        "weight": 1,
+        "assessed": true,
+        "score": 2,
+        "maxScore": 2,
+        "evidence": "backtrack appends [] then chooses 0 and calls backtrack(1,[0]), which appends [0]; returns [[],[0]].",
+        "reason": "The learner successfully traces the execution step by step for the input [0]."
+      }
+    ]
+  }
+]

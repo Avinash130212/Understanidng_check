@@ -1,0 +1,668 @@
+[
+  {
+    "marked": "simulated",
+    "problemId": "search-rotated",
+    "title": "Search in Rotated Sorted Array",
+    "topic": "Binary Search",
+    "language": "Python",
+    "statement": "There is an integer array nums sorted in ascending order (with distinct values), possibly rotated at an unknown pivot index. Given the array nums after the possible rotation and an integer target, return the index of target if it is in nums, or -1 if it is not in nums.\n\nExample 1:\nInput: nums = [4,5,6,7,0,1,2], target = 0\nOutput: 4\n\nExample 2:\nInput: nums = [4,5,6,7,0,1,2], target = 3\nOutput: -1\n\nExample 3:\nInput: nums = [1], target = 0\nOutput: -1\n\nConstraints:\n1 <= nums.length <= 10^4\n-10^4 <= nums[i] <= 10^4\nAll values of nums are unique.\n-10^4 <= target <= 10^4",
+    "code": "def search(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[lo] <= nums[mid]:\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        else:\n            if nums[mid] < target <= nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n    return -1",
+    "generatedAt": "2026-12-29T19:19:02.424Z",
+    "plan": {
+      "problemSummary": "Search for a target value in a rotated sorted array with distinct elements using modified binary search in O(log n) time.",
+      "assumptions": [
+        "All elements in the input array are unique.",
+        "The array was originally sorted in ascending order."
+      ],
+      "interviewQuestions": [
+        {
+          "id": "q1_code_sorted_half",
+          "type": "code",
+          "text": "How do lines 7 through 11 determine whether the left portion of the array is properly sorted?",
+          "codeLines": [
+            7,
+            11
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Compare nums[lo] with nums[mid]",
+              "Check if nums[lo] <= nums[mid] to confirm the left half is monotonically increasing"
+            ],
+            "memorizedSoundsLike": "It checks if the left pointer is less than or equal to mid.",
+            "solutionSurvives": true,
+            "why": "This condition correctly identifies the normally sorted half, which is the foundational invariant of the rotated binary search algorithm.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q2_approach_comparison",
+          "type": "approach",
+          "text": "Why does the check for the sorted left half use a less-than-or-equal-to comparison instead of strict less-than?",
+          "codeLines": [
+            7,
+            7
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Handles cases where lo and mid point to the same element",
+              "Necessary when the search window shrinks to a single element or two elements"
+            ],
+            "memorizedSoundsLike": "To avoid off by one errors.",
+            "solutionSurvives": true,
+            "why": "Using <= correctly handles sub-arrays of length 1 or 2 where lo and mid can be equal.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q3_edge_single_element",
+          "type": "edge",
+          "text": "Trace your code step-by-step if the input array has length 1 and contains the target.",
+          "codeLines": [
+            2,
+            6
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "lo and hi are both 0",
+              "mid evaluates to 0",
+              "nums[mid] matches target immediately and returns 0"
+            ],
+            "memorizedSoundsLike": "It just returns the index 0.",
+            "solutionSurvives": true,
+            "why": "The initialization lo=0 and hi=0 sets mid=0, which hits the target equality check on line 6.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q4_edge_unrotated",
+          "type": "edge",
+          "text": "What happens in the pointer logic if the array is completely unrotated and strictly ascending?",
+          "codeLines": [
+            7,
+            16
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "nums[lo] <= nums[mid] will always be true for every iteration",
+              "Standard binary search behavior is followed"
+            ],
+            "memorizedSoundsLike": "It behaves like a normal binary search.",
+            "solutionSurvives": true,
+            "why": "An unrotated array always satisfies nums[lo] <= nums[mid] across all valid mid choices, reducing the algorithm to standard binary search.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q5_twist_duplicates",
+          "type": "twist",
+          "text": "Would your code still work if the array contained duplicate values, and what, if anything, would need to change?",
+          "codeLines": [
+            7,
+            16
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Fails when nums[lo] equals nums[mid] equals nums[hi]",
+              "Cannot reliably determine which half is sorted",
+              "Requires incrementing lo or decrementing hi to bypass duplicates"
+            ],
+            "memorizedSoundsLike": "No, duplicates break the sorted half assumption.",
+            "solutionSurvives": false,
+            "why": "When duplicates exist, nums[lo] == nums[mid] can happen even when the boundary is ambiguous, making it impossible to know which side is sorted.",
+            "ifFalseWhatChanges": "Need to add handling such as incrementing lo or decrementing hi when nums[lo] == nums[mid] == nums[hi], which degrades worst-case time complexity to O(n)."
+          }
+        },
+        {
+          "id": "q6_approach_complexity",
+          "type": "approach",
+          "text": "How do the pointer updates ensure logarithmic time complexity across all iterations?",
+          "codeLines": [
+            3,
+            16
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Either lo becomes mid + 1 or hi becomes mid - 1",
+              "Search space is strictly halved in each step"
+            ],
+            "memorizedSoundsLike": "Because it divides by two each time.",
+            "solutionSurvives": true,
+            "why": "Every iteration eliminates at least half of the remaining search space, yielding O(log n) complexity.",
+            "ifFalseWhatChanges": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "marked": "simulated",
+    "problemId": "linked-list-cycle",
+    "title": "Linked List Cycle",
+    "topic": "Linked Lists",
+    "language": "Python",
+    "statement": "Given head, the head of a linked list, determine if the linked list has a cycle in it.\n\nThere is a cycle in a linked list if some node in the list can be reached again by continuously following the next pointer. Return true if there is a cycle in the linked list, otherwise return false.\n\nThe ListNode class is defined as:\nclass ListNode:\n    def __init__(self, x):\n        self.val = x\n        self.next = None\n\nExample 1:\nInput: head = [3,2,0,-4], pos = 1\nOutput: true\nExplanation: The tail connects to the node at index 1.\n\nExample 2:\nInput: head = [1,2], pos = 0\nOutput: true\n\nExample 3:\nInput: head = [1], pos = -1\nOutput: false\n\nConstraints:\nThe number of nodes is in the range [0, 10^4].\n-10^5 <= Node.val <= 10^5\npos is -1 or a valid index in the linked list.",
+    "code": "class ListNode:\n    def __init__(self, x):\n        self.val = x\n        self.next = None\n\n\ndef has_cycle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow == fast:\n            return True\n    return False",
+    "generatedAt": "2026-12-29T19:19:26.111Z",
+    "plan": {
+      "problemSummary": "Determine if a linked list contains a cycle using Floyd's Cycle-Finding Algorithm with slow and fast pointers.",
+      "assumptions": [
+        "The ListNode structure has a valid next attribute.",
+        "Python handles memory references correctly without pointer arithmetic issues."
+      ],
+      "interviewQuestions": [
+        {
+          "id": "q1_code_pointers",
+          "type": "code",
+          "text": "Can you walk through how slow and fast pointers are initialized on lines 7 and 8?",
+          "codeLines": [
+            7,
+            8
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Both slow and fast are initialized to head."
+            ],
+            "memorizedSoundsLike": "They both start at the head node.",
+            "solutionSurvives": true,
+            "why": "Initialization sets the starting position for the traversal.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q2_approach_guarantee",
+          "type": "approach",
+          "text": "Why are the slow and fast pointers guaranteed to eventually meet inside a cycle?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "Fast pointer reduces the distance to slow pointer by 1 in each step inside the cycle."
+            ],
+            "memorizedSoundsLike": "They always meet because fast catches up by one node at a time.",
+            "solutionSurvives": true,
+            "why": "Relative speed guarantees closure of distance.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q3_edge_empty",
+          "type": "edge",
+          "text": "What happens when the input linked list is empty where head is None?",
+          "codeLines": [
+            9,
+            9
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "fast evaluates to False immediately and the while loop is skipped, returning False."
+            ],
+            "memorizedSoundsLike": "It returns false because fast is none.",
+            "solutionSurvives": true,
+            "why": "The condition 'fast' evaluates to false, bypassing the loop safely.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q4_twist_start_node",
+          "type": "twist",
+          "text": "Would your code still work if the requirement changed to return the actual node where the cycle begins rather than just a boolean, and what would need to change?",
+          "codeLines": [
+            13,
+            14
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Return value must change from True to a node reference.",
+              "Requires an additional phase resetting one pointer to head to find the entrance."
+            ],
+            "memorizedSoundsLike": "No, you need to reset one pointer to the head after they meet.",
+            "solutionSurvives": false,
+            "why": "The function currently returns a boolean True instead of the meeting node or cycle entry node.",
+            "ifFalseWhatChanges": "Need to add pointer resetting logic after slow == fast to find the exact entry node."
+          }
+        },
+        {
+          "id": "q5_twist_speed",
+          "type": "twist",
+          "text": "Would your code still work if the fast pointer jumped three steps instead of two, and what would need to change?",
+          "codeLines": [
+            11,
+            11
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "Leapfrog risk over the slow pointer depending on cycle length.",
+              "Might miss a collision if the cycle length is incompatible with step size."
+            ],
+            "memorizedSoundsLike": "It might skip over the slow pointer and miss the cycle.",
+            "solutionSurvives": false,
+            "why": "Jumping by three can cause fast to jump past slow without a direct equality match.",
+            "ifFalseWhatChanges": "Mathematical guarantees of collision break unless cycle length conditions are met, making step 2 standard."
+          }
+        },
+        {
+          "id": "q6_edge_selfloop",
+          "type": "edge",
+          "text": "How does the code execute if there is a single node pointing to itself?",
+          "codeLines": [
+            9,
+            12
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "fast and fast.next are both valid pointing to the single node.",
+              "slow and fast both move and collide on the first iteration."
+            ],
+            "memorizedSoundsLike": "They collide immediately on the single node.",
+            "solutionSurvives": true,
+            "why": "Both slow and fast end up equal to head on the first loop pass.",
+            "ifFalseWhatChanges": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "marked": "simulated",
+    "problemId": "lca-bst",
+    "title": "Lowest Common Ancestor of a Binary Search Tree",
+    "topic": "Trees and Recursion",
+    "language": "Python",
+    "statement": "Given a binary search tree (BST) and two nodes p and q in the tree, return their lowest common ancestor (LCA).\n\nThe lowest common ancestor is the lowest node in the tree that has both p and q as descendants, where a node is allowed to be a descendant of itself.\n\nThe TreeNode class is defined as:\nclass TreeNode:\n    def __init__(self, x):\n        self.val = x\n        self.left = None\n        self.right = None\n\nExample 1:\nInput: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8\nOutput: 6\nExplanation: The LCA of nodes 2 and 8 is 6.\n\nExample 2:\nInput: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4\nOutput: 2\nExplanation: The LCA of nodes 2 and 4 is 2, since a node can be a descendant of itself.\n\nExample 3:\nInput: root = [2,1], p = 2, q = 1\nOutput: 2\n\nConstraints:\nThe number of nodes is in [2, 10^5].\n-10^9 <= Node.val <= 10^9\nAll Node.val values are unique.\np != q and both p and q exist in the BST.",
+    "code": "class TreeNode:\n    def __init__(self, x):\n        self.val = x\n        self.left = None\n        self.right = None\n\n\ndef lowest_common_ancestor(root, p, q):\n    while root:\n        if p.val < root.val and q.val < root.val:\n            root = root.left\n        elif p.val > root.val and q.val > root.val:\n            root = root.right\n        else:\n            return root\n    return None",
+    "generatedAt": "2026-12-29T19:19:48.079Z",
+    "plan": {
+      "problemSummary": "Find the lowest common ancestor of two nodes p and q in a Binary Search Tree using an iterative approach.",
+      "assumptions": [
+        "p and q are guaranteed to exist in the BST.",
+        "The input tree is a valid Binary Search Tree.",
+        "p and q are distinct nodes."
+      ],
+      "interviewQuestions": [
+        {
+          "id": "q1_approach",
+          "type": "approach",
+          "text": "Why can we determine the LCA solely by comparing the values of p and q with the current root value?",
+          "codeLines": [
+            7,
+            15
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "BST property",
+              "split point",
+              "values smaller go left, larger go right"
+            ],
+            "memorizedSoundsLike": "We check if both are less than root to go left or both greater to go right.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q2_code",
+          "type": "code",
+          "text": "Walk through lines 8 to 13 when both p and q have values less than the current root node.",
+          "codeLines": [
+            8,
+            13
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "both values are less than root.val",
+              "root = root.left assignment",
+              "moves search to the left subtree"
+            ],
+            "memorizedSoundsLike": "The while loop checks if p and q are less than root and reassigns root to root.left.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q3_edge",
+          "type": "edge",
+          "text": "What does the code return if p is the direct parent of q and q is in its left subtree?",
+          "codeLines": [
+            7,
+            15
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "p is root",
+              "q.val < root.val is true but p.val < root.val is false",
+              "hits the else branch and returns root"
+            ],
+            "memorizedSoundsLike": "It returns p because p is the LCA.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q4_twist",
+          "type": "twist",
+          "text": "Would your code still work if the tree is a standard Binary Tree instead of a Binary Search Tree, and what if anything would need to change?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "BST property no longer holds",
+              "value comparisons are invalid",
+              "need recursive or traversal based approach"
+            ],
+            "memorizedSoundsLike": "No, it wouldn't work because it's not a BST anymore.",
+            "solutionSurvives": false,
+            "why": "The algorithm relies entirely on the ordering property of BSTs where left children are smaller and right children are larger than the parent.",
+            "ifFalseWhatChanges": "Must switch to a general binary tree LCA approach, typically using a recursive DFS that checks left and right subtrees and returns the node if both subtrees yield non-null results."
+          }
+        },
+        {
+          "id": "q5_twist",
+          "type": "twist",
+          "text": "What if p and q are not guaranteed to exist in the tree? Would your code still work, and what would need to change?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "may return a false ancestor",
+              "need to first validate presence",
+              "extra traversal or tracking required"
+            ],
+            "memorizedSoundsLike": "It would return a wrong node if they are missing.",
+            "solutionSurvives": false,
+            "why": "The current code assumes a split point is always a valid LCA because p and q are guaranteed to be found; without this, it might return a leaf node prematurely.",
+            "ifFalseWhatChanges": "We must either pre-traverse to verify both p and q exist in the tree or track nodes during traversal to ensure both nodes are actually descendants of the returned LCA."
+          }
+        },
+        {
+          "id": "q6_approach",
+          "type": "approach",
+          "text": "How does using a while loop instead of recursion affect the space complexity in a skewed tree?",
+          "codeLines": [
+            7,
+            15
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "O(1) extra space",
+              "no call stack overhead",
+              "iterative reassignment"
+            ],
+            "memorizedSoundsLike": "It uses constant space because it doesn't use recursion.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "marked": "simulated",
+    "problemId": "kth-largest",
+    "title": "Kth Largest Element in an Array",
+    "topic": "Heaps and Priority Queues",
+    "language": "Python",
+    "statement": "Given an integer array nums and an integer k, return the kth largest element in the array.\n\nNote that it is the kth largest element in sorted order, not the kth distinct element.\n\nExample 1:\nInput: nums = [3,2,1,5,6,4], k = 2\nOutput: 5\n\nExample 2:\nInput: nums = [3,2,3,1,2,4,5,5,6], k = 4\nOutput: 4\n\nExample 3:\nInput: nums = [1], k = 1\nOutput: 1\n\nConstraints:\n1 <= k <= nums.length <= 10^5\n-10^4 <= nums[i] <= 10^4",
+    "code": "import heapq\n\n\ndef find_kth_largest(nums, k):\n    heap = []\n    for num in nums:\n        heapq.heappush(heap, num)\n        if len(heap) > k:\n            heapq.heappop(heap)\n    return heap[0]",
+    "generatedAt": "2026-12-29T19:20:09.802Z",
+    "plan": {
+      "problemSummary": "Find the kth largest element in an unsorted integer array using a min-heap of size k.",
+      "assumptions": [
+        "k is always valid and within the bounds 1 <= k <= nums.length",
+        "Python heapq module is available and behaves as a binary min-heap"
+      ],
+      "interviewQuestions": [
+        {
+          "id": "q1",
+          "type": "approach",
+          "text": "Why do we use a min-heap of size k to find the kth largest element instead of a max-heap containing all elements?",
+          "codeLines": [
+            5,
+            9
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "maintains only k elements",
+              "root of min-heap is the smallest among the k largest",
+              "better time complexity of O(N log k)"
+            ],
+            "memorizedSoundsLike": "We use a min-heap because it keeps the smallest of the top k elements at the root.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q2",
+          "type": "code",
+          "text": "What happens to the heap size inside the loop when len(heap) exceeds k?",
+          "codeLines": [
+            7,
+            9
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "heappop is called",
+              "removes the smallest element",
+              "keeps heap size bounded at k"
+            ],
+            "memorizedSoundsLike": "It pops the minimum element so the size drops back down to k.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q3",
+          "type": "edge",
+          "text": "How does your loop behave if k equals 1 when processing the first element of nums?",
+          "codeLines": [
+            5,
+            9
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "heap size becomes 2 on the second push",
+              "heappop removes the smaller of the first two elements",
+              "heap retains only the largest seen so far"
+            ],
+            "memorizedSoundsLike": "It pushes the number and pops if the length exceeds one.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q4",
+          "type": "edge",
+          "text": "What does the heap contain and return if all elements in nums are identical?",
+          "codeLines": [
+            5,
+            10
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "heap fills with k identical values",
+              "len(heap) equals k",
+              "heap[0] returns that duplicate value"
+            ],
+            "memorizedSoundsLike": "It stores k copies of the same number and returns it.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q5",
+          "type": "twist",
+          "text": "Would your code still work if k is very close to N, and how does the time complexity change relative to Quickselect?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "code still works correctly",
+              "O(N log k) approaches O(N log N) when k is close to N",
+              "Quickselect offers O(N) average time complexity"
+            ],
+            "memorizedSoundsLike": "Yes it works, but Quickselect is faster for large k.",
+            "solutionSurvives": true,
+            "why": "The heap operations remain valid regardless of k's magnitude relative to N, though performance degrades to O(N log N) when k is near N.",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q6",
+          "type": "twist",
+          "text": "What if the input is a continuous data stream where N is unknown or unbounded, and memory is strictly limited?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "streaming input is compatible with the current heap approach",
+              "O(k) memory is still required for the heap",
+              "if O(k) memory is too large, the approach fails"
+            ],
+            "memorizedSoundsLike": "The heap handles streams well because elements are processed one by one.",
+            "solutionSurvives": false,
+            "why": "The current code assumes the entire nums array can be iterated over at once, though the logic conceptually fits a stream if wrapped in a class.",
+            "ifFalseWhatChanges": "If memory cannot accommodate O(k) space, we would need to resort to approximate algorithms like count-min sketches or bucket approaches if value ranges are bounded."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "marked": "simulated",
+    "problemId": "subsets",
+    "title": "Subsets",
+    "topic": "Backtracking",
+    "language": "Python",
+    "statement": "Given an integer array nums of unique elements, return all possible subsets (the power set).\n\nThe solution set must not contain duplicate subsets. Return the subsets in any order.\n\nExample 1:\nInput: nums = [1,2,3]\nOutput: [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]\n\nExample 2:\nInput: nums = [0]\nOutput: [[],[0]]\n\nConstraints:\n1 <= nums.length <= 10\n-10 <= nums[i] <= 10\nAll the numbers in nums are unique.",
+    "code": "def subsets(nums):\n    result = []\n\n    def backtrack(index, current):\n        result.append(current[:])\n        for i in range(index, len(nums)):\n            current.append(nums[i])\n            backtrack(i + 1, current)\n            current.pop()\n\n    backtrack(0, [])\n    return result",
+    "generatedAt": "2026-12-29T19:20:33.842Z",
+    "plan": {
+      "problemSummary": "The problem requires finding all possible subsets (the power set) of a given array of unique integers without returning any duplicate subsets.",
+      "assumptions": [
+        "The input array elements are unique, ensuring no duplicate subsets are generated by index combinations.",
+        "The maximum length of nums (<= 10) is small enough that generating all 2^n subsets in memory will not exceed time or memory limits."
+      ],
+      "interviewQuestions": [
+        {
+          "id": "q1",
+          "type": "code",
+          "text": "Why do you use current[:] instead of appending current directly to the result list in line 5?",
+          "codeLines": [
+            5,
+            5
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "current is a mutable list that gets modified during backtracking",
+              "slicing creates a shallow copy",
+              "prevents subsequent modifications from altering already recorded subsets in the result"
+            ],
+            "memorizedSoundsLike": "We need to copy the list because otherwise Python stores references and all elements in result would point to the same empty list.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q2",
+          "type": "approach",
+          "text": "Can you walk through how the index parameter in the backtrack function controls which elements are available to be added next?",
+          "codeLines": [
+            6,
+            9
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "index represents the start position for the loop",
+              "prevents using previous elements and avoids duplicate combinations in different orders",
+              "ensures combination generation instead of permutation"
+            ],
+            "memorizedSoundsLike": "The index parameter keeps track of where we are so we don't pick the same element twice.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q3",
+          "type": "edge",
+          "text": "Trace the execution of your code step by step if the input array is just nums = [0].",
+          "codeLines": [
+            1,
+            11
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "backtrack(0, []) appends [] to result",
+              "loop runs for i = 0, appends 0 to current making it [0]",
+              "recursive call backtrack(1, [0]) appends [0] to result and terminates loop",
+              "pops 0 and returns final result [[], [0]]"
+            ],
+            "memorizedSoundsLike": "It starts with an empty list, then adds 0, makes a recursive call, and finishes.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q4",
+          "type": "twist",
+          "text": "Would your code still work, and what if anything would need to change, if the input array contained duplicate integers but you still needed to return unique subsets?",
+          "codeLines": null,
+          "answerKey": {
+            "mustInclude": [
+              "solution does not survive without modification",
+              "would produce duplicate subsets",
+              "need to sort the array first and skip duplicate elements during the loop by checking if nums[i] == nums[i-1]"
+            ],
+            "memorizedSoundsLike": "No, it would output duplicates, so we need to sort and skip duplicates.",
+            "solutionSurvives": false,
+            "why": "Duplicates in the input array would create identical subset branches during the recursive expansion since the current logic treats identical values at different indices as distinct paths.",
+            "ifFalseWhatChanges": "Sort the input array nums at the beginning, and inside the loop add a check like if i > index and nums[i] == nums[i-1]: continue to skip duplicate processing."
+          }
+        },
+        {
+          "id": "q5",
+          "type": "edge",
+          "text": "What happens to the maximum depth of the recursion stack if the length of nums reaches the upper constraint limit of 10?",
+          "codeLines": [
+            3,
+            10
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "maximum recursion depth will be 10",
+              "corresponds to the length of nums",
+              "safely within Python's default recursion limit"
+            ],
+            "memorizedSoundsLike": "The recursion depth goes up to 10 since length is 10.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        },
+        {
+          "id": "q6",
+          "type": "approach",
+          "text": "How does the time complexity of this backtracking approach scale if n grows much larger, and what is the dominant factor?",
+          "codeLines": [
+            1,
+            11
+          ],
+          "answerKey": {
+            "mustInclude": [
+              "time complexity is O(2^n * n)",
+              "2^n accounts for the total number of subsets generated",
+              "factor of n comes from copying the current subset into the result array at each leaf or node"
+            ],
+            "memorizedSoundsLike": "It takes O(2^n) time because there are 2^n subsets.",
+            "solutionSurvives": true,
+            "why": "",
+            "ifFalseWhatChanges": ""
+          }
+        }
+      ]
+    }
+  }
+]

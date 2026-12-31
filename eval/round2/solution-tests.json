@@ -1,0 +1,314 @@
+{
+  "marked": "simulated",
+  "total_cases": 24,
+  "passed": 24,
+  "failed": 0,
+  "results": [
+    {
+      "problem": "search_rotated",
+      "case": 1,
+      "passed": true,
+      "expected": 4,
+      "actual": 4,
+      "marked": "simulated"
+    },
+    {
+      "problem": "search_rotated",
+      "case": 2,
+      "passed": true,
+      "expected": -1,
+      "actual": -1,
+      "marked": "simulated"
+    },
+    {
+      "problem": "search_rotated",
+      "case": 3,
+      "passed": true,
+      "expected": -1,
+      "actual": -1,
+      "marked": "simulated"
+    },
+    {
+      "problem": "search_rotated",
+      "case": 4,
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "marked": "simulated"
+    },
+    {
+      "problem": "search_rotated",
+      "case": 5,
+      "passed": true,
+      "expected": 1,
+      "actual": 1,
+      "marked": "simulated"
+    },
+    {
+      "problem": "search_rotated",
+      "case": 6,
+      "passed": true,
+      "expected": 0,
+      "actual": 0,
+      "marked": "simulated"
+    },
+    {
+      "problem": "linked_list_cycle",
+      "case": 1,
+      "passed": true,
+      "expected": true,
+      "actual": true,
+      "marked": "simulated"
+    },
+    {
+      "problem": "linked_list_cycle",
+      "case": 2,
+      "passed": true,
+      "expected": true,
+      "actual": true,
+      "marked": "simulated"
+    },
+    {
+      "problem": "linked_list_cycle",
+      "case": 3,
+      "passed": true,
+      "expected": false,
+      "actual": false,
+      "marked": "simulated"
+    },
+    {
+      "problem": "linked_list_cycle",
+      "case": 4,
+      "passed": true,
+      "expected": false,
+      "actual": false,
+      "marked": "simulated"
+    },
+    {
+      "problem": "linked_list_cycle",
+      "case": 5,
+      "passed": true,
+      "expected": true,
+      "actual": true,
+      "marked": "simulated"
+    },
+    {
+      "problem": "lowest_common_ancestor_bst",
+      "case": 1,
+      "passed": true,
+      "expected": 6,
+      "actual": 6,
+      "marked": "simulated"
+    },
+    {
+      "problem": "lowest_common_ancestor_bst",
+      "case": 2,
+      "passed": true,
+      "expected": 2,
+      "actual": 2,
+      "marked": "simulated"
+    },
+    {
+      "problem": "lowest_common_ancestor_bst",
+      "case": 3,
+      "passed": true,
+      "expected": 2,
+      "actual": 2,
+      "marked": "simulated"
+    },
+    {
+      "problem": "lowest_common_ancestor_bst",
+      "case": 4,
+      "passed": true,
+      "expected": 5,
+      "actual": 5,
+      "marked": "simulated"
+    },
+    {
+      "problem": "kth_largest",
+      "case": 1,
+      "passed": true,
+      "expected": 5,
+      "actual": 5,
+      "marked": "simulated"
+    },
+    {
+      "problem": "kth_largest",
+      "case": 2,
+      "passed": true,
+      "expected": 4,
+      "actual": 4,
+      "marked": "simulated"
+    },
+    {
+      "problem": "kth_largest",
+      "case": 3,
+      "passed": true,
+      "expected": 1,
+      "actual": 1,
+      "marked": "simulated"
+    },
+    {
+      "problem": "kth_largest",
+      "case": 4,
+      "passed": true,
+      "expected": -2,
+      "actual": -2,
+      "marked": "simulated"
+    },
+    {
+      "problem": "kth_largest",
+      "case": 5,
+      "passed": true,
+      "expected": 7,
+      "actual": 7,
+      "marked": "simulated"
+    },
+    {
+      "problem": "subsets",
+      "case": 1,
+      "passed": true,
+      "expected": [
+        [],
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "actual": [
+        [],
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "subsets",
+      "case": 2,
+      "passed": true,
+      "expected": [
+        [],
+        [
+          0
+        ]
+      ],
+      "actual": [
+        [],
+        [
+          0
+        ]
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "subsets",
+      "case": 3,
+      "passed": true,
+      "expected": [
+        [],
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "actual": [
+        [],
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "marked": "simulated"
+    },
+    {
+      "problem": "subsets",
+      "case": 4,
+      "passed": true,
+      "expected": [
+        [],
+        [
+          -1
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          5
+        ]
+      ],
+      "actual": [
+        [],
+        [
+          -1
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          5
+        ]
+      ],
+      "marked": "simulated"
+    }
+  ]
+}
